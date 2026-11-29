@@ -1,12 +1,21 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bitácora CETIS No. 050 - Versión Buena</title>
+<title>Bitácora CETIS No. 050 - Versión 54.9</title>
 <style>body{font-family:Arial,sans-serif;margin:0;background:#f3f6fb;color:#1a2333}header{background:#0b3d91;color:#fff;padding:18px;text-align:center}header h1{margin:0;font-size:22px}header p{margin:4px 0}.badge{background:#16a34a;color:#fff;display:inline-block;padding:6px 12px;border-radius:20px;font-weight:bold}.wrap{max-width:1100px;margin:auto;padding:14px}.tabs{display:flex;flex-wrap:wrap;gap:8px}.tab{border:1px solid #cbd5e1;background:#fff;padding:9px 12px;border-radius:10px;cursor:pointer}.tab.active{background:#0b3d91;color:#fff}.card{background:#fff;border-radius:14px;padding:14px;margin-top:12px;box-shadow:0 2px 10px rgba(0,0,0,.06)}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.pc{border:2px solid #e2e8f0;border-radius:12px;padding:10px;text-align:center}
 .pc .pc-back{display:none}
 .pc.volteada .pc-front{display:none}
 .pc.volteada .pc-back{display:block}
-.pc.volteada{border-color:#0b3d91;background:#eff6ff}.Libre{border-color:#22c55e}.Ocupado{border-color:#f59e0b;background:#fffbeb}.Mantenimiento{border-color:#ef4444;background:#fef2f2}button{border:0;border-radius:10px;padding:9px 12px;cursor:pointer;font-weight:bold}.b1{background:#0b3d91;color:#fff}.b2{background:#e2e8f0}.b3{background:#dc2626;color:#fff}.b4{background:#16a34a;color:#fff}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #e2e8f0;padding:7px;text-align:left;font-size:13px}input,select{padding:8px;border:1px solid #cbd5e1;border-radius:8px;width:100%;margin:4px 0}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}small{color:#64748b}</style></head>
-<body><header><h1>CETIS No. 050 - Mariano Matamoros y Guridi</h1><p>Bitácora de Laboratorios / Talleres</p><span class="badge">VERSIÓN BUENA - OFICIAL</span></header>
+.pc.volteada{border-color:#0b3d91;background:#eff6ff}.Libre{border-color:#22c55e}.Ocupado{border-color:#f59e0b;background:#fffbeb}.Mantenimiento{border-color:#ef4444;background:#fef2f2}button{border:0;border-radius:10px;padding:9px 12px;cursor:pointer;font-weight:bold}.b1{background:#0b3d91;color:#fff}.b2{background:#e2e8f0}.b3{background:#dc2626;color:#fff}.b4{background:#16a34a;color:#fff}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #e2e8f0;padding:7px;text-align:left;font-size:13px}input,select{padding:8px;border:1px solid #cbd5e1;border-radius:8px;width:100%;margin:4px 0}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}small{color:#64748b}
+#menuApartados{position:sticky;top:0;z-index:50;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.btnApartado{background:#eef2ff;border:2px solid #c7d2fe;border-radius:999px;padding:8px 12px;font-weight:bold;cursor:pointer;font-size:13px}
+.btnApartado:active{background:#c7d2fe}
+.ojoWrap{position:relative;display:flex;align-items:center;width:100%}
+.ojoWrap input{flex:1}
+.ojoBtn{position:absolute;right:8px;background:none;border:none;cursor:pointer;font-size:18px;line-height:1;padding:2px}
+
+.btnRegresar{font-size:15px;padding:10px 18px}
+</style></head>
+<body><header><h1>CETIS No. 050 - Mariano Matamoros y Guridi</h1><p>Bitácora de Laboratorios / Talleres</p><span class="badge">VERSIÓN 54.9 - OFICIAL</span></header>
 <div id="portada" style="position:fixed;inset:0;background:#0b3d91;z-index:9999;overflow:auto;padding:18px 14px 30px;box-sizing:border-box">
 <div style="max-width:760px;margin:0 auto;text-align:center;color:#fff">
 <p style="font-size:14px;letter-spacing:2px;margin:6px 0 0">CETIS No. 050 - MARIANO MATAMOROS Y GURIDI</p>
@@ -18,7 +27,7 @@
 <div style="font-size:38px">🔐</div>
 <h2 style="margin:6px 0 4px">Administrador</h2>
 <p style="margin:0 0 10px;color:#64748b;font-size:14px">Ve todo, registra docentes, y además puede ver Respaldo y Archivo por año.</p>
-<input id="passAdmin" type="password" placeholder="Contraseña de administrador" style="width:100%;box-sizing:border-box" onkeydown="if(event.key==='Enter') entrarAdmin()">
+<select id="selAdmin" style="width:100%;box-sizing:border-box;margin-bottom:8px"></select><input id="passAdmin" type="password" placeholder="Contraseña de administrador" style="width:100%;box-sizing:border-box" onkeydown="if(event.key==='Enter') entrarAdmin()">
 <button class="b1" style="width:100%;margin-top:8px;padding:12px;font-size:16px" onclick="entrarAdmin()">Entrar como Administrador</button>
 
 </div>
@@ -35,6 +44,7 @@
 <p style="font-size:13px;opacity:.85;margin:16px 0 0">Elige cómo vas a entrar hoy. Puedes cambiar de acceso con el botón “Cambiar acceso” de arriba.</p>
 </div>
 </div>
+<div id="modalCambioPass" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99"><div style="background:#fff;max-width:420px;margin:90px auto;padding:20px;border-radius:14px"><h3 id="tituloCambioPass">🔑 Cambiar contraseña</h3><p id="textoCambioPass" style="color:#64748b;font-size:14px"></p><label><small><b>Nueva contraseña</b></small></label><input id="nuevaPass1" type="password" placeholder="Nueva contraseña" style="width:100%;box-sizing:border-box"><label><small><b>Repite la nueva contraseña</b></small></label><input id="nuevaPass2" type="password" placeholder="Repite la contraseña" style="width:100%;box-sizing:border-box"><div class="row" style="margin-top:12px"><button class="b1" style="flex:1" onclick="confirmarCambioPass()">✅ Cambiar</button><button class="b2" style="flex:1" onclick="cancelarCambioPass()">Cancelar</button></div></div></div><div id="pagina-inicio" class="vistaPagina">
 <div class="wrap" id="contenido">
 <div class="row" style="align-items:center"><div><small id="textoRol">Entraste como: —</small></div><button class="b2" style="flex:0 0 auto" onclick="salirRol()">↩ Cambiar acceso</button></div>
 <div id="bannerSoloVer" style="display:none;background:#fef3c7;border:2px solid #f59e0b;border-radius:10px;padding:10px 12px;margin-top:8px;text-align:center"><b>👁 Estás en "Ver todo" — solo puedes ver.</b><br><small>No puedes registrar, cambiar PCs, reportar ni reparar. Para trabajar, sal y entra con tu nombre.</small></div>
@@ -42,8 +52,19 @@
 <button class="b1" style="font-size:17px;padding:14px 20px;width:100%" onclick="actualizarDesdeTurso()">🔄 Actualizar</button>
 <p style="margin:8px 0 0"><small id="estadoTurso">Pulsa para traer lo último que guardó otro celular.</small></p>
 </div>
-<div class="tabs" id="tabs"></div><div id="app"></div>
-<div class="card"><h3 id="tituloLog">Registro de profesores que entraron al taller</h3>
+<div class="tabs" id="tabs"></div><div id="menuApartados">
+<button class="btnApartado" id="btnMenuInicio" data-apartado="app" onclick="mostrarPagina('inicio')">📅 Horario y registro</button>
+<button class="btnApartado" data-apartado="secRegistro" onclick="mostrarPagina('registro')">📋 Todos los registros</button>
+<button class="btnApartado" data-apartado="cardAdmins" onclick="mostrarPagina('admins')">👥 Administradores</button>
+<button class="btnApartado" data-apartado="cardRespaldo" onclick="mostrarPagina('respaldo')">💾 Respaldo</button>
+<button class="btnApartado" data-apartado="secArchivo" onclick="mostrarPagina('archivo')">🗂 Archivo por año</button>
+<button class="btnApartado" data-apartado="secEncargados" onclick="mostrarPagina('encargados')">🧑‍🏫 Encargados y talleres</button>
+</div><div id="app"></div>
+</div>
+</div>
+<div id="pagina-alertas" class="vistaPagina" style="display:none"> <div style="display:flex;gap:10px;align-items:center;margin:6px 0 12px"><button class="b2 btnRegresar" onclick="mostrarPagina('inicio')">⬅ Regresar</button><h2 style="margin:0">🔔 Alertas de todos los talleres</h2></div> <div class="card"><p><small>Toca una alerta para ir directo al taller y resolverla.</small></p><div id="alertasAdminList"></div></div> </div> <div id="pagina-registro" class="vistaPagina" style="display:none">
+<div style="display:flex;gap:10px;align-items:center;margin:6px 0 12px"><button class="b2 btnRegresar" onclick="mostrarPagina('inicio')">⬅ Regresar</button><h2 style="margin:0">📋 Todos los registros</h2></div>
+<div class="card" id="secRegistro"><h3 id="tituloLog">Todos los registros</h3>
 <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin-bottom:10px">
 <b>🔎 Filtros - búsqueda personalizada</b>
 <div class="row" style="margin-top:8px">
@@ -52,13 +73,24 @@
 <select id="fGrupo" onchange="render()" style="flex:1"><option value="">Todos los grupos</option></select>
 <button class="b2" onclick="limpiarFiltros()" style="flex:0 0 auto">🧹 Limpiar filtros</button>
 </div>
-<p style="margin:8px 0 0"><small>Este registro es solo del taller que tienes abierto arriba. Escoge el docente y el grupo del menú, y la fecha si la quieres. Puedes combinar fecha + docente + grupo. Los menús salen de los docentes y grupos ya registrados en la bitácora.</small></p>
+<p style="margin:8px 0 0"><small>Aquí quedan guardados <b>todos</b> los registros: profesores, fallas reparadas, cambios en inventario, internet y limpiezas. Por defecto ves solo el taller abierto; el administrador y quien entre en <b>Ver todo</b> pueden cambiar a <b>Todos los laboratorios</b>.</small></p>
 </div>
 </div>
 <div id="log"></div></div>
+<div id="pagina-admins" class="vistaPagina" style="display:none">
+<div style="display:flex;gap:10px;align-items:center;margin:6px 0 12px"><button class="b2 btnRegresar" onclick="mostrarPagina('inicio')">⬅ Regresar</button><h2 style="margin:0">👥 Administradores</h2></div>
+<div class="card" id="cardAdmins"><h3>👥 Administradores</h3><div id="listaAdmins"></div><div id="formNuevoAdmin" style="margin-top:10px"><h4>Dar de alta un administrador</h4><div class="row"><input id="nuevoAdminNombre" placeholder="Nombre del administrador"><input id="nuevoAdminPass" type="password" placeholder="Contraseña temporal"></div><button class="b4" onclick="crearAdmin()">➕ Dar de alta</button><p style="margin:8px 0 0"><small>La contraseña es temporal: cuando entre por primera vez se le pedirá cambiarla. Solo el administrador principal puede dar de alta, restablecer y quitar administradores.</small></p></div><button class="b2" style="margin-top:10px" onclick="cambiarMiPass()">🔑 Cambiar mi contraseña</button></div></div>
+<div id="pagina-respaldo" class="vistaPagina" style="display:none">
+<div style="display:flex;gap:10px;align-items:center;margin:6px 0 12px"><button class="b2 btnRegresar" onclick="mostrarPagina('inicio')">⬅ Regresar</button><h2 style="margin:0">💾 Respaldo</h2></div>
 <div class="card" id="cardRespaldo"><h3>Respaldo</h3><div class="row"><button class="b4" onclick="exportar()">⬇ Exportar respaldo (JSON)</button><button class="b2" onclick="exportarHistorialExcel()">⬇ Descargar historial en Excel</button><button class="b1" onclick="document.getElementById('imp').click()">⬆ Importar respaldo</button><input type="file" id="imp" accept=".json" style="display:none" onchange="importar(event)"></div>
-<h3>Archivo por año</h3><div class="row"><input id="anio" placeholder="Ej: 2026"><button class="b2" onclick="archivar()">Archivar año actual</button></div><div id="archivo"></div>
-<h3>Encargados y talleres</h3><p><small>Registra a cada encargado con su taller. Al entrar con su nombre, cada uno solo verá y trabajará su taller.</small></p><div class="row"><input id="nuevoEncargadoNombre" placeholder="Nombre del encargado" style="flex:2"><select id="nuevoEncargadoTaller" style="flex:1"><option>Programación 1</option><option>Programación 2</option><option>Programación 3</option><option>Programación 4</option><option>Programación 5</option><option>Redes</option><option>Soporte</option><option>TICS</option></select><button class="b1" id="btnAgregarEncargado" onclick="agregarEncargado()">➕ Agregar</button><button class="b2" id="btnCancelarEditarEncargado" style="display:none" onclick="cancelarEditarEncargado()">✖ Cancelar</button></div><div id="listaEncargados"></div></div>
+</div></div>
+<div id="pagina-archivo" class="vistaPagina" style="display:none">
+<div style="display:flex;gap:10px;align-items:center;margin:6px 0 12px"><button class="b2 btnRegresar" onclick="mostrarPagina('inicio')">⬅ Regresar</button><h2 style="margin:0">🗂 Archivo por año</h2></div>
+<div class="card" id="secArchivoWrap"><h3 id="secArchivo">Archivo por año</h3><div class="row"><input id="anio" placeholder="Ej: 2026"><button class="b2" onclick="archivar()">Archivar año actual</button></div><div id="archivo"></div></div>
+</div>
+<div id="pagina-encargados" class="vistaPagina" style="display:none">
+<div style="display:flex;gap:10px;align-items:center;margin:6px 0 12px"><button class="b2 btnRegresar" onclick="mostrarPagina('inicio')">⬅ Regresar</button><h2 style="margin:0">🧑‍🏫 Encargados y talleres</h2></div>
+<div class="card" id="secEncargadosWrap"><h3 id="secEncargados">Encargados y talleres</h3><p><small>Registra a cada encargado con su taller. Al entrar con su nombre, cada uno solo verá y trabajará su taller.</small></p><div class="row"><input id="nuevoEncargadoNombre" placeholder="Nombre del encargado" style="flex:2"><select id="nuevoEncargadoTaller" style="flex:1"><option>Programación 1</option><option>Programación 2</option><option>Programación 3</option><option>Programación 4</option><option>Programación 5</option><option>Redes</option><option>Soporte</option><option>TICS</option></select><button class="b1" id="btnAgregarEncargado" onclick="agregarEncargado()">➕ Agregar</button><button class="b2" id="btnCancelarEditarEncargado" style="display:none" onclick="cancelarEditarEncargado()">✖ Cancelar</button></div><div id="listaEncargados"></div></div></div>
 </div>
 <div id="modalFalla" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:10000;padding:16px;box-sizing:border-box;overflow:auto">
 <div style="max-width:460px;margin:40px auto;background:#fff;border-radius:16px;padding:18px">
@@ -292,6 +324,10 @@
 </div>
 </div>
 <script>
+var _VERSION_BITACORA = "54.9";
+let ADMIN_PASS = "Cetis50admin"; // Contraseña inicial del administrador principal (se cambia desde la tarjeta Administradores)
+function esc(v){ return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
 const HORARIOS={
 "Programación 1":[
 {d:"Lunes",h:"10:45-11:30",m:"Cultura Digital I",doc:"López Vargas Marco Antonio",g:"1F"},
@@ -427,7 +463,8 @@ let ENCARGADOS_DEF=[
 function encargadosPorDefecto(){ return ENCARGADOS_DEF.map(function(e){ return {nombre:e.nombre, taller:e.taller}; }); }
 let state=JSON.parse(localStorage.getItem("bitacora_buena")||"null")||{};
 talleres.forEach(function(t){ if(!state[t]) state[t]={pcs:30,m:{},log:[]}; });
-if(!Array.isArray(state.encargados)) state.encargados=encargadosPorDefecto();
+if(!Array.isArray(state.encargados) || !state.encargados.length) state.encargados=encargadosPorDefecto();
+asegurarAdmins();
 // Programación 3 habilitado con 30 PCs y sin horario (registro manual)
 let cur=talleres[0];
 // ===== SIN CONEXIÓN: cada guardado lleva sello de fecha y equipo =====
@@ -445,11 +482,46 @@ function estadoTaller(tn){
   return "libre";
 }
 function renderTabs(){ let tabsVisibles = talleres; if(window._rol === "encargado" && !window._soloVer && window._miTaller) tabsVisibles = [window._miTaller]; document.getElementById("tabs").innerHTML = tabsVisibles.map(function(t){ let est = estadoTaller(t); let bg = est==="enuso" ? "#dc2626" : (est==="mantenimiento" ? "#64748b" : "#16a34a"); let etiqueta = est==="enuso" ? "🔴 En uso" : (est==="mantenimiento" ? "⚫ Mantenimiento" : "🟢 Libre"); let sel = (t===cur); let al = contarAlertasTaller(t); let badge = (al.inter || al.pcs.length || al.limp) ? ' ⚠️' : ''; return '<div class="tab" style="background:'+bg+';color:#fff;border:2px solid '+(sel ? '#0f172a' : bg)+';box-shadow:'+(sel ? '0 0 0 2px #fff, 0 0 0 4px #0f172a' : 'none')+';font-weight:'+(sel ? '800' : '600')+';cursor:pointer" onclick="cambiarTaller(\''+t+'\')">'+t+badge+'<br><small style="font-size:11px">'+etiqueta+'</small></div>'; }).join(""); }
-function cambiarTaller(t){ if(window._rol === "encargado" && !window._soloVer && window._miTaller && t !== window._miTaller){ alert("Solo puedes entrar a tu taller: " + window._miTaller); return; } cur=t; window._claseSel=null; window._manual=false; render(); }
+function cambiarTaller(t){ if(window._rol === "encargado" && !window._soloVer && window._miTaller && t !== window._miTaller){ alert("Solo puedes entrar a tu taller: " + window._miTaller); return; } cur=t; window._claseSel=null; window._manual=false; window._verTodosLog=false; render(); }
+
+
+function ponerOjitos(){ document.querySelectorAll('input[type="password"]').forEach(function(inp){ if(inp.dataset.ojo) return; inp.dataset.ojo = "1"; var wrap = document.createElement("span"); wrap.className = "ojoWrap"; inp.parentNode.insertBefore(wrap, inp); wrap.appendChild(inp); var b = document.createElement("button"); b.type = "button"; b.className = "ojoBtn"; b.textContent = "👁️"; b.title = "Mostrar / ocultar contraseña"; b.onclick = function(){ var ver = inp.type === "password"; inp.type = ver ? "text" : "password"; b.textContent = ver ? "🙈" : "👁️"; }; wrap.appendChild(b); }); }
+function actualizarMenuApartados(){ document.querySelectorAll("#menuApartados [data-apartado]").forEach(function(btn){ var el = document.getElementById(btn.getAttribute("data-apartado")); var oculto = !el || el.style.display === "none"; var ap = btn.getAttribute("data-apartado"); if(window._rol === "encargado" && (ap === "secArchivo" || ap === "secEncargados")) oculto = true; if(ap === "app"){ if(window._rol === "admin"){ let n = totalAlertasAdmin(); btn.textContent = "🔔 Alertas" + (n ? " ("+n+")" : ""); btn.onclick = function(){ mostrarPagina("alertas"); }; } else { btn.textContent = "📅 Horario y registro"; btn.onclick = function(){ mostrarPagina("inicio"); }; } } btn.style.display = oculto ? "none" : ""; }); }
+function irATodosLosRegistros(btn){ window._tipoRegistro = btn.dataset.tipo; window._verTodosLog = false; window._verTodosTipo = {}; mostrarPagina('registro'); render(); }
+function totalAlertasAdmin(){ let n = 0; talleres.forEach(function(tl){ let a = contarAlertasTaller(tl); n += (a.inter ? 1 : 0) + (a.pcs||[]).length + (a.limp ? 1 : 0); }); return n; }
+function irAAlerta(tipo, taller, pc){
+  cambiarTaller(taller);
+  mostrarPagina('inicio');
+  setTimeout(function(){
+    if(tipo === 'falla' && pc){ abrirReparar(pc); }
+    else if(tipo === 'internet'){ let el = document.getElementById('alertaInternetActiva'); if(el) el.scrollIntoView({behavior:'smooth', block:'center'}); }
+    else if(tipo === 'limpieza'){ let el = document.getElementById('alertaLimpiezaActiva'); if(el) el.scrollIntoView({behavior:'smooth', block:'center'}); }
+  }, 80);
+}
+function renderAlertasAdmin(){
+  let el = document.getElementById("alertasAdminList"); if(!el) return;
+  let html = "";
+  talleres.forEach(function(tl){
+    let a = contarAlertasTaller(tl);
+    if(a.inter) html += '<div class="card" style="background:#fee2e2;border:2px solid #dc2626;cursor:pointer;margin-top:10px" onclick="irAAlerta(\'internet\',\''+tl+'\')"><b>🌐 SIN INTERNET en '+tl+'</b><br><small>'+esc((state[tl].internet||{}).falla||"")+'</small><br><small>Reportada: '+esc((state[tl].internet||{}).reportada||"")+'</small><br><small style="color:#0b3d91">👉 Toca para ir al taller y dar solución</small></div>';
+    (a.pcs||[]).forEach(function(pc){
+      html += '<div class="card" style="background:#fef3c7;border:2px solid #f59e0b;cursor:pointer;margin-top:10px" onclick="irAAlerta(\'falla\',\''+tl+'\',\''+pc+'\')"><b>🖥️ '+pc+' en mantenimiento en '+tl+'</b><br><small>'+esc((state[tl].fallas||{})[pc]||"Falla reportada")+'</small><br><small style="color:#0b3d91">👉 Toca para ir al taller y reparar</small></div>';
+    });
+    if(a.limp) html += '<div class="card" style="background:#fef9c3;border:2px solid #eab308;cursor:pointer;margin-top:10px" onclick="irAAlerta(\'limpieza\',\''+tl+'\')"><b>🧹 Limpieza pendiente en '+tl+'</b><br><small>'+esc((state[tl].limpieza||{}).motivo||"")+'</small><br><small>Reportada: '+esc((state[tl].limpieza||{}).reportada||"")+'</small><br><small style="color:#0b3d91">👉 Toca para ir al taller y marcarla hecha</small></div>';
+  });
+  if(!html) html = '<div style="background:#dcfce7;color:#14532d;border-radius:12px;padding:12px 14px"><b>✅ Sin fallas pendientes en este momento</b><br><small>Todas las computadoras y el internet de los talleres están bien.</small></div>';
+  el.innerHTML = html;
+}
+function mostrarPagina(p){ if(window._rol === "encargado" && (p === "archivo" || p === "encargados")) p = "inicio";
+  document.querySelectorAll(".vistaPagina").forEach(function(v){ v.style.display = (v.id === "pagina-" + p) ? "block" : "none"; });
+  window.scrollTo(0, 0);
+}
 function render(){
-  if(!Array.isArray(state.encargados)) state.encargados=encargadosPorDefecto();
+  if(window._tallerVerTodos !== cur){ window._tallerVerTodos = cur; window._verTodosLog = false; window._tipoRegistro = "Todos"; window._verTodosTipo = {}; }
+  if(!Array.isArray(state.encargados) || !state.encargados.length) state.encargados=encargadosPorDefecto();
+  asegurarAdmins();
   if(window._rol === "encargado" && !window._soloVer && window._miTaller) cur = window._miTaller;
-  poblarSelEncargado(); renderListaEncargados();
+  poblarSelEncargado(); poblarSelAdmin(); renderListaEncargados();
   actualizarAlertasPortada();
   renderTabs();
   let s = state[cur];
@@ -504,32 +576,42 @@ function render(){
   if(esAdmin){ pcsHtml += '<div style="margin-top:10px;text-align:center"><button class="b4" style="padding:11px 18px;font-size:15px" onclick="exportarInventario()">⬇ Exportar inventario en Excel</button><br><small style="color:#64748b">Descarga el inventario de '+cur+' con los números de serie de CPU, Teclado, Ratón y Monitor.</small></div>'; }
   let repHist = (s.reparaciones||[]);
   let histHtml = "";
-  if(repHist.length){ let filasRep = repHist.slice(-10).reverse().map(function(r){ return "<tr><td>"+(r.pc||"")+"</td><td>"+(r.falla||"")+"</td><td>"+(r.solucion||"")+"</td><td>"+(r.solucionada||"")+"</td></tr>"; }).join(""); histHtml = '<div class="card" style="margin-top:14px"><h3>✅ Fallas ya reparadas - '+cur+'</h3><table><tr><th>PC</th><th>Falla reportada</th><th>Solución / mantenimiento dado</th><th>Fecha y hora de solución</th></tr>'+filasRep+'</table></div>'; }
+  if(repHist.length){ let filasRep = repHist.slice(-5).reverse().map(function(r){ return "<tr><td>"+(r.pc||"")+"</td><td>"+(r.falla||"")+"</td><td>"+(r.solucion||"")+"</td><td>"+(r.solucionada||"")+"</td></tr>"; }).join(""); histHtml = '<div class="card" style="margin-top:14px"><h3>✅ Fallas ya reparadas - '+cur+'</h3><table><tr><th>PC</th><th>Falla reportada</th><th>Solución / mantenimiento dado</th><th>Fecha y hora de solución</th></tr>'+filasRep+'</table>'+(repHist.length>5 ? '<div style="text-align:center;margin-top:10px"><button class="b1" data-tipo="Fallas" onclick="irATodosLosRegistros(this)">👁 Ver todos los '+repHist.length+' registros de fallas reparadas</button></div>' : '')+'</div>'; }
   let invCamb = (s.invCambios||[]);
-  if(invCamb.length){ let filasInv = invCamb.slice(-15).reverse().map(function(r){ return "<tr><td>"+(r.pc||"")+"</td><td>"+(r.campo||"")+"</td><td>"+(r.anterior||"Sin registrar")+"</td><td>"+(r.nuevo||"")+"</td><td>"+(r.fecha||"")+"</td></tr>"; }).join(""); histHtml += '<div class="card" style="margin-top:14px"><h3>📋 Cambios en inventario - '+cur+'</h3><table><tr><th>PC</th><th>Campo</th><th>Anterior</th><th>Nuevo</th><th>Fecha y hora</th></tr>'+filasInv+'</table></div>'; }
+  if(invCamb.length){ let filasInv = invCamb.slice(-5).reverse().map(function(r){ return "<tr><td>"+(r.pc||"")+"</td><td>"+(r.campo||"")+"</td><td>"+(r.anterior||"Sin registrar")+"</td><td>"+(r.nuevo||"")+"</td><td>"+(r.fecha||"")+"</td></tr>"; }).join(""); histHtml += '<div class="card" style="margin-top:14px"><h3>📋 Cambios en inventario - '+cur+'</h3><table><tr><th>PC</th><th>Campo</th><th>Anterior</th><th>Nuevo</th><th>Fecha y hora</th></tr>'+filasInv+'</table>'+(invCamb.length>5 ? '<div style="text-align:center;margin-top:10px"><button class="b1" data-tipo="Inventario" onclick="irATodosLosRegistros(this)">👁 Ver todos los '+invCamb.length+' registros de cambios en inventario</button></div>' : '')+'</div>'; }
   let inter = s.internet || null;
   let internetHtml = "";
   if(inter && inter.activa){
-    internetHtml = '<div style="background:#fee2e2;border:2px solid #dc2626;border-radius:12px;padding:12px;margin-top:14px"><b>🌐 SIN INTERNET en '+cur+'</b><br><small style="color:#7f1d1d">🛠️ '+(inter.falla||"")+'</small><br><small>Reportada: '+(inter.reportada||"")+'</small><br><button class="b4" style="margin-top:8px" onclick="abrirInternetSol()">✅ Ya se dio solución al internet</button></div>';
+    internetHtml = '<div id="alertaInternetActiva" style="background:#fee2e2;border:2px solid #dc2626;border-radius:12px;padding:12px;margin-top:14px"><b>🌐 SIN INTERNET en '+cur+'</b><br><small style="color:#7f1d1d">🛠️ '+(inter.falla||"")+'</small><br><small>Reportada: '+(inter.reportada||"")+'</small><br><button class="b4" style="margin-top:8px" onclick="abrirInternetSol()">✅ Ya se dio solución al internet</button></div>';
   } else {
     internetHtml = '<div style="margin-top:14px"><button class="b3" onclick="abrirInternet()">🌐 Reportar falla de internet en este taller</button></div>';
   }
   let interHist = (s.internetHist||[]);
-  if(interHist.length){ let filasInter = interHist.slice(-10).reverse().map(function(r){ return "<tr><td>"+(r.falla||"")+"</td><td>"+(r.solucion||"")+"</td><td>"+(r.reportada||"")+"</td><td>"+(r.solucionada||"")+"</td></tr>"; }).join(""); histHtml += '<div class="card" style="margin-top:14px"><h3>🌐 Fallas de internet ya solucionadas - '+cur+'</h3><table><tr><th>Falla reportada</th><th>Solución dada</th><th>Reportada</th><th>Fecha y hora de solución</th></tr>'+filasInter+'</table></div>'; }
+  if(interHist.length){ let filasInter = interHist.slice(-5).reverse().map(function(r){ return "<tr><td>"+(r.falla||"")+"</td><td>"+(r.solucion||"")+"</td><td>"+(r.reportada||"")+"</td><td>"+(r.solucionada||"")+"</td></tr>"; }).join(""); histHtml += '<div class="card" style="margin-top:14px"><h3>🌐 Fallas de internet ya solucionadas - '+cur+'</h3><table><tr><th>Falla reportada</th><th>Solución dada</th><th>Reportada</th><th>Fecha y hora de solución</th></tr>'+filasInter+'</table>'+(interHist.length>5 ? '<div style="text-align:center;margin-top:10px"><button class="b1" data-tipo="Internet" onclick="irATodosLosRegistros(this)">👁 Ver todos los '+interHist.length+' registros de fallas de internet</button></div>' : '')+'</div>'; }
   let limp = s.limpieza || null;
   let limpiezaHtml = "";
   if(limp && limp.activa){
-    limpiezaHtml = '<div style="background:#fef9c3;border:2px solid #eab308;border-radius:12px;padding:12px;margin-top:10px"><b>🧹 Limpieza pendiente en '+cur+'</b><br><small style="color:#713f12">🧹 '+(limp.motivo||"")+'</small><br><small>Reportada: '+(limp.reportada||"")+'</small><br><button class="b4" style="margin-top:8px" onclick="abrirLimpiezaHecho()">✅ Ya se hizo la limpieza</button></div>';
+    limpiezaHtml = '<div id="alertaLimpiezaActiva" style="background:#fef9c3;border:2px solid #eab308;border-radius:12px;padding:12px;margin-top:10px"><b>🧹 Limpieza pendiente en '+cur+'</b><br><small style="color:#713f12">🧹 '+(limp.motivo||"")+'</small><br><small>Reportada: '+(limp.reportada||"")+'</small><br><button class="b4" style="margin-top:8px" onclick="abrirLimpiezaHecho()">✅ Ya se hizo la limpieza</button></div>';
   } else {
     limpiezaHtml = '<div style="margin-top:10px"><button class="b2" style="background:#facc15" onclick="abrirLimpieza()">🧹 Reportar limpieza en este taller</button></div>';
   }
   let limpHist = (s.limpiezaHist||[]);
-  if(limpHist.length){ let filasLimp = limpHist.slice(-10).reverse().map(function(r){ return "<tr><td>"+(r.motivo||"")+"</td><td>"+(r.hecho||"")+"</td><td>"+(r.reportada||"")+"</td><td>"+(r.realizada||"")+"</td></tr>"; }).join(""); histHtml += '<div class="card" style="margin-top:14px"><h3>🧹 Limpiezas realizadas - '+cur+'</h3><table><tr><th>Motivo reportado</th><th>Qué se realizó</th><th>Reportada</th><th>Fecha y hora realizada</th></tr>'+filasLimp+'</table></div>'; }
+  if(limpHist.length){ let filasLimp = limpHist.slice(-5).reverse().map(function(r){ return "<tr><td>"+(r.motivo||"")+"</td><td>"+(r.hecho||"")+"</td><td>"+(r.reportada||"")+"</td><td>"+(r.realizada||"")+"</td></tr>"; }).join(""); histHtml += '<div class="card" style="margin-top:14px"><h3>🧹 Limpiezas realizadas - '+cur+'</h3><table><tr><th>Motivo reportado</th><th>Qué se realizó</th><th>Reportada</th><th>Fecha y hora realizada</th></tr>'+filasLimp+'</table>'+(limpHist.length>5 ? '<div style="text-align:center;margin-top:10px"><button class="b1" data-tipo="Limpiezas" onclick="irATodosLosRegistros(this)">👁 Ver todos los '+limpHist.length+' registros de limpiezas</button></div>' : '')+'</div>'; }
   let filaReactivar = '';
   document.getElementById("app").innerHTML = '<div class="card">'+horarioHtml+registrarHtml+pcsPanelHtml+'<div style="height:24px"></div>'+filaReactivar+internetHtml+limpiezaHtml+'<p style="text-align:center;margin:6px 0 2px"><small style="color:#64748b">👆 Toca el 🔄 junto al nombre de la PC para ver su inventario.</small></p><div class="grid" style="margin-top:18px">'+pcsHtml+'</div></div>'+histHtml;
   let tituloLog = document.getElementById("tituloLog");
-  if(tituloLog) tituloLog.textContent = "Registro de profesores - " + cur;
-  let logs = (state[cur].log||[]).map(function(l){ return {fecha:l.fecha, entrada:l.entrada, salida:(l.salida||"-"), m:l.m, doc:l.doc, g:l.g, pcs:(l.pcs||"-")}; });
+  if(tituloLog) tituloLog.textContent = "Todos los registros - " + cur;
+  let puedeVerTodosLabs = (window._rol === "admin" || !!window._soloVer);
+  if(!puedeVerTodosLabs) window._alcanceRegistros = "taller";
+  let alcance = window._alcanceRegistros || "taller";
+  let labsAlcance = (alcance === "todos") ? talleres : [cur];
+  let logs = [];
+  labsAlcance.forEach(function(tn){
+    let st = state[tn] || {};
+    (st.log||[]).forEach(function(l){
+      logs.push({fecha:l.fecha, entrada:l.entrada, salida:(l.salida||"-"), m:l.m, doc:l.doc, g:l.g, pcs:(l.pcs||"-"), taller:tn});
+    });
+  });
   let totalLogs = logs.length;
   let docentesUnicos = []; let gruposUnicos = [];
   logs.forEach(function(l){ if(l.doc && docentesUnicos.indexOf(l.doc)===-1) docentesUnicos.push(l.doc); if(l.g && gruposUnicos.indexOf(l.g)===-1) gruposUnicos.push(l.g); });
@@ -549,19 +631,95 @@ function render(){
   let fGru = ((document.getElementById("fGrupo")||{}).value||"").toLowerCase().trim();
   let fFecTxt = "";
   if(fFec){ let pp = fFec.split("-"); fFecTxt = pp[2]+"/"+pp[1]+"/"+pp[0]; }
-  logs = logs.filter(function(l){
+
+  function ordFechaTxt(s){
+    s = String(s||"");
+    let mm = s.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+    if(mm){
+      let d = new Date(+mm[3], +mm[2]-1, +mm[1]);
+      let h = s.match(/(\d{1,2}):(\d{2})(?::(\d{2}))?\s*([ap])\.?\s*m\.?/i);
+      if(h){ let hh = +h[1]; if(/p/i.test(h[4]) && hh<12) hh+=12; if(/a/i.test(h[4]) && hh===12) hh=0; d.setHours(hh, +h[2], +(h[3]||0)); }
+      return d.getTime();
+    }
+    let m2 = s.match(/(\d{4})-(\d{2})-(\d{2})/);
+    if(m2) return new Date(+m2[1], +m2[2]-1, +m2[3]).getTime();
+    return 0;
+  }
+  let tipoSel = window._tipoRegistro || "Todos";
+  if(!window._verTodosTipo) window._verTodosTipo = {};
+  let colTaller = (alcance === "todos") ? ["Taller"] : [];
+  function celdaTaller(tn){ return (alcance === "todos") ? [esc(tn||"")] : []; }
+
+  // --- Profesores: formato con sus columnas ---
+  let logsProf = logs.filter(function(l){
     if(fFecTxt && l.fecha !== fFecTxt) return false;
     if(fGru && (l.g||"").toLowerCase().indexOf(fGru) === -1) return false;
     if(fDoc && (l.doc||"").toLowerCase().indexOf(fDoc) === -1) return false;
     return true;
   });
-  window._logsFiltrados = logs;
-  let filas = logs.map(function(l, idx){ let pcsTxt = (l.pcs||"-"); let turnoTxt = turnoDeLog(l); let nPcs = (pcsTxt === "-" || pcsTxt.indexOf("Sin computadoras") >= 0) ? 0 : pcsTxt.split(",").filter(function(x){ return x.trim(); }).length; let celdaPcs = (nPcs === 0) ? pcsTxt : '<button class="b2" style="padding:6px 10px;font-size:12px" onclick="verPcsUsadas('+idx+')">🖥️ Consulta de PCs utilizadas ('+nPcs+')</button>'; return "<tr><td>"+l.fecha+"</td><td>"+l.entrada+"</td><td>"+l.salida+"</td><td>"+l.m+"</td><td>"+l.doc+"</td><td>"+l.g+"</td><td>"+(turnoTxt==="Vespertino" ? "🌙 Vespertino" : "☀️ Matutino")+"</td><td>"+celdaPcs+"</td></tr>"; }).join("");
-  document.getElementById("log").innerHTML = "<p><small>Mostrando <b>"+logs.length+"</b> de <b>"+totalLogs+"</b> registros de <b>"+cur+"</b>"+((fDoc||fFec||fGru) ? " con los filtros puestos" : "")+"</small></p><table><tr><th>Fecha</th><th>Entrada</th><th>Salida</th><th>Materia</th><th>Docente</th><th>Grupo</th><th>Turno</th><th>PCs utilizadas</th></tr>"+(filas||"<tr><td colspan=8>Sin registros en este taller con esos filtros</td></tr>")+"</table>";
+  logsProf.sort(function(a,b){ return ordFechaTxt((b.fecha||"") + " " + (b.entrada||"")) - ordFechaTxt((a.fecha||"") + " " + (a.entrada||"")); });
+  window._logsFiltrados = logsProf;
+  let filasProf = logsProf.map(function(l, idx){
+    let pcsTxt = (l.pcs||"-");
+    let nPcs = (pcsTxt === "-" || pcsTxt.indexOf("Sin computadoras") >= 0) ? 0 : pcsTxt.split(",").filter(function(x){ return x.trim(); }).length;
+    let celdaPcs = (nPcs === 0) ? esc(pcsTxt) : '<button class="b2" style="padding:6px 10px;font-size:12px" onclick="verPcsUsadas('+idx+')">🖥️ Consulta de PCs utilizadas ('+nPcs+')</button>';
+    let turnoTxt = turnoDeLog(l);
+    return celdaTaller(l.taller).concat([esc(l.fecha||""), esc(l.entrada||""), esc(l.salida||"-"), esc(l.m||""), esc(l.doc||""), esc(l.g||""), (turnoTxt==="Vespertino" ? "🌙 Vespertino" : "☀️ Matutino"), celdaPcs]);
+  });
+  function recolectar(campo){
+    let out = [];
+    labsAlcance.forEach(function(tn){ let st = state[tn] || {}; (st[campo]||[]).forEach(function(r){ out.push({taller:tn, r:r}); }); });
+    return out;
+  }
+  let fallasAgg = recolectar("reparaciones");
+  let invAgg = recolectar("invCambios");
+  let interAgg = recolectar("internetHist");
+  let limpAgg = recolectar("limpiezaHist");
+  let totalTodos = logs.length + fallasAgg.length + invAgg.length + interAgg.length + limpAgg.length;
+  let fallasOrd = fallasAgg.slice().sort(function(a,b){ return ordFechaTxt(b.r.solucionada) - ordFechaTxt(a.r.solucionada); });
+  let filasFallas = fallasOrd.filter(function(o){ return !fFecTxt || (o.r.solucionada||"").indexOf(fFecTxt) !== -1; }).map(function(o){
+    let r = o.r; return celdaTaller(o.taller).concat([esc(r.pc||""), esc(r.falla||""), esc(r.solucion||""), esc(r.solucionada||"")]);
+  });
+  let invOrd = invAgg.slice().sort(function(a,b){ return ordFechaTxt(b.r.fecha) - ordFechaTxt(a.r.fecha); });
+  let filasInv = invOrd.filter(function(o){ return !fFecTxt || (o.r.fecha||"").indexOf(fFecTxt) !== -1; }).map(function(o){
+    let r = o.r; return celdaTaller(o.taller).concat([esc(r.pc||""), esc(r.campo||""), esc(r.anterior||"Sin registrar"), esc(r.nuevo||""), esc(r.fecha||"")]);
+  });
+  let interOrd = interAgg.slice().sort(function(a,b){ return ordFechaTxt(b.r.solucionada) - ordFechaTxt(a.r.solucionada); });
+  let filasInter = interOrd.filter(function(o){ return !fFecTxt || (o.r.solucionada||"").indexOf(fFecTxt) !== -1; }).map(function(o){
+    let r = o.r; return celdaTaller(o.taller).concat([esc(r.falla||""), esc(r.solucion||""), esc(r.reportada||""), esc(r.solucionada||"")]);
+  });
+  let limpOrd = limpAgg.slice().sort(function(a,b){ return ordFechaTxt(b.r.realizada) - ordFechaTxt(a.r.realizada); });
+  let filasLimp = limpOrd.filter(function(o){ return !fFecTxt || (o.r.realizada||"").indexOf(fFecTxt) !== -1; }).map(function(o){
+    let r = o.r; return celdaTaller(o.taller).concat([esc(r.motivo||""), esc(r.hecho||""), esc(r.reportada||""), esc(r.realizada||"")]);
+  });
+  let secciones = [
+    {clave:"Profesores", titulo:"👨‍🏫 Profesores que entraron al taller", columnas:colTaller.concat(["Fecha","Entrada","Salida","Materia","Docente","Grupo","Turno","PCs utilizadas"]), filas:filasProf},
+    {clave:"Fallas", titulo:"✅ Fallas ya reparadas", columnas:colTaller.concat(["PC","Falla reportada","Solución / mantenimiento dado","Fecha y hora de solución"]), filas:filasFallas},
+    {clave:"Inventario", titulo:"📋 Cambios en inventario", columnas:colTaller.concat(["PC","Campo","Anterior","Nuevo","Fecha y hora"]), filas:filasInv},
+    {clave:"Internet", titulo:"🌐 Fallas de internet ya solucionadas", columnas:colTaller.concat(["Falla reportada","Solución dada","Reportada","Fecha y hora de solución"]), filas:filasInter},
+    {clave:"Limpiezas", titulo:"🧹 Limpiezas realizadas", columnas:colTaller.concat(["Motivo reportado","Qué se realizó","Reportada","Fecha y hora realizada"]), filas:filasLimp}
+  ];
+  function pintarSeccion(sec){
+    let mostrarTodos = !!window._verTodosTipo[sec.clave];
+    let vis = mostrarTodos ? sec.filas : sec.filas.slice(0,5);
+    let cuerpo = vis.map(function(c){ return "<tr>"+c.map(function(x){ return "<td>"+x+"</td>"; }).join("")+"</tr>"; }).join("");
+    return '<div class="card" style="margin-top:14px"><h3>'+sec.titulo+' ('+sec.filas.length+')</h3><table><tr>'+sec.columnas.map(function(c){ return "<th>"+c+"</th>"; }).join("")+'</tr>'+(cuerpo||'<tr><td colspan='+sec.columnas.length+'>Sin registros en este taller con esos filtros</td></tr>')+'</table>'+(sec.filas.length>5 ? '<div style="text-align:center;margin-top:10px"><button class="b1" onclick="window._verTodosTipo[\''+sec.clave+'\']='+(!mostrarTodos)+';render()">'+(mostrarTodos ? "🔼 Mostrar solo los 5 más recientes" : "👁 Ver todos los "+sec.filas.length+" registros")+'</button></div>' : '')+'</div>';
+  }
+  let tipos = [["Todos","📋 Todos"],["Profesores","👨‍🏫 Profesores"],["Fallas","✅ Fallas reparadas"],["Inventario","📋 Inventario"],["Internet","🌐 Internet"],["Limpiezas","🧹 Limpiezas"]];
+  let conteo = {"Profesores":logs.length, "Fallas":fallasAgg.length, "Inventario":invAgg.length, "Internet":interAgg.length, "Limpiezas":limpAgg.length};
+  let chips = tipos.map(function(tp){
+    let n = tp[0]==="Todos" ? totalTodos : conteo[tp[0]];
+    let act = (tipoSel===tp[0]);
+    return '<button class="b2" style="'+(act ? 'background:#0b3d91;color:#fff;' : '')+'padding:8px 12px;font-size:13px" onclick="window._tipoRegistro=\''+tp[0]+'\';window._verTodosLog=false;render()">'+tp[1]+' ('+n+')</button>';
+  }).join(" ");
+  let selAlcance = puedeVerTodosLabs ? '<div class="row" style="flex-wrap:wrap;margin-bottom:10px"><button class="b2" style="'+(alcance==="taller" ? 'background:#0b3d91;color:#fff;' : '')+'padding:8px 12px;font-size:13px" onclick="window._alcanceRegistros=\'taller\';render()">📍 Solo este taller</button><button class="b2" style="'+(alcance==="todos" ? 'background:#0b3d91;color:#fff;' : '')+'padding:8px 12px;font-size:13px" onclick="window._alcanceRegistros=\'todos\';render()">🏫 Todos los laboratorios</button></div>' : "";
+  let htmlSecciones = (tipoSel==="Todos" ? secciones : secciones.filter(function(x){ return x.clave===tipoSel; })).map(pintarSeccion).join("");
+  document.getElementById("log").innerHTML = '<p><small><b>'+totalTodos+'</b> registros en total de <b>'+(alcance==="todos" ? "todos los laboratorios" : cur)+'</b> - mostrando solo los 5 más recientes de cada apartado'+((fDoc||fFec||fGru) ? " con los filtros puestos" : "")+'</small></p>' + selAlcance + '<div class="row" style="flex-wrap:wrap;margin-bottom:10px">'+chips+'</div>' + htmlSecciones;
+renderAlertasAdmin(); ponerOjitos(); actualizarMenuApartados();
 }
 function verPcsUsadas(idx){
   let l = (window._logsFiltrados||[])[idx]; if(!l) return;
-  let det = document.getElementById("pcsModalDetalle"); if(det) det.innerHTML = "<b>"+(l.doc||"")+"</b> - Grupo "+(l.g||"")+" - Turno "+turnoDeLog(l)+"<br>"+(l.m||"")+"<br>"+(l.fecha||"")+" - Entrada "+(l.entrada||"")+" - Salida "+(l.salida||"");
+  let det = document.getElementById("pcsModalDetalle"); if(det) det.innerHTML = ((l.taller) ? "<b>🏫 "+esc(l.taller)+"</b><br>" : "") + "<b>"+(l.doc||"")+"</b> - Grupo "+(l.g||"")+" - Turno "+turnoDeLog(l)+"<br>"+(l.m||"")+"<br>"+(l.fecha||"")+" - Entrada "+(l.entrada||"")+" - Salida "+(l.salida||"");
   let lista = String(l.pcs||"").split(",").map(function(x){ return x.trim(); }).filter(function(x){ return x; });
   let chips = document.getElementById("pcsModalChips"); if(chips) chips.innerHTML = lista.map(function(pc){ return '<div style="background:#dcfce7;border:2px solid #16a34a;border-radius:10px;padding:10px 6px;text-align:center;font-weight:bold">'+pc+'</div>'; }).join("");
   let tot = document.getElementById("pcsModalTotal"); if(tot) tot.textContent = "Total de computadoras utilizadas: " + lista.length;
@@ -570,7 +728,7 @@ function verPcsUsadas(idx){
 function cerrarPcsUsadas(){
   let mod = document.getElementById("modalPcs"); if(mod) mod.style.display = "none";
 }
-function limpiarFiltros(){ ["fDocente","fFecha","fGrupo"].forEach(function(id){ let e=document.getElementById(id); if(e) e.value=""; }); render(); }
+function limpiarFiltros(){ ["fDocente","fFecha","fGrupo"].forEach(function(id){ let e=document.getElementById(id); if(e) e.value=""; }); window._tipoRegistro="Todos"; window._verTodosLog=false; window._verTodosTipo={}; render(); }
 function toggleHorario(){ window._horarioAbierto = !window._horarioAbierto; render(); }
 function filtrarDiaHorario(d){ window._diaHorario = d; render(); }
 function elegirClase(i){ window._claseSel = i; window._manual = false; render(); }
@@ -796,7 +954,8 @@ function cerrarInventario(){
 function guardarInventario(){
   if(window._rol !== "admin"){ alert("Solo el administrador puede editar el inventario."); return; }
   let pass = (document.getElementById("invPass").value || "");
-  if(pass !== ADMIN_PASS){ alert("Contraseña del administrador incorrecta. No se guardó nada."); return; }
+  if(!pass){ alert("Escribe tu contraseña para confirmar el cambio."); return; }
+  if(!passAdminValida(pass)){ alert("Contraseña del administrador incorrecta. No se guardó nada."); return; }
   if(!_invPC) return;
   let nuevos = {
     cpu: (document.getElementById("invCpu").value || "").trim(),
@@ -825,7 +984,7 @@ function verCambiosInventario(id){
   let tit = document.getElementById("invCambTituloPC"); if(tit) tit.textContent = id;
   let tt = document.getElementById("invCambTituloTaller"); if(tt) tt.textContent = cur;
   let lista = document.getElementById("invCambLista");
-  let cambios = (state[cur].invCambios||[]).filter(function(r){ return r.pc === id; }).slice(-15).reverse();
+  let cambios = (state[cur].invCambios||[]).filter(function(r){ return r.pc === id; }).slice(-5).reverse();
   if(!cambios.length){
     lista.innerHTML = '<div style="background:#f8fafc;border-radius:10px;padding:10px"><small>Aún no hay cambios registrados en el inventario de esta PC.</small></div>';
   } else {
@@ -1024,6 +1183,107 @@ function estadoVacio(st){
 let syncPendiente = localStorage.getItem("bitacora_pendiente") === "1";
 let sincronizando = false;
 function marcarPendiente(v){ syncPendiente = !!v; localStorage.setItem("bitacora_pendiente", syncPendiente ? "1" : "0"); try{ actualizarEstadoTurso(); }catch(e){} }
+
+function unionJson(a, b){
+  let vistos = {};
+  let out = [];
+  (b || []).concat(a || []).forEach(function(x){
+    let k = JSON.stringify(x);
+    if(!vistos[k]){ vistos[k] = true; out.push(x); }
+  });
+  return out;
+}
+function fusionarLogs(a, b){
+  let porClave = {};
+  let orden = [];
+  (b || []).concat(a || []).forEach(function(l){
+    let clave = [l.fecha||"", l.entrada||"", l.doc||"", l.g||"", l.m||""].join("|");
+    if(!porClave[clave]){ porClave[clave] = JSON.parse(JSON.stringify(l)); orden.push(clave); return; }
+    let ex = porClave[clave];
+    if(!ex.salida && l.salida) ex.salida = l.salida;
+    if(!ex.pcs && l.pcs) ex.pcs = l.pcs;
+  });
+  return orden.map(function(k){ return porClave[k]; });
+}
+// Junta lo de este equipo con lo del servidor SIN BORRAR NADA:
+// las fallas, internet y limpieza pendientes sobreviven, y una falla
+// ya reparada en otro equipo no revive.
+function fusionarEstados(local, remoto){
+  let L = local || {};
+  let R = remoto || {};
+  let f = {};
+  talleres.forEach(function(tn){
+    let lt = L[tn] || {};
+    let rt = R[tn] || {};
+    let ft = {};
+    ft.pcs = lt.pcs || rt.pcs || 30;
+    ft.log = fusionarLogs(lt.log, rt.log);
+    ft.reparaciones = unionJson(lt.reparaciones, rt.reparaciones);
+    ft.internetHist = unionJson(lt.internetHist, rt.internetHist);
+    ft.limpiezaHist = unionJson(lt.limpiezaHist, rt.limpiezaHist);
+    ft.invCambios = unionJson(lt.invCambios, rt.invCambios);
+    let inv = {};
+    Object.keys(rt.inventario || {}).forEach(function(k){ inv[k] = JSON.parse(JSON.stringify(rt.inventario[k])); });
+    Object.keys(lt.inventario || {}).forEach(function(k){ inv[k] = JSON.parse(JSON.stringify(lt.inventario[k])); });
+    ft.inventario = inv;
+    let fallas = {};
+    Object.keys(rt.fallas || {}).forEach(function(k){ fallas[k] = rt.fallas[k]; });
+    Object.keys(lt.fallas || {}).forEach(function(k){ fallas[k] = lt.fallas[k]; });
+    let reps = ft.reparaciones;
+    Object.keys(fallas).forEach(function(pc){
+      let ya = reps.some(function(r){ return r.pc === pc && r.falla === fallas[pc]; });
+      if(ya) delete fallas[pc];
+    });
+    ft.fallas = fallas;
+    function activaSinResolver(actL, actR, hist, campoTexto, campoSol){
+      let cand = (actL && actL.activa) ? actL : (actR && actR.activa) ? actR : null;
+      let habia = !!cand;
+      if(cand){
+        let resuelta = hist.some(function(h){ return h[campoTexto] === cand[campoTexto] && h[campoSol]; });
+        if(resuelta) return null;
+        return JSON.parse(JSON.stringify(cand));
+      }
+      return habia ? null : (rt[campoTexto === "falla" ? "internet" : "limpieza"] || lt[campoTexto === "falla" ? "internet" : "limpieza"] || null);
+    }
+    ft.internet = activaSinResolver(lt.internet, rt.internet, ft.internetHist, "falla", "solucion");
+    ft.limpieza = activaSinResolver(lt.limpieza, rt.limpieza, ft.limpiezaHist, "motivo", "hecho");
+    let m = {};
+    for(let i = 1; i <= ft.pcs; i++){
+      let id = "PC-" + String(i).padStart(2, "0");
+      let lm = (lt.m || {})[id] || "Libre";
+      let rm = (rt.m || {})[id] || "Libre";
+      if(ft.fallas[id]){ m[id] = "Mantenimiento"; continue; }
+      if(lm === "Mantenimiento" || rm === "Mantenimiento"){
+        let fL = (lt.fallas || {})[id];
+        let fR = (rt.fallas || {})[id];
+        let reparado = reps.some(function(r){ return r.pc === id && (r.falla === fL || r.falla === fR); });
+        m[id] = reparado ? "Libre" : "Mantenimiento";
+        continue;
+      }
+      if(lm === "Ocupado" || rm === "Ocupado"){ m[id] = "Ocupado"; continue; }
+      m[id] = "Libre";
+    }
+    ft.m = m;
+    Object.keys(rt).forEach(function(k){ if(!(k in ft)) ft[k] = JSON.parse(JSON.stringify(rt[k])); });
+    Object.keys(lt).forEach(function(k){ if(!(k in ft)) ft[k] = JSON.parse(JSON.stringify(lt[k])); });
+    f[tn] = ft;
+  });
+  let enc = {};
+  (R.encargados || []).concat(L.encargados || []).forEach(function(e){ if(e && e.nombre) enc[e.nombre] = {nombre: e.nombre, taller: e.taller}; });
+  let admMap = {};
+  (R.admins || []).concat(L.admins || []).forEach(function(a){ if(!a || !a.nombre) return; let k = a.nombre.toLowerCase(); if(!admMap[k]) admMap[k] = a; else { let ex = admMap[k]; if(ex.temporal && !a.temporal) admMap[k] = a; } });
+  let listaAdm = Object.keys(admMap).map(function(k){ return admMap[k]; });
+  if(!listaAdm.some(function(a){ return a && a.principal; })) listaAdm.unshift({nombre:"Administrador principal", pass: ADMIN_PASS, principal:true, temporal:false});
+  f.admins = listaAdm;
+  let listaEnc = Object.keys(enc).map(function(k){ return enc[k]; });
+  if(!listaEnc.length) listaEnc = encargadosPorDefecto();
+  f.encargados = listaEnc;
+  Object.keys(R).forEach(function(k){ if(talleres.indexOf(k) < 0 && k !== "encargados" && k !== "admins" && k !== "_meta") f[k] = JSON.parse(JSON.stringify(R[k])); });
+  Object.keys(L).forEach(function(k){ if(talleres.indexOf(k) < 0 && k !== "encargados" && k !== "admins" && k !== "_meta") f[k] = JSON.parse(JSON.stringify(L[k])); });
+  f._meta = {updatedAt: Date.now(), device: DEVICE_ID};
+  return f;
+}
+
 async function sincronizar(){
   if(!tursoActivo || sincronizando) return;
   sincronizando = true;
@@ -1031,14 +1291,13 @@ async function sincronizar(){
     let j = await tursoQuery("SELECT value FROM records WHERE collection='bitacora' AND id='estado'");
     let remoto = null;
     try{ let val = extraerValorTurso(j); if(val) remoto = JSON.parse(val); }catch(e){}
-    let localTs = (state._meta && state._meta.updatedAt) || 0;
-    let remTs = (remoto && remoto._meta && remoto._meta.updatedAt) || 0;
-    let localVacio = estadoVacio(state);
-    let remotoVacio = remoto ? estadoVacio(remoto) : true;
-    if(remoto && (remTs > localTs || (localVacio && !remotoVacio))){
-      state = remoto; save(); render(); actualizarAlertasPortada(); marcarPendiente(false);
-    } else if(!localVacio || remotoVacio){
-      let ok = await tursoGuardar();
+    if(remoto && Object.keys(remoto).length){
+      state = fusionarEstados(state, remoto);
+      save(); render(); actualizarAlertasPortada();
+      let ok = await tursoGuardar(true);
+      if(ok) marcarPendiente(false);
+    } else {
+      let ok = await tursoGuardar(true);
       if(ok) marcarPendiente(false);
     }
     yaSincronizado = true;
@@ -1071,10 +1330,19 @@ function extraerValorTurso(j){
     return celda;
   }catch(e){ return null; }
 }
-async function tursoGuardar(){
+async function tursoGuardar(yaFusionado){
   if(!tursoActivo) return false;
   if(!yaSincronizado && estadoVacio(state)){ marcarPendiente(true); return false; }
   try{
+    if(!yaFusionado){
+      let j = await tursoQuery("SELECT value FROM records WHERE collection='bitacora' AND id='estado'");
+      let remoto = null;
+      try{ let val = extraerValorTurso(j); if(val) remoto = JSON.parse(val); }catch(e){}
+      if(remoto && Object.keys(remoto).length){
+        state = fusionarEstados(state, remoto);
+        save(); render(); actualizarAlertasPortada();
+      }
+    }
     await tursoQuery("CREATE TABLE IF NOT EXISTS records (collection TEXT, id TEXT, value TEXT, PRIMARY KEY (collection, id))");
     let r = await tursoQuery("INSERT OR REPLACE INTO records (collection, id, value) VALUES ('bitacora','estado', ?)", [{type:"text", value: JSON.stringify(state)}]);
     if(!r || !r.results) throw new Error("Sin respuesta del servidor");
@@ -1087,7 +1355,12 @@ async function tursoCargar(){
   let j = await tursoQuery("SELECT value FROM records WHERE collection='bitacora' AND id='estado'");
   try{
     let val = extraerValorTurso(j);
-    if(val){ let remoto = JSON.parse(val); if(remoto && Object.keys(remoto).length>0){ let localTs = (state._meta && state._meta.updatedAt) || 0; let remTs = (remoto._meta && remoto._meta.updatedAt) || 0; if(syncPendiente && localTs > remTs){ alert("Tienes cambios guardados en esta computadora que son más nuevos que los del servidor. Se conservaron los de aquí y se subirán solos al volver el internet."); marcarPendiente(true); return false; } state = remoto; localStorage.setItem("bitacora_buena", JSON.stringify(state)); render(); actualizarAlertasPortada(); return true; } }
+    if(val){ let remoto = JSON.parse(val); if(remoto && Object.keys(remoto).length>0){
+      state = fusionarEstados(state, remoto);
+      localStorage.setItem("bitacora_buena", JSON.stringify(state)); render(); actualizarAlertasPortada();
+      await tursoGuardar(true);
+      return true;
+    } }
   }catch(e){ window._ultimoErrorTurso = "No se pudo leer lo guardado: " + e.message; }
   return false;
 }
@@ -1107,7 +1380,13 @@ function actualizarEstadoTurso(){
   if(syncPendiente){ el.textContent = "🟡 Sin conexión: guardado en esta computadora. Se subirá solo al volver el internet."; return; }
   el.textContent = "✅ Conectado. Pulsa para traer lo último.";
 }
-let ADMIN_PASS = "Cetis50admin";
+function adminsPorDefecto(){ return [{nombre:"Administrador principal", pass: ADMIN_PASS, principal:true, temporal:false}]; }
+function asegurarAdmins(){
+  if(!Array.isArray(state.admins) || !state.admins.length) state.admins = adminsPorDefecto();
+  else if(!state.admins.some(function(a){ return a && a.principal; })) state.admins.unshift({nombre:"Administrador principal", pass: ADMIN_PASS, principal:true, temporal:false});
+}
+function passAdminValida(v){ return (state.admins || []).some(function(a){ return a && a.pass === v; }); }
+function adminActual(){ return (state.admins || []).filter(function(a){ return a && a.nombre === window._adminActual; })[0] || null; }
 function contarAlertasTaller(taller){
   let st = state[taller]; if(!st) return {inter:0, pcs:[]};
   let pcs = [];
@@ -1135,6 +1414,7 @@ function actualizarAlertasPortada(){
 function aplicarRol(){
   let port = document.getElementById("portada");
   let resp = document.getElementById("cardRespaldo");
+  let cardA = document.getElementById("cardAdmins");
   let txt = document.getElementById("textoRol");
   let ban = document.getElementById("bannerSoloVer");
   actualizarAlertasPortada();
@@ -1143,17 +1423,107 @@ function aplicarRol(){
   if(!window._rol){ if(port) port.style.display = "block"; if(txt) txt.textContent = "Entraste como: —"; return; }
   if(port) port.style.display = "none";
   if(txt){
-    if(window._rol === "admin") txt.textContent = "Entraste como: Administrador 🔐";
+    if(window._rol === "admin") txt.textContent = "Entraste como: " + (window._adminActual || "Administrador") + " 🔐";
     else if(window._soloVer) txt.textContent = "Entraste como: Encargado — Ver todo (solo ver 👀)";
     else txt.textContent = "Entraste como: " + (window._encargadoNombre || "Encargado") + " — " + (window._miTaller || "");
   }
   if(resp) resp.style.display = (window._rol === "admin" ? "block" : "none");
+  if(cardA){ cardA.style.display = (window._rol === "admin" ? "block" : "none"); if(window._rol === "admin") renderAdmins(); }
 }
 function entrarAdmin(){
-  let v = document.getElementById("passAdmin").value;
-  if(v !== ADMIN_PASS){ alert("Contraseña incorrecta. Intenta de nuevo."); return; }
-  document.getElementById("passAdmin").value = "";
-  window._rol = "admin"; aplicarRol(); render();
+  asegurarAdmins();
+  let sel = document.getElementById("selAdmin");
+  let idx = sel ? parseInt(sel.value || "0", 10) : 0; if(isNaN(idx)) idx = 0;
+  let adm = (state.admins || [])[idx];
+  let inp = document.getElementById("passAdmin");
+  let v = inp ? (inp.value || "") : "";
+  if(!adm){ alert("Elige qué administrador eres."); return; }
+  if(!v){ alert("Escribe tu contraseña para entrar."); try{ inp.focus(); }catch(e){} return; }
+  if(v !== adm.pass){ alert("Contraseña incorrecta. Intenta de nuevo."); inp.value = ""; try{ inp.focus(); }catch(e){} return; }
+  inp.value = "";
+  window._rol = "admin"; window._adminActual = adm.nombre; window._esPrincipal = !!adm.principal;
+  aplicarRol(); render();
+  if(adm.temporal){ window._cambioObligatorio = true; setTimeout(function(){ abrirCambioPass(true); }, 60); }
+}
+function poblarSelAdmin(){
+  let sel = document.getElementById("selAdmin"); if(!sel) return;
+  let actual = sel.value;
+  let html = "";
+  (state.admins || []).forEach(function(a, i){ html += '<option value="' + i + '">' + esc(a.nombre) + (a.principal ? " (principal)" : "") + '</option>'; });
+  sel.innerHTML = html;
+  if(actual) sel.value = actual;
+}
+function abrirCambioPass(obligatorio){
+  window._cambioObligatorio = !!obligatorio;
+  let tit = document.getElementById("tituloCambioPass");
+  let txt = document.getElementById("textoCambioPass");
+  if(tit) tit.textContent = obligatorio ? "🔑 Cambia tu contraseña temporal" : "🔑 Cambiar mi contraseña";
+  if(txt) txt.textContent = obligatorio ? "Tu contraseña es temporal. Elige una nueva para seguir." : "Escribe tu contraseña nueva dos veces.";
+  document.getElementById("nuevaPass1").value = ""; document.getElementById("nuevaPass2").value = "";
+  document.getElementById("modalCambioPass").style.display = "block";
+  setTimeout(function(){ try{ document.getElementById("nuevaPass1").focus(); }catch(e){} }, 50);
+}
+function confirmarCambioPass(){
+  let n1 = (document.getElementById("nuevaPass1").value || "");
+  let n2 = (document.getElementById("nuevaPass2").value || "");
+  if(!n1){ alert("Escribe tu contraseña nueva."); return; }
+  if(n1.length < 4){ alert("Tu contraseña nueva debe tener al menos 4 caracteres."); return; }
+  if(n1 !== n2){ alert("Las contraseñas no coinciden. Escríbelas igual dos veces."); document.getElementById("nuevaPass2").value = ""; return; }
+  let adm = adminActual(); if(!adm){ alert("No se encontró tu cuenta de administrador."); return; }
+  adm.pass = n1; adm.temporal = false;
+  save(); tursoGuardar();
+  document.getElementById("modalCambioPass").style.display = "none";
+  window._cambioObligatorio = false;
+  alert("✅ Contraseña cambiada. Ya puedes seguir.");
+  renderAdmins();
+}
+function cancelarCambioPass(){
+  document.getElementById("modalCambioPass").style.display = "none";
+  if(window._cambioObligatorio){ window._cambioObligatorio = false; alert("Debes cambiar tu contraseña temporal para entrar."); salirRol(); }
+}
+function crearAdmin(){
+  if(!window._esPrincipal){ alert("Solo el administrador principal puede dar de alta administradores."); return; }
+  let nom = (document.getElementById("nuevoAdminNombre").value || "").trim();
+  let tmp = (document.getElementById("nuevoAdminPass").value || "");
+  if(!nom){ alert("Escribe el nombre del nuevo administrador."); return; }
+  if(!tmp){ alert("Escribe una contraseña temporal para el nuevo administrador."); return; }
+  asegurarAdmins();
+  if(state.admins.some(function(a){ return a.nombre.toLowerCase() === nom.toLowerCase(); })){ alert("Ya existe un administrador con ese nombre."); return; }
+  state.admins.push({nombre: nom, pass: tmp, principal: false, temporal: true});
+  document.getElementById("nuevoAdminNombre").value = ""; document.getElementById("nuevoAdminPass").value = "";
+  save(); tursoGuardar(); renderAdmins();
+  alert("Administrador dado de alta. Su contraseña es temporal: cuando entre por primera vez se le pedirá cambiarla.");
+}
+function restablecerPassAdmin(i){
+  if(!window._esPrincipal){ alert("Solo el administrador principal puede restablecer contraseñas."); return; }
+  let adm = (state.admins || [])[i]; if(!adm || adm.principal){ alert("La contraseña del administrador principal no se restablece aquí. Usa 'Cambiar mi contraseña'."); return; }
+  let nueva = prompt("Nueva contraseña temporal para " + adm.nombre + ":");
+  if(nueva === null) return;
+  nueva = (nueva || "").trim();
+  if(!nueva){ alert("Escribe una contraseña temporal."); return; }
+  adm.pass = nueva; adm.temporal = true;
+  save(); tursoGuardar(); renderAdmins();
+  alert("Contraseña restablecida. " + adm.nombre + " entrará con esta contraseña temporal y se le pedirá cambiarla.");
+}
+function eliminarAdmin(i){
+  if(!window._esPrincipal){ alert("Solo el administrador principal puede quitar administradores."); return; }
+  let adm = (state.admins || [])[i]; if(!adm || adm.principal){ alert("No se puede quitar al administrador principal."); return; }
+  if(!confirm("¿Quitar al administrador " + adm.nombre + "? Ya no podrá entrar.")) return;
+  state.admins.splice(i, 1);
+  save(); tursoGuardar(); renderAdmins();
+}
+function cambiarMiPass(){ abrirCambioPass(false); }
+function renderAdmins(){
+  let lista = document.getElementById("listaAdmins"); if(!lista) return;
+  let esPrinc = !!window._esPrincipal;
+  let html = "";
+  (state.admins || []).forEach(function(a, i){
+    html += '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px"><span style="flex:1"><b>' + esc(a.nombre) + '</b>' + (a.principal ? ' ⭐ Principal' : '') + (a.temporal ? ' 🔑 Contraseña temporal pendiente' : '') + '</span>';
+    if(esPrinc && !a.principal) html += '<button class="b2" onclick="restablecerPassAdmin(' + i + ')">🔑 Restablecer contraseña</button><button class="b2" onclick="eliminarAdmin(' + i + ')">🗑 Quitar</button>';
+    html += '</div>';
+  });
+  lista.innerHTML = html;
+  let form = document.getElementById("formNuevoAdmin"); if(form) form.style.display = esPrinc ? "block" : "none";
 }
 function poblarSelEncargado(){
   let sel = document.getElementById("selEncargado"); if(!sel) return;
@@ -1168,7 +1538,7 @@ function poblarSelEncargado(){
 function entrarEncargado(){
   let sel = document.getElementById("selEncargado");
   let v = sel ? sel.value : "";
-  if(!v){ alert("Elige tu nombre en el menú. Si tu nombre no aparece, pídele al administrador que te registre."); return; }
+  if(!v){ alert("Elige tu nombre en el menú. Si tu nombre no aparece, pídele al administrador que te registre."); try{ sel.focus(); }catch(e){} return; }
   if(v === "VER_TODO"){
     window._rol = "encargado"; window._soloVer = true; window._miTaller = null; window._encargadoNombre = "Ver todo";
   } else {
@@ -1225,7 +1595,7 @@ function renderListaEncargados(){
     return '<div class="row" style="align-items:center;margin-top:6px"><span style="flex:1"><b>'+e.nombre+'</b> — '+e.taller+'</span><button class="b2" onclick="editarEncargado('+i+')">✏️ Editar</button><button class="b2" onclick="eliminarEncargado('+i+')">🗑 Quitar</button></div>';
   }).join("");
 }
-function salirRol(){ window._rol = null; window._soloVer = false; window._miTaller = null; window._encargadoNombre = ""; cur = talleres[0]; aplicarRol(); render(); window.scrollTo(0,0); }
+function salirRol(){ window._rol = null; window._soloVer = false; window._miTaller = null; window._encargadoNombre = ""; window._adminActual = ""; window._esPrincipal = false; window._cambioObligatorio = false; cur = talleres[0]; aplicarRol(); render(); window.scrollTo(0,0); }
 render();
 aplicarRol();
 actualizarEstadoTurso();
@@ -1244,4 +1614,17 @@ document.addEventListener("keydown", function(e){
   let tg = e.target;
   if(tg && /INPUT|TEXTAREA|SELECT/.test(tg.tagName)) e.preventDefault();
 }, true);
+
+function hayRegistroEnCurso(){   if(window._manual) return true;   if(window._claseSel != null) return true;   if(window._pendientePCs && window._pendienteTaller === cur) return true;   var ids = ["doc","mat","gru"];   for(var i=0;i<ids.length;i++){ var el = document.getElementById(ids[i]); if(el && (el.value||"").trim()) return true; }   return false; }
+
+setInterval(function(){
+  if(document.hidden) return;
+  if(typeof tursoActivo !== "undefined" && !tursoActivo) return;
+  var ae = document.activeElement;
+  if(ae && /INPUT|TEXTAREA|SELECT/.test(ae.tagName)) return;
+  var idsModal = ["modalCambioPass","modalFalla","modalReparar","modalInternet","modalInternetSol","modalPcs","modalLimpieza","modalLimpiezaHecho","modalInventario","modalInvCambios"];
+  for(var i=0;i<idsModal.length;i++){ var mm = document.getElementById(idsModal[i]); if(mm && mm.style.display === "block") return; }
+  if(hayRegistroEnCurso()) return;
+  try{ if(typeof tursoCargar === "function") tursoCargar(); }catch(e){}
+}, 20000);
 </script></body></html>
