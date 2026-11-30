@@ -15,7 +15,7 @@
 
 .btnRegresar{font-size:15px;padding:10px 18px}
 </style></head>
-<body><header><h1>CETIS No. 050 - Mariano Matamoros y Guridi</h1><p>Bitácora de Laboratorios / Talleres</p><span class="badge">VERSIÓN 55 - BUENA</span></header>
+<body><header><h1>CETIS No. 050 - Mariano Matamoros y Guridi</h1><p>Bitácora de Laboratorios / Talleres</p><span class="badge">VERSIÓN 55.2 - BUENA</span></header>
 <div id="portada" style="position:fixed;inset:0;background:#0b3d91;z-index:9999;overflow:auto;padding:18px 14px 30px;box-sizing:border-box">
 <div style="max-width:760px;margin:0 auto;text-align:center;color:#fff">
 <p style="font-size:14px;letter-spacing:2px;margin:6px 0 0">CETIS No. 050 - MARIANO MATAMOROS Y GURIDI</p>
@@ -334,7 +334,7 @@
 </div>
 </div>
 <script>
-var _VERSION_BITACORA = "55";
+var _VERSION_BITACORA = "55.2";
 let ADMIN_PASS = "Cetis50admin"; // Contraseña inicial del administrador principal (se cambia desde la tarjeta Administradores)
 function esc(v){ return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
 
@@ -1175,7 +1175,7 @@ let yaSincronizado = false;
 function estadoVacio(st){
   try{
     if(!st || typeof st !== "object") return true;
-    if(st._meta && st._meta.updatedAt) return false;     if(st.materialAdquirido && st.materialAdquirido.length) return false;
+    if(st._meta && st._meta.updatedAt) return false;     if(st.materialAdquirido && st.materialAdquirido.length) return false;     if(st._borrados && st._borrados.length) return false;
     for(let k in st){
       if(k === "_meta") continue;
       let w = st[k]; if(!w || typeof w !== "object") continue;
@@ -1221,6 +1221,7 @@ function fusionarLogs(a, b){
 function fusionarEstados(local, remoto){
   let L = local || {};
   let R = remoto || {};
+  let borrados = unionJson(L._borrados, R._borrados);
   let f = {};
   talleres.forEach(function(tn){
     let lt = L[tn] || {};
@@ -1228,6 +1229,7 @@ function fusionarEstados(local, remoto){
     let ft = {};
     ft.pcs = lt.pcs || rt.pcs || 30;
     ft.log = fusionarLogs(lt.log, rt.log);
+    if(borrados.length){ ft.log = ft.log.filter(function(l){ return borrados.indexOf([l.fecha||"", l.entrada||"", l.doc||"", l.g||"", l.m||""].join("|")) === -1; }); }
     ft.reparaciones = unionJson(lt.reparaciones, rt.reparaciones);
     ft.internetHist = unionJson(lt.internetHist, rt.internetHist);
     ft.limpiezaHist = unionJson(lt.limpiezaHist, rt.limpiezaHist);
@@ -1283,6 +1285,8 @@ function fusionarEstados(local, remoto){
   let admMap = {};
   (R.admins || []).concat(L.admins || []).forEach(function(a){ if(!a || !a.nombre) return; let k = a.nombre.toLowerCase(); if(!admMap[k]) admMap[k] = a; else { let ex = admMap[k]; if(ex.temporal && !a.temporal) admMap[k] = a; } });
   let listaAdm = Object.keys(admMap).map(function(k){ return admMap[k]; });
+  let yaPrincipal = false;
+  listaAdm = listaAdm.filter(function(a){ if(a && a.principal){ if(yaPrincipal) return false; yaPrincipal = true; } return true; });
   if(!listaAdm.some(function(a){ return a && a.principal; })) listaAdm.unshift({nombre:"Administrador", pass: ADMIN_PASS, principal:true, temporal:false});
   f.admins = listaAdm;
   let listaEnc = Object.keys(enc).map(function(k){ return enc[k]; });
@@ -1291,6 +1295,7 @@ function fusionarEstados(local, remoto){
   Object.keys(R).forEach(function(k){ if(talleres.indexOf(k) < 0 && k !== "encargados" && k !== "admins" && k !== "_meta") f[k] = JSON.parse(JSON.stringify(R[k])); });
   Object.keys(L).forEach(function(k){ if(talleres.indexOf(k) < 0 && k !== "encargados" && k !== "admins" && k !== "_meta") f[k] = JSON.parse(JSON.stringify(L[k])); });
   f.materialAdquirido = unionJson(L.materialAdquirido, R.materialAdquirido);
+  f._borrados = borrados;
   f._meta = {updatedAt: Date.now(), device: DEVICE_ID};
   return f;
 }
@@ -1521,7 +1526,7 @@ function eliminarAdmin(i){
   let adm = (state.admins || [])[i]; if(!adm || adm.principal){ alert("No se puede quitar al administrador principal."); return; }
   if(!confirm("¿Quitar al administrador " + adm.nombre + "? Ya no podrá entrar.")) return;
   state.admins.splice(i, 1);
-  save(); tursoGuardar(); renderAdmins();
+  save(); tursoGuardar(true); renderAdmins();
 }
 function cambiarMiPass(){ abrirCambioPass(false); }
 function renderAdmins(){
@@ -1596,7 +1601,7 @@ function eliminarEncargado(i){
   let e = (state.encargados || [])[i]; if(!e) return;
   if(!confirm("¿Quitar a " + e.nombre + " (" + e.taller + ") de la lista de encargados?")) return;
   state.encargados.splice(i, 1);
-  save(); tursoGuardar(); render(); poblarSelEncargado(); renderListaEncargados();
+  save(); tursoGuardar(true); render(); poblarSelEncargado(); renderListaEncargados();
 }
 function renderListaEncargados(){
   let d = document.getElementById("listaEncargados"); if(!d) return;
@@ -1619,7 +1624,10 @@ function borrarRegistroClase(idx){
   if(pos < 0){ pos = arr.findIndex(function(x){ return x && x.fecha === l.fecha && x.entrada === l.entrada && x.doc === l.doc && x.g === l.g && x.m === l.m; }); }
   if(pos < 0){ alert("No se pudo ubicar ese registro para borrarlo."); return; }
   arr.splice(pos, 1);
-  save(); tursoGuardar(); render();
+  let claveBorrado = [l.fecha||"", l.entrada||"", l.doc||"", l.g||"", l.m||""].join("|");
+  if(!Array.isArray(state._borrados)) state._borrados = [];
+  if(state._borrados.indexOf(claveBorrado) === -1) state._borrados.push(claveBorrado);
+  save(); tursoGuardar(true); render();
   alert("Registro borrado.");
 }
 function formatoFechaMat(f){
@@ -1663,7 +1671,7 @@ function eliminarMaterial(i){
   let m = (state.materialAdquirido||[])[i]; if(!m) return;
   if(!confirm("¿Borrar " + m.articulo + " × " + m.cantidad + " (" + formatoFechaMat(m.fecha) + ")?")) return;
   state.materialAdquirido.splice(i, 1);
-  save(); tursoGuardar(); renderMaterial();
+  save(); tursoGuardar(true); renderMaterial();
 }
 function salirRol(){ window._rol = null; window._soloVer = false; window._miTaller = null; window._encargadoNombre = ""; window._adminActual = ""; window._esPrincipal = false; window._cambioObligatorio = false; cur = talleres[0]; aplicarRol(); render(); window.scrollTo(0,0); }
 render();
