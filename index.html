@@ -15,7 +15,7 @@
 
 .btnRegresar{font-size:15px;padding:10px 18px}
 </style></head>
-<body><header><h1>CETIS No. 050 - Mariano Matamoros y Guridi</h1><p>Bitácora de Laboratorios / Talleres</p><span class="badge">VERSIÓN 55.2 - BUENA</span></header>
+<body><header><h1>CETIS No. 050 - Mariano Matamoros y Guridi</h1><p>Bitácora de Laboratorios / Talleres</p><span class="badge">VERSIÓN 55.3 - BUENA</span></header>
 <div id="portada" style="position:fixed;inset:0;background:#0b3d91;z-index:9999;overflow:auto;padding:18px 14px 30px;box-sizing:border-box">
 <div style="max-width:760px;margin:0 auto;text-align:center;color:#fff">
 <p style="font-size:14px;letter-spacing:2px;margin:6px 0 0">CETIS No. 050 - MARIANO MATAMOROS Y GURIDI</p>
@@ -334,7 +334,7 @@
 </div>
 </div>
 <script>
-var _VERSION_BITACORA = "55.2";
+var _VERSION_BITACORA = "55.3";
 let ADMIN_PASS = "Cetis50admin"; // Contraseña inicial del administrador principal (se cambia desde la tarjeta Administradores)
 function esc(v){ return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
 
@@ -1287,6 +1287,7 @@ function fusionarEstados(local, remoto){
   let listaAdm = Object.keys(admMap).map(function(k){ return admMap[k]; });
   let yaPrincipal = false;
   listaAdm = listaAdm.filter(function(a){ if(a && a.principal){ if(yaPrincipal) return false; yaPrincipal = true; } return true; });
+  listaAdm.forEach(function(a){ if(a && a.principal) a.nombre = "Administrador"; });
   if(!listaAdm.some(function(a){ return a && a.principal; })) listaAdm.unshift({nombre:"Administrador", pass: ADMIN_PASS, principal:true, temporal:false});
   f.admins = listaAdm;
   let listaEnc = Object.keys(enc).map(function(k){ return enc[k]; });
@@ -1400,9 +1401,11 @@ function adminsPorDefecto(){ return [{nombre:"Administrador", pass: ADMIN_PASS, 
 function asegurarAdmins(){
   if(!Array.isArray(state.admins) || !state.admins.length) state.admins = adminsPorDefecto();
   else if(!state.admins.some(function(a){ return a && a.principal; })) state.admins.unshift({nombre:"Administrador", pass: ADMIN_PASS, principal:true, temporal:false});
+  let visto = false;
+  state.admins = state.admins.filter(function(a){ if(a && a.principal){ if(visto) return false; visto = true; a.nombre = "Administrador"; } return true; });
 }
 function passAdminValida(v){ return (state.admins || []).some(function(a){ return a && a.pass === v; }); }
-function adminActual(){ return (state.admins || []).filter(function(a){ return a && a.nombre === window._adminActual; })[0] || null; }
+function adminActual(){ let l = (state.admins || []).filter(function(a){ return a && a.nombre === window._adminActual; })[0] || null; if(l) return l; if(window._esPrincipal){ return (state.admins || []).filter(function(a){ return a && a.principal; })[0] || null; } return null; }
 function contarAlertasTaller(taller){
   let st = state[taller]; if(!st) return {inter:0, pcs:[]};
   let pcs = [];
@@ -1462,6 +1465,7 @@ function entrarAdmin(){
   if(adm.temporal){ window._cambioObligatorio = true; setTimeout(function(){ abrirCambioPass(true); }, 60); }
 }
 function poblarSelAdmin(){
+  asegurarAdmins();
   let sel = document.getElementById("selAdmin"); if(!sel) return;
   let actual = sel.value;
   let html = "";
@@ -1614,10 +1618,7 @@ function renderListaEncargados(){
 function borrarRegistroClase(idx){
   if(!window._esPrincipal){ alert("Solo el administrador principal puede borrar registros."); return; }
   let l = (window._logsFiltrados||[])[idx]; if(!l){ alert("No se encontró ese registro."); return; }
-  let adm = adminActual();
-  let pass = prompt("Para borrar este registro escribe tu contraseña de administrador principal:");
-  if(pass === null) return;
-  if(!adm || pass !== adm.pass){ alert("Contraseña incorrecta. No se borró nada."); return; }
+  // Ya entraste con tu contraseña de administrador principal, no se vuelve a pedir.
   if(!confirm("¿Borrar el registro de " + (l.doc||"") + " (" + (l.fecha||"") + " " + (l.entrada||"") + ") en " + (l.taller||"") + "? Esta acción no se puede deshacer.")) return;
   let arr = ((state[l.taller]||{}).log || []);
   let pos = (typeof l._idx === "number" && arr[l._idx]) ? l._idx : -1;
