@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bitácora CETIS No. 050 - Versión 55.4</title>
+<title>Bitácora CETIS No. 050 - Versión 55.5</title>
 <style>body{font-family:Arial,sans-serif;margin:0;background:#f3f6fb;color:#1a2333}header{background:#0b3d91;color:#fff;padding:18px;text-align:center}header h1{margin:0;font-size:22px}header p{margin:4px 0}.badge{background:#16a34a;color:#fff;display:inline-block;padding:6px 12px;border-radius:20px;font-weight:bold}.wrap{max-width:1100px;margin:auto;padding:14px}.tabs{display:flex;flex-wrap:wrap;gap:8px}.tab{border:1px solid #cbd5e1;background:#fff;padding:9px 12px;border-radius:10px;cursor:pointer}.tab.active{background:#0b3d91;color:#fff}.card{background:#fff;border-radius:14px;padding:14px;margin-top:12px;box-shadow:0 2px 10px rgba(0,0,0,.06)}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.pc{border:2px solid #e2e8f0;border-radius:12px;padding:10px;text-align:center}
 .pc .pc-back{display:none}
 .pc.volteada .pc-front{display:none}
@@ -15,7 +15,7 @@
 
 .btnRegresar{font-size:15px;padding:10px 18px}
 </style></head>
-<body><header><h1>CETIS No. 050 - Mariano Matamoros y Guridi</h1><p>Bitácora de Laboratorios / Talleres</p><span class="badge">VERSIÓN 55.4 - BUENA</span></header>
+<body><header><h1>CETIS No. 050 - Mariano Matamoros y Guridi</h1><p>Bitácora de Laboratorios / Talleres</p><span class="badge">VERSIÓN 55.5 - BUENA</span></header>
 <div id="portada" style="position:fixed;inset:0;background:#0b3d91;z-index:9999;overflow:auto;padding:18px 14px 30px;box-sizing:border-box">
 <div style="max-width:760px;margin:0 auto;text-align:center;color:#fff">
 <p style="font-size:14px;letter-spacing:2px;margin:6px 0 0">CETIS No. 050 - MARIANO MATAMOROS Y GURIDI</p>
@@ -334,7 +334,7 @@
 </div>
 </div>
 <script>
-var _VERSION_BITACORA = "55.4";
+var _VERSION_BITACORA = "55.5";
   try{ document.title = "Bitácora CETIS No. 050 - Versión " + _VERSION_BITACORA; }catch(e){}
 let ADMIN_PASS = "Cetis50admin"; // Contraseña inicial del administrador principal (se cambia desde la tarjeta Administradores)
 function esc(v){ return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
@@ -670,7 +670,8 @@ function render(){
   });
   logsProf.sort(function(a,b){ return ordFechaTxt((b.fecha||"") + " " + (b.entrada||"")) - ordFechaTxt((a.fecha||"") + " " + (a.entrada||"")); });
   window._logsFiltrados = logsProf;
-  let filasProf = logsProf.map(function(l, idx){
+  let clavesProf = [];
+  let filasProf = logsProf.map(function(l, idx){ clavesProf.push(claveRegistro("Profesores", l.taller, l));
     let pcsTxt = (l.pcs||"-");
     let nPcs = (pcsTxt === "-" || pcsTxt.indexOf("Sin computadoras") >= 0) ? 0 : pcsTxt.split(",").filter(function(x){ return x.trim(); }).length;
     let celdaPcs = (nPcs === 0) ? esc(pcsTxt) : '<button class="b2" style="padding:6px 10px;font-size:12px" onclick="verPcsUsadas('+idx+')">🖥️ Consulta de PCs utilizadas ('+nPcs+')</button>';
@@ -688,33 +689,45 @@ function render(){
   let limpAgg = recolectar("limpiezaHist");
   let totalTodos = logs.length + fallasAgg.length + invAgg.length + interAgg.length + limpAgg.length;
   let fallasOrd = fallasAgg.slice().sort(function(a,b){ return ordFechaTxt(b.r.solucionada) - ordFechaTxt(a.r.solucionada); });
+  let clavesFallas = [];
   let filasFallas = fallasOrd.filter(function(o){ return !fFecTxt || (o.r.solucionada||"").indexOf(fFecTxt) !== -1; }).map(function(o){
-    let r = o.r; return celdaTaller(o.taller).concat([esc(r.pc||""), esc(r.falla||""), esc(r.solucion||""), esc(r.solucionada||"")]);
+    clavesFallas.push(claveRegistro("Fallas", o.taller, o.r)); let r = o.r; return celdaTaller(o.taller).concat([esc(r.pc||""), esc(r.falla||""), esc(r.solucion||""), esc(r.solucionada||"")]);
   });
   let invOrd = invAgg.slice().sort(function(a,b){ return ordFechaTxt(b.r.fecha) - ordFechaTxt(a.r.fecha); });
+  let clavesInv = [];
   let filasInv = invOrd.filter(function(o){ return !fFecTxt || (o.r.fecha||"").indexOf(fFecTxt) !== -1; }).map(function(o){
-    let r = o.r; return celdaTaller(o.taller).concat([esc(r.pc||""), esc(r.campo||""), esc(r.anterior||"Sin registrar"), esc(r.nuevo||""), esc(r.fecha||"")]);
+    clavesInv.push(claveRegistro("Inventario", o.taller, o.r)); let r = o.r; return celdaTaller(o.taller).concat([esc(r.pc||""), esc(r.campo||""), esc(r.anterior||"Sin registrar"), esc(r.nuevo||""), esc(r.fecha||"")]);
   });
   let interOrd = interAgg.slice().sort(function(a,b){ return ordFechaTxt(b.r.solucionada) - ordFechaTxt(a.r.solucionada); });
+  let clavesInter = [];
   let filasInter = interOrd.filter(function(o){ return !fFecTxt || (o.r.solucionada||"").indexOf(fFecTxt) !== -1; }).map(function(o){
-    let r = o.r; return celdaTaller(o.taller).concat([esc(r.falla||""), esc(r.solucion||""), esc(r.reportada||""), esc(r.solucionada||"")]);
+    clavesInter.push(claveRegistro("Internet", o.taller, o.r)); let r = o.r; return celdaTaller(o.taller).concat([esc(r.falla||""), esc(r.solucion||""), esc(r.reportada||""), esc(r.solucionada||"")]);
   });
   let limpOrd = limpAgg.slice().sort(function(a,b){ return ordFechaTxt(b.r.realizada) - ordFechaTxt(a.r.realizada); });
+  let clavesLimp = [];
   let filasLimp = limpOrd.filter(function(o){ return !fFecTxt || (o.r.realizada||"").indexOf(fFecTxt) !== -1; }).map(function(o){
-    let r = o.r; return celdaTaller(o.taller).concat([esc(r.motivo||""), esc(r.hecho||""), esc(r.reportada||""), esc(r.realizada||"")]);
+    clavesLimp.push(claveRegistro("Limpiezas", o.taller, o.r)); let r = o.r; return celdaTaller(o.taller).concat([esc(r.motivo||""), esc(r.hecho||""), esc(r.reportada||""), esc(r.realizada||"")]);
   });
   let secciones = [
-    {clave:"Profesores", titulo:"👨‍🏫 Profesores que entraron al taller", columnas:colTaller.concat(["Fecha","Entrada","Salida","Materia","Docente","Grupo","Turno","PCs utilizadas"]).concat(window._esPrincipal ? ["Borrar"] : []), filas:filasProf},
-    {clave:"Fallas", titulo:"✅ Fallas ya reparadas", columnas:colTaller.concat(["PC","Falla reportada","Solución / mantenimiento dado","Fecha y hora de solución"]), filas:filasFallas},
-    {clave:"Inventario", titulo:"📋 Cambios en inventario", columnas:colTaller.concat(["PC","Campo","Anterior","Nuevo","Fecha y hora"]), filas:filasInv},
-    {clave:"Internet", titulo:"🌐 Fallas de internet ya solucionadas", columnas:colTaller.concat(["Falla reportada","Solución dada","Reportada","Fecha y hora de solución"]), filas:filasInter},
-    {clave:"Limpiezas", titulo:"🧹 Limpiezas realizadas", columnas:colTaller.concat(["Motivo reportado","Qué se realizó","Reportada","Fecha y hora realizada"]), filas:filasLimp}
+    {clave:"Profesores", titulo:"👨‍🏫 Profesores que entraron al taller", columnas:colTaller.concat(["Fecha","Entrada","Salida","Materia","Docente","Grupo","Turno","PCs utilizadas"]).concat(window._esPrincipal ? ["Borrar"] : []), filas:filasProf, claves:clavesProf},
+    {clave:"Fallas", titulo:"✅ Fallas ya reparadas", columnas:colTaller.concat(["PC","Falla reportada","Solución / mantenimiento dado","Fecha y hora de solución"]), filas:filasFallas, claves:clavesFallas},
+    {clave:"Inventario", titulo:"📋 Cambios en inventario", columnas:colTaller.concat(["PC","Campo","Anterior","Nuevo","Fecha y hora"]), filas:filasInv, claves:clavesInv},
+    {clave:"Internet", titulo:"🌐 Fallas de internet ya solucionadas", columnas:colTaller.concat(["Falla reportada","Solución dada","Reportada","Fecha y hora de solución"]), filas:filasInter, claves:clavesInter},
+    {clave:"Limpiezas", titulo:"🧹 Limpiezas realizadas", columnas:colTaller.concat(["Motivo reportado","Qué se realizó","Reportada","Fecha y hora realizada"]), filas:filasLimp, claves:clavesLimp}
   ];
   function pintarSeccion(sec){
     let mostrarTodos = !!window._verTodosTipo[sec.clave];
     let vis = mostrarTodos ? sec.filas : sec.filas.slice(0,5);
-    let cuerpo = vis.map(function(c){ return "<tr>"+c.map(function(x){ return "<td>"+x+"</td>"; }).join("")+"</tr>"; }).join("");
-    return '<div class="card" style="margin-top:14px"><h3>'+sec.titulo+' ('+sec.filas.length+')</h3><table><tr>'+sec.columnas.map(function(c){ return "<th>"+c+"</th>"; }).join("")+'</tr>'+(cuerpo||'<tr><td colspan='+sec.columnas.length+'>Sin registros en este taller con esos filtros</td></tr>')+'</table>'+(sec.filas.length>5 ? '<div style="text-align:center;margin-top:10px"><button class="b1" onclick="window._verTodosTipo[\''+sec.clave+'\']='+(!mostrarTodos)+';render()">'+(mostrarTodos ? "🔼 Mostrar solo los 5 más recientes" : "👁 Ver todos los "+sec.filas.length+" registros")+'</button></div>' : '')+'</div>';
+    let visClaves = mostrarTodos ? (sec.claves || []) : (sec.claves || []).slice(0,5);
+    if(!window._clavesVisibles) window._clavesVisibles = {};
+    window._clavesVisibles[sec.clave] = visClaves;
+    let selB = window._selBorrar || {};
+    let todoSel = visClaves.length > 0 && visClaves.every(function(k){ return selB[k]; });
+    let colCheck = window._esPrincipal ? '<th title="Seleccionar todo"><input type="checkbox" ' + (todoSel ? 'checked' : '') + ' onchange="toggleSelBorrarTodos(\'' + sec.clave + '\', this.checked)"></th>' : '';
+    let nSelB = Object.keys(selB).filter(function(k){ return k.indexOf(sec.clave + "|") === 0; }).length;
+    let btnBorrarSel = window._esPrincipal ? '<div style="text-align:center;margin-top:10px"><button class="b2" style="background:#dc2626;color:#fff;padding:10px 16px" onclick="borrarSeleccionados(\'' + sec.clave + '\')">\uD83D\uDDD1 Borrar seleccionados (' + nSelB + ')</button></div>' : '';
+    let cuerpo = vis.map(function(c, i){ let chk = (window._esPrincipal && visClaves[i]) ? '<td><input type="checkbox" ' + (selB[visClaves[i]] ? 'checked' : '') + ' onchange="toggleSelBorrarIdx(\'' + sec.clave + '\', ' + i + ', this.checked)"></td>' : ''; return "<tr>"+chk+c.map(function(x){ return "<td>"+x+"</td>"; }).join("")+"</tr>"; }).join("");
+    return '<div class="card" style="margin-top:14px"><h3>'+sec.titulo+' ('+sec.filas.length+')</h3><table><tr>'+colCheck+sec.columnas.map(function(c){ return "<th>"+c+"</th>"; }).join("")+'</tr>'+(cuerpo||'<tr><td colspan='+(sec.columnas.length+(window._esPrincipal?1:0))+'>Sin registros en este taller con esos filtros</td></tr>')+'</table>'+btnBorrarSel+(sec.filas.length>5 ? '<div style="text-align:center;margin-top:10px"><button class="b1" onclick="window._verTodosTipo[\''+sec.clave+'\']='+(!mostrarTodos)+';render()">'+(mostrarTodos ? "🔼 Mostrar solo los 5 más recientes" : "👁 Ver todos los "+sec.filas.length+" registros")+'</button></div>' : '')+'</div>';
   }
   let tipos = [["Todos","📋 Todos"],["Profesores","👨‍🏫 Profesores"],["Fallas","✅ Fallas reparadas"],["Inventario","📋 Inventario"],["Internet","🌐 Internet"],["Limpiezas","🧹 Limpiezas"]];
   let conteo = {"Profesores":logs.length, "Fallas":fallasAgg.length, "Inventario":invAgg.length, "Internet":interAgg.length, "Limpiezas":limpAgg.length};
@@ -1219,6 +1232,45 @@ function fusionarLogs(a, b){
 // Junta lo de este equipo con lo del servidor SIN BORRAR NADA:
 // las fallas, internet y limpieza pendientes sobreviven, y una falla
 // ya reparada en otro equipo no revive.
+
+function claveRegistro(tipo, taller, r){
+  r = r || {};
+  if(tipo === "Profesores") return ["Profesores", taller||"", r.fecha||"", r.entrada||"", r.doc||"", r.g||"", r.m||""].join("|");
+  if(tipo === "Fallas") return ["Fallas", taller||"", r.pc||"", r.falla||"", r.solucion||"", r.solucionada||""].join("|");
+  if(tipo === "Inventario") return ["Inventario", taller||"", r.pc||"", r.campo||"", r.anterior||"", r.nuevo||"", r.fecha||""].join("|");
+  if(tipo === "Internet") return ["Internet", taller||"", r.falla||"", r.solucion||"", r.reportada||"", r.solucionada||""].join("|");
+  if(tipo === "Limpiezas") return ["Limpiezas", taller||"", r.motivo||"", r.hecho||"", r.reportada||"", r.realizada||""].join("|");
+  if(tipo === "Material") return ["Material", r.fecha||"", r.articulo||"", r.cantidad||"", r.taller||"", r.costo||"", r.nota||""].join("|");
+  return "";
+}
+function toggleSelBorrarIdx(tipo, idx, checked){
+  let k = (window._clavesVisibles[tipo] || [])[idx];
+  if(!k) return;
+  if(!window._selBorrar) window._selBorrar = {};
+  if(checked) window._selBorrar[k] = true; else delete window._selBorrar[k];
+  render();
+}
+function toggleSelBorrarTodos(tipo, checked){
+  if(!window._selBorrar) window._selBorrar = {};
+  (window._clavesVisibles[tipo] || []).forEach(function(k){ if(checked) window._selBorrar[k] = true; else delete window._selBorrar[k]; });
+  render();
+}
+function borrarSeleccionados(tipo){
+  if(!window._esPrincipal){ alert("Solo el administrador principal puede borrar registros."); return; }
+  let sel = Object.keys(window._selBorrar || {}).filter(function(k){ return k.indexOf(tipo + "|") === 0; });
+  if(!sel.length){ alert("Primero marca con \u2713 los registros que quieres borrar."); return; }
+  if(!confirm("\u00bfBorrar " + sel.length + " registro(s) de " + tipo + "? Esta acci\u00f3n no se puede deshacer.")) return;
+  if(!Array.isArray(state._borrados)) state._borrados = [];
+  sel.forEach(function(k){ if(state._borrados.indexOf(k) === -1) state._borrados.push(k); });
+  if(tipo === "Profesores"){ talleres.forEach(function(tn){ let st = state[tn]; if(!st || !Array.isArray(st.log)) return; st.log = st.log.filter(function(l){ return sel.indexOf(claveRegistro("Profesores", tn, l)) === -1; }); }); }
+  else if(tipo === "Fallas"){ talleres.forEach(function(tn){ let st = state[tn]; if(!st || !Array.isArray(st.reparaciones)) return; st.reparaciones = st.reparaciones.filter(function(r){ return sel.indexOf(claveRegistro("Fallas", tn, r)) === -1; }); }); }
+  else if(tipo === "Inventario"){ talleres.forEach(function(tn){ let st = state[tn]; if(!st || !Array.isArray(st.invCambios)) return; st.invCambios = st.invCambios.filter(function(r){ return sel.indexOf(claveRegistro("Inventario", tn, r)) === -1; }); }); }
+  else if(tipo === "Internet"){ talleres.forEach(function(tn){ let st = state[tn]; if(!st || !Array.isArray(st.internetHist)) return; st.internetHist = st.internetHist.filter(function(r){ return sel.indexOf(claveRegistro("Internet", tn, r)) === -1; }); }); }
+  else if(tipo === "Limpiezas"){ talleres.forEach(function(tn){ let st = state[tn]; if(!st || !Array.isArray(st.limpiezaHist)) return; st.limpiezaHist = st.limpiezaHist.filter(function(r){ return sel.indexOf(claveRegistro("Limpiezas", tn, r)) === -1; }); }); }
+  else if(tipo === "Material"){ state.materialAdquirido = (state.materialAdquirido || []).filter(function(m){ return sel.indexOf(claveRegistro("Material", "", m)) === -1; }); }
+  sel.forEach(function(k){ delete window._selBorrar[k]; });
+  save(); tursoGuardar(true); render();
+}
 function fusionarEstados(local, remoto){
   let L = local || {};
   let R = remoto || {};
@@ -1230,11 +1282,11 @@ function fusionarEstados(local, remoto){
     let ft = {};
     ft.pcs = lt.pcs || rt.pcs || 30;
     ft.log = fusionarLogs(lt.log, rt.log);
-    if(borrados.length){ ft.log = ft.log.filter(function(l){ return borrados.indexOf([l.fecha||"", l.entrada||"", l.doc||"", l.g||"", l.m||""].join("|")) === -1; }); }
-    ft.reparaciones = unionJson(lt.reparaciones, rt.reparaciones);
-    ft.internetHist = unionJson(lt.internetHist, rt.internetHist);
-    ft.limpiezaHist = unionJson(lt.limpiezaHist, rt.limpiezaHist);
-    ft.invCambios = unionJson(lt.invCambios, rt.invCambios);
+    if(borrados.length){ ft.log = ft.log.filter(function(l){ return borrados.indexOf([l.fecha||"", l.entrada||"", l.doc||"", l.g||"", l.m||""].join("|")) === -1 && borrados.indexOf(claveRegistro("Profesores", tn, l)) === -1; }); }
+    ft.reparaciones = unionJson(lt.reparaciones, rt.reparaciones).filter(function(r){ return borrados.indexOf(claveRegistro("Fallas", tn, r)) === -1; });
+    ft.internetHist = unionJson(lt.internetHist, rt.internetHist).filter(function(r){ return borrados.indexOf(claveRegistro("Internet", tn, r)) === -1; });
+    ft.limpiezaHist = unionJson(lt.limpiezaHist, rt.limpiezaHist).filter(function(r){ return borrados.indexOf(claveRegistro("Limpiezas", tn, r)) === -1; });
+    ft.invCambios = unionJson(lt.invCambios, rt.invCambios).filter(function(r){ return borrados.indexOf(claveRegistro("Inventario", tn, r)) === -1; });
     let inv = {};
     Object.keys(rt.inventario || {}).forEach(function(k){ inv[k] = JSON.parse(JSON.stringify(rt.inventario[k])); });
     Object.keys(lt.inventario || {}).forEach(function(k){ inv[k] = JSON.parse(JSON.stringify(lt.inventario[k])); });
@@ -1296,7 +1348,7 @@ function fusionarEstados(local, remoto){
   f.encargados = listaEnc;
   Object.keys(R).forEach(function(k){ if(talleres.indexOf(k) < 0 && k !== "encargados" && k !== "admins" && k !== "_meta") f[k] = JSON.parse(JSON.stringify(R[k])); });
   Object.keys(L).forEach(function(k){ if(talleres.indexOf(k) < 0 && k !== "encargados" && k !== "admins" && k !== "_meta") f[k] = JSON.parse(JSON.stringify(L[k])); });
-  f.materialAdquirido = unionJson(L.materialAdquirido, R.materialAdquirido);
+  f.materialAdquirido = unionJson(L.materialAdquirido, R.materialAdquirido).filter(function(m){ return borrados.indexOf(claveRegistro("Material", "", m)) === -1; });
   f._borrados = borrados;
   f._meta = {updatedAt: Date.now(), device: DEVICE_ID};
   return f;
@@ -1626,7 +1678,7 @@ function borrarRegistroClase(idx){
   if(pos < 0){ pos = arr.findIndex(function(x){ return x && x.fecha === l.fecha && x.entrada === l.entrada && x.doc === l.doc && x.g === l.g && x.m === l.m; }); }
   if(pos < 0){ alert("No se pudo ubicar ese registro para borrarlo."); return; }
   arr.splice(pos, 1);
-  let claveBorrado = [l.fecha||"", l.entrada||"", l.doc||"", l.g||"", l.m||""].join("|");
+  let claveBorrado = claveRegistro("Profesores", l.taller, l);
   if(!Array.isArray(state._borrados)) state._borrados = [];
   if(state._borrados.indexOf(claveBorrado) === -1) state._borrados.push(claveBorrado);
   save(); tursoGuardar(true); render();
@@ -1645,9 +1697,12 @@ function renderMaterial(){
   let total = 0;
   lista.forEach(function(m){ let c = parseFloat(m.costo||0); if(!isNaN(c)) total += c; });
   let orden = lista.map(function(m, i){ return {m:m, i:i}; }).sort(function(a, b){ return String(b.m.fecha||"").localeCompare(String(a.m.fecha||"")); });
-  d.innerHTML = '<p><b>Registros: ' + lista.length + ' &nbsp;|&nbsp; Total invertido: $' + total.toFixed(2) + '</b></p>' + orden.map(function(o){
-    let m = o.m;
-    return '<div class="row" style="align-items:center;margin-top:6px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:8px"><span style="flex:1"><b>' + esc(m.articulo||"") + '</b> × ' + esc(String(m.cantidad||"")) + '<br><small>📅 ' + esc(formatoFechaMat(m.fecha)) + ' &nbsp;|&nbsp; 🏫 ' + esc(m.taller||"") + ' &nbsp;|&nbsp; 💲 $' + (parseFloat(m.costo||0)||0).toFixed(2) + (m.nota ? ' &nbsp;|&nbsp; 📝 ' + esc(m.nota) : '') + '</small></span><button class="b2" onclick="eliminarMaterial(' + o.i + ')">🗑 Borrar</button></div>';
+  if(!window._clavesVisibles) window._clavesVisibles = {};
+  window._clavesVisibles["Material"] = orden.map(function(o){ return claveRegistro("Material", "", o.m); });
+  let nSelMat = Object.keys(window._selBorrar||{}).filter(function(k){ return k.indexOf("Material|") === 0; }).length;
+  let barraMat = window._esPrincipal ? '<div class="row" style="align-items:center;gap:10px;margin:8px 0"><label><input type="checkbox" onchange="toggleSelBorrarTodos(\'Material\', this.checked)"> Seleccionar todo</label><button class="b2" style="background:#dc2626;color:#fff" onclick="borrarSeleccionados(\'Material\')">\uD83D\uDDD1 Borrar seleccionados (' + nSelMat + ')</button></div>' : '';
+  d.innerHTML = '<p><b>Registros: ' + lista.length + ' &nbsp;|&nbsp; Total invertido: $' + total.toFixed(2) + '</b></p>' + barraMat + orden.map(function(o, oi){ let m = o.m; let ckMat = claveRegistro("Material", "", m); let chkMat = window._esPrincipal ? '<input type="checkbox" ' + ((window._selBorrar||{})[ckMat] ? 'checked' : '') + ' onchange="toggleSelBorrarIdx(\'Material\', ' + oi + ', this.checked)" style="margin-right:8px">' : '';
+    return '<div class="row" style="align-items:center;margin-top:6px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:8px'>+chkMat+'<span style="flex:1"><b>' + esc(m.articulo||"") + '</b> × ' + esc(String(m.cantidad||"")) + '<br><small>📅 ' + esc(formatoFechaMat(m.fecha)) + ' &nbsp;|&nbsp; 🏫 ' + esc(m.taller||"") + ' &nbsp;|&nbsp; 💲 $' + (parseFloat(m.costo||0)||0).toFixed(2) + (m.nota ? ' &nbsp;|&nbsp; 📝 ' + esc(m.nota) : '') + '</small></span><button class="b2" onclick="eliminarMaterial(' + o.i + ')">🗑 Borrar</button></div>';
   }).join("");
 }
 function agregarMaterial(){
@@ -1672,8 +1727,7 @@ function eliminarMaterial(i){
   if(!window._esPrincipal){ alert("Solo el administrador principal puede borrar material adquirido."); return; }
   let m = (state.materialAdquirido||[])[i]; if(!m) return;
   if(!confirm("¿Borrar " + m.articulo + " × " + m.cantidad + " (" + formatoFechaMat(m.fecha) + ")?")) return;
-  state.materialAdquirido.splice(i, 1);
-  save(); tursoGuardar(true); renderMaterial();
+  state.materialAdquirido.splice(i, 1); let claveBorradoMat = claveRegistro("Material", "", m); if(!Array.isArray(state._borrados)) state._borrados = []; if(state._borrados.indexOf(claveBorradoMat) === -1) state._borrados.push(claveBorradoMat); save(); tursoGuardar(true); renderMaterial();
 }
 function salirRol(){ window._rol = null; window._soloVer = false; window._miTaller = null; window._encargadoNombre = ""; window._adminActual = ""; window._esPrincipal = false; window._cambioObligatorio = false; cur = talleres[0]; aplicarRol(); render(); window.scrollTo(0,0); }
 render();
