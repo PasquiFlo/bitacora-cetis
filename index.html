@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bitácora CETIS No. 050 - Versión 56.6</title>
+<title>Bitácora CETIS No. 050 - Versión 56.7</title>
 <style>body{font-family:Arial,sans-serif;margin:0;background:#f3f6fb;color:#1a2333}header{background:#0b3d91;color:#fff;padding:18px;text-align:center}header h1{margin:0;font-size:22px}header p{margin:4px 0}.badge{background:#16a34a;color:#fff;display:inline-block;padding:6px 12px;border-radius:20px;font-weight:bold}.wrap{max-width:1100px;margin:auto;padding:14px}.tabs{display:flex;flex-wrap:wrap;gap:8px}.tab{border:1px solid #cbd5e1;background:#fff;padding:9px 12px;border-radius:10px;cursor:pointer}.tab.active{background:#0b3d91;color:#fff}.card{background:#fff;border-radius:14px;padding:14px;margin-top:12px;box-shadow:0 2px 10px rgba(0,0,0,.06)}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.pc{border:2px solid #e2e8f0;border-radius:12px;padding:10px;text-align:center}
 .pc .pc-back{display:none}
 .pc.volteada .pc-front{display:none}
@@ -15,7 +15,7 @@
 
 .btnRegresar{font-size:15px;padding:10px 18px}
 </style></head>
-<body><header><h1>CETIS No. 050 - Mariano Matamoros y Guridi</h1><p>Bitácora de Laboratorios / Talleres</p><span class="badge">VERSIÓN 56.6 - BUENA</span></header>
+<body><header><h1>CETIS No. 050 - Mariano Matamoros y Guridi</h1><p>Bitácora de Laboratorios / Talleres</p><span class="badge">VERSIÓN 56.7 - BUENA</span></header>
 <div id="portada" style="position:fixed;inset:0;background:#0b3d91;z-index:9999;overflow:auto;padding:18px 14px 30px;box-sizing:border-box">
 <div style="max-width:760px;margin:0 auto;text-align:center;color:#fff">
 <p style="font-size:14px;letter-spacing:2px;margin:6px 0 0">CETIS No. 050 - MARIANO MATAMOROS Y GURIDI</p>
@@ -352,7 +352,7 @@
 </div>
 </div>
 <script>
-var _VERSION_BITACORA = "56.6";
+var _VERSION_BITACORA = "56.7";
   try{ document.title = "Bitácora CETIS No. 050 - Versión " + _VERSION_BITACORA; }catch(e){}
 let ADMIN_PASS = "Cetis50admin"; // Contraseña inicial del administrador principal (se cambia desde la tarjeta Administradores)
 function esc(v){ return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
@@ -818,7 +818,7 @@ function confirmarPCs(sinPCs){ if(!puedeOperarPCs()){ alert("Solo el administrad
   for(let i=1;i<=s2.pcs;i++){ let id="PC-"+String(i).padStart(2,"0"); if((s2.m[id]||"Libre")==="Libre") libres.push(id); }
   if(!sinPCs && libres.length>0 && !(window._pcsSel||[]).length){ alert("Selecciona al menos una computadora."); return; }
   let pcsTexto = sinPCs ? "Sin computadoras libres" : (window._pcsSel||[]).join(", ");
-  if(!sinPCs){ (window._pcsSel||[]).forEach(function(id){ s2.m[id]="Ocupado"; }); }
+  if(!sinPCs){ (window._pcsSel||[]).forEach(function(id){ s2.m[id]="Ocupado"; if(s2.prestamos) delete s2.prestamos[id]; }); }
   let logsC = s2.log||[];
   for(let k=logsC.length-1;k>=0;k--){ if(!logsC[k].salida){ logsC[k].pcs = pcsTexto; break; } }
   window._pendientePCs = false; window._pcsSel = []; window._pendienteTaller = null;
@@ -836,6 +836,8 @@ function setPC(id, st){ if(!puedeOperarPCs()){ alert("Solo el administrador o el
   function aplicarCambioPC(){
     let prev = state[cur].m[id];
     state[cur].m[id]=st;
+    if(st==="Ocupado"){ if(!state[cur].prestamos) state[cur].prestamos={}; state[cur].prestamos[id]=true; }
+    if(st==="Libre" && state[cur].prestamos){ delete state[cur].prestamos[id]; }
     if(st==="Ocupado" && window._pcsSel){ window._pcsSel = window._pcsSel.filter(function(x){ return x!==id; }); }
     if(prev==="Mantenimiento" && st==="Libre"){ registrarReparacion(id); }
     save(); tursoGuardar(); render();
@@ -855,14 +857,14 @@ function ocuparTodas(){ if(!puedeOperarPCs()){ alert("Solo el administrador o el
   if(window._pendientePCs && window._pendienteTaller===cur){ alert("Primero selecciona las computadoras de esta clase arriba y dale Confirmar."); return; }
   preguntar("¿Ocupar todas las PCs libres de "+cur+"? Las de mantenimiento NO se tocan.", function(si){
   if(!si) return;
-  for(let i=1;i<=state[cur].pcs;i++){ let id="PC-"+String(i).padStart(2,"0"); if(state[cur].m[id]!=="Mantenimiento") state[cur].m[id]="Ocupado"; }
+  if(!state[cur].prestamos) state[cur].prestamos={}; for(let i=1;i<=state[cur].pcs;i++){ let id="PC-"+String(i).padStart(2,"0"); if(state[cur].m[id]!=="Mantenimiento"){ state[cur].m[id]="Ocupado"; state[cur].prestamos[id]=true; } }
   save(); tursoGuardar(); render();
   });
 }
 
 function liberarTodas(){ if(!puedeOperarPCs()){ alert("Solo el administrador o el encargado de este taller puede liberar PCs."); return; }
   if(window._pendientePCs && window._pendienteTaller===cur){ alert("Primero selecciona las computadoras de esta clase arriba y dale Confirmar."); return; }
-  for(let i=1;i<=state[cur].pcs;i++){ let id="PC-"+String(i).padStart(2,"0"); if(state[cur].m[id]!=="Mantenimiento") state[cur].m[id]="Libre"; }
+  state[cur].prestamos={}; for(let i=1;i<=state[cur].pcs;i++){ let id="PC-"+String(i).padStart(2,"0"); if(state[cur].m[id]!=="Mantenimiento") state[cur].m[id]="Libre"; }
   save(); tursoGuardar(); render();
 }
 function termino(){ if(!puedeOperarPCs()){ alert("Solo el administrador o el encargado de este taller puede terminar la clase."); return; }
@@ -901,7 +903,7 @@ function confirmarFalla(){ if(!puedeOperarPCs()){ alert("Solo el administrador o
       if(!state[cur].fallas) state[cur].fallas={};
       if(si){
         state[cur].fallas[id]=f+" - "+new Date().toLocaleString();
-        state[cur].m[id]="Mantenimiento";
+        state[cur].m[id]="Mantenimiento"; if(state[cur].prestamos) delete state[cur].prestamos[id];
         if(!state[cur].requiereReemplazo) state[cur].requiereReemplazo={};
         state[cur].requiereReemplazo[id]=true;
         aviso(id+" quedó BLOQUEADA hasta mantenimiento especializado: "+f);
@@ -1378,7 +1380,7 @@ function tieneClaseActivaHoy(st){ let lg = (st && st.log) || []; for(let k=lg.le
 function sanearClaseOlvidada(st){
   if(!st) return false; let cambio = false;
   (st.log||[]).forEach(function(l){ if(!l.salida && (l.fecha||"") !== hoyFechaTxt()){ l.salida = "Cierre autom\u00e1tico"; cambio = true; } });
-  if(!tieneClaseActivaHoy(st)){ let mm = st.m || {}; Object.keys(mm).forEach(function(id){ if(mm[id] === "Ocupado"){ mm[id] = "Libre"; cambio = true; } }); }
+  if(!tieneClaseActivaHoy(st)){ let mm = st.m || {}; Object.keys(mm).forEach(function(id){ if(mm[id] === "Ocupado" && !(st.prestamos||{})[id]){ mm[id] = "Libre"; cambio = true; } }); }
   return cambio;
 }
 function avisoDiaNoHoy(){ alert("Solo puedes registrar las clases de hoy (" + diaHoyNombre() + "). Las de otros d\u00edas solo se pueden ver."); }
@@ -1423,10 +1425,11 @@ function fusionarEstados(local, remoto){
     }
     ft.internet = activaSinResolver(lt.internet, rt.internet, ft.internetHist, "falla", "solucion");
     ft.limpieza = activaSinResolver(lt.limpieza, rt.limpieza, ft.limpiezaHist, "motivo", "hecho");
+    ft.prestamos = {};
     let m = {};
     for(let i = 1; i <= ft.pcs; i++){
       let id = "PC-" + String(i).padStart(2, "0");
-      let lm = (lt.m || {})[id] || "Libre";
+      let lm = (lt.m || {})[id];
       let rm = (rt.m || {})[id] || "Libre";
       if(ft.fallas[id]){ m[id] = "Mantenimiento"; continue; }
       if(lm === "Mantenimiento" || rm === "Mantenimiento"){
@@ -1436,10 +1439,10 @@ function fusionarEstados(local, remoto){
         m[id] = reparado ? "Libre" : "Mantenimiento";
         continue;
       }
-      if(lm === "Ocupado" || rm === "Ocupado"){ m[id] = "Ocupado"; continue; }
-      m[id] = "Libre";
+      if(lm !== undefined){ m[id] = lm; if((lt.prestamos||{})[id]) ft.prestamos[id]=true; continue; }
+      m[id] = rm; if((rt.prestamos||{})[id]) ft.prestamos[id]=true;
     }
-    ft.m = m; (ft.log||[]).forEach(function(l){ if(!l.salida && (l.fecha||"") !== hoyFechaTxt()) l.salida = "Cierre autom\u00e1tico"; }); if(!tieneClaseActivaHoy(ft)){ Object.keys(ft.m||{}).forEach(function(id){ if(ft.m[id] === "Ocupado") ft.m[id] = "Libre"; }); }
+    ft.m = m; (ft.log||[]).forEach(function(l){ if(!l.salida && (l.fecha||"") !== hoyFechaTxt()) l.salida = "Cierre autom\u00e1tico"; }); if(!tieneClaseActivaHoy(ft)){ Object.keys(ft.m||{}).forEach(function(id){ if(ft.m[id] === "Ocupado" && !(ft.prestamos||{})[id]) ft.m[id] = "Libre"; }); }
     Object.keys(rt).forEach(function(k){ if(!(k in ft)) ft[k] = JSON.parse(JSON.stringify(rt[k])); });
     Object.keys(lt).forEach(function(k){ if(!(k in ft)) ft[k] = JSON.parse(JSON.stringify(lt[k])); });
     f[tn] = ft;
@@ -1515,15 +1518,8 @@ async function tursoGuardar(yaFusionado){
   if(!tursoActivo) return false;
   if(!yaSincronizado && estadoVacio(state)){ marcarPendiente(true); return false; }
   try{
-    if(!yaFusionado){
-      let j = await tursoQuery("SELECT value FROM records WHERE collection='bitacora' AND id='estado'");
-      let remoto = null;
-      try{ let val = extraerValorTurso(j); if(val) remoto = JSON.parse(val); }catch(e){}
-      if(remoto && Object.keys(remoto).length){
-        state = fusionarEstados(state, remoto);
-        save(); render(); actualizarAlertasPortada();
-      }
-    }
+    // No se fusiona al subir: lo que acaba de pulsar el usuario manda.
+    // La fusion solo ocurre al recibir (sincronizar / tursoCargar).
     await tursoQuery("CREATE TABLE IF NOT EXISTS records (collection TEXT, id TEXT, value TEXT, PRIMARY KEY (collection, id))");
     let r = await tursoQuery("INSERT OR REPLACE INTO records (collection, id, value) VALUES ('bitacora','estado', ?)", [{type:"text", value: JSON.stringify(state)}]);
     if(!r || !r.results) throw new Error("Sin respuesta del servidor");
