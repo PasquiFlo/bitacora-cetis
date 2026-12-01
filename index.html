@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bitácora CETIS No. 050 - Versión 56.9</title>
-<style>body{font-family:Arial,sans-serif;margin:0;background:#f3f6fb;color:#1a2333}header{background:#0b3d91;color:#fff;padding:18px;text-align:center}header h1{margin:0;font-size:22px}header p{margin:4px 0}.badge{background:#16a34a;color:#fff;display:inline-block;padding:6px 12px;border-radius:20px;font-weight:bold}.wrap{max-width:1100px;margin:auto;padding:14px}.tabs{display:flex;flex-wrap:wrap;gap:8px}.tab{border:1px solid #cbd5e1;background:#fff;padding:9px 12px;border-radius:10px;cursor:pointer}.tab.active{background:#0b3d91;color:#fff}.card{background:#fff;border-radius:14px;padding:14px;margin-top:12px;box-shadow:0 2px 10px rgba(0,0,0,.06)}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.pc{border:2px solid #e2e8f0;border-radius:12px;padding:10px;text-align:center}
+<title>Bitácora CETIS No. 050 - Versión 57.1</title>
+<style>body{font-family:Arial,sans-serif;margin:0;background:#f3f6fb;color:#1a2333}
+body.portada-activa{overflow:hidden}header{background:#0b3d91;color:#fff;padding:18px;text-align:center}header h1{margin:0;font-size:22px}header p{margin:4px 0}.badge{background:#16a34a;color:#fff;display:inline-block;padding:6px 12px;border-radius:20px;font-weight:bold}.wrap{max-width:1100px;margin:auto;padding:14px}.tabs{display:flex;flex-wrap:wrap;gap:8px}.tab{border:1px solid #cbd5e1;background:#fff;padding:9px 12px;border-radius:10px;cursor:pointer}.tab.active{background:#0b3d91;color:#fff}.card{background:#fff;border-radius:14px;padding:14px;margin-top:12px;box-shadow:0 2px 10px rgba(0,0,0,.06)}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.pc{border:2px solid #e2e8f0;border-radius:12px;padding:10px;text-align:center}
 .pc .pc-back{display:none}
 .pc.volteada .pc-front{display:none}
 .pc.volteada .pc-back{display:block}
@@ -15,7 +16,7 @@
 
 .btnRegresar{font-size:15px;padding:10px 18px}
 </style></head>
-<body><header><h1>CETIS No. 050 - Mariano Matamoros y Guridi</h1><p>Bitácora de Laboratorios / Talleres</p><span class="badge">VERSIÓN 56.9 - BUENA</span></header>
+<body class="portada-activa"><header><h1>CETIS No. 050 - Mariano Matamoros y Guridi</h1><p>Bitácora de Laboratorios / Talleres</p><span class="badge">VERSIÓN 57.1 - BUENA</span></header>
 <div id="portada" style="position:fixed;inset:0;background:#0b3d91;z-index:9999;overflow:auto;padding:18px 14px 30px;box-sizing:border-box">
 <div style="max-width:760px;margin:0 auto;text-align:center;color:#fff">
 <p style="font-size:14px;letter-spacing:2px;margin:6px 0 0">CETIS No. 050 - MARIANO MATAMOROS Y GURIDI</p>
@@ -352,7 +353,7 @@
 </div>
 </div>
 <script>
-var _VERSION_BITACORA = "56.9";
+var _VERSION_BITACORA = "57.1";
   try{ document.title = "Bitácora CETIS No. 050 - Versión " + _VERSION_BITACORA; }catch(e){}
 let ADMIN_PASS = "Cetis50admin"; // Contraseña inicial del administrador principal (se cambia desde la tarjeta Administradores)
 function esc(v){ return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
@@ -1656,18 +1657,33 @@ function contarMaterialPendiente(){ return (state.materialAdquirido||[]).filter(
 function asegurarUsuarios(){ if(!Array.isArray(state.usuarios)) state.usuarios = []; }
 function cuentaActual(){
   if(window._rol === "admin") return adminActual();
-  if(window._rol === "directivo" || window._rol === "mobiliario" || window._rol === "soporte"){ return (state.usuarios || [])[window._usuarioIdx] || null; }
-  if(window._rol === "encargado" && window._encargadoIdx != null){ return (state.encargados || [])[window._encargadoIdx] || null; }
+  if(window._rol === "directivo" || window._rol === "mobiliario" || window._rol === "soporte"){
+    let porNombre = (state.usuarios || []).filter(function(u){ return u && u.nombre === window._usuarioNombre; })[0];
+    if(porNombre) return porNombre;
+    return (state.usuarios || [])[window._usuarioIdx] || null;
+  }
+  if(window._rol === "encargado" && window._encargadoIdx != null){
+    let porNombre = (state.encargados || []).filter(function(e){ return e && e.nombre === window._encargadoNombre; })[0];
+    if(porNombre) return porNombre;
+    return (state.encargados || [])[window._encargadoIdx] || null;
+  }
   return null;
 }
 function poblarSelUsuario(){
   asegurarUsuarios();
   let sel = document.getElementById("selUsuario"); if(!sel) return;
   let actual = sel.value; let html = "";
+  let nombreSel = "";
+  let idxV = parseInt(actual || "", 10);
+  if(!isNaN(idxV) && (state.usuarios || [])[idxV]) nombreSel = (state.usuarios || [])[idxV].nombre;
   (state.usuarios || []).forEach(function(u, i){ html += '<option value="' + i + '">' + esc(u.nombre) + ' — ' + esc(etiquetaRol(u.rol)) + '</option>'; });
-  sel.innerHTML = html; if(actual) sel.value = actual;
+  sel.innerHTML = html;
+  let nuevo = indicePorNombre(state.usuarios, nombreSel);
+  if(nuevo >= 0) sel.value = String(nuevo);
+  else if(actual) sel.value = actual;
 }
 function entrarUsuario(){
+  cerrarModalesApp();
   asegurarUsuarios();
   let sel = document.getElementById("selUsuario");
   let idx = sel ? parseInt(sel.value || "0", 10) : 0; if(isNaN(idx)) idx = 0;
@@ -1790,6 +1806,10 @@ function validarMaterial(i){
 // ===== DIALOGOS DENTRO DE LA APP 56.3 (sin alert/confirm/prompt del sistema, que en el .exe se atoran) =====
 function _mostrarModalApp(id){ var m=document.getElementById(id); if(m) m.style.display="block"; }
 function _ocultarModalApp(id){ var m=document.getElementById(id); if(m) m.style.display="none"; }
+function cerrarModalesApp(){
+  _ocultarModalApp("modalAviso"); _ocultarModalApp("modalConfirm"); _ocultarModalApp("modalPrompt");
+  window._confirmCb = null; window._promptCb = null;
+}
 function aviso(msg){
   var t=document.getElementById("textoAviso"); if(t) t.textContent=String(msg==null?"":msg);
   _mostrarModalApp("modalAviso");
@@ -1829,8 +1849,8 @@ function aplicarRol(){
   actualizarAlertasPortada();
   if(document.body && document.body.classList) document.body.classList.toggle("solo-ver", !!window._soloVer);
   if(ban) ban.style.display = (window._rol === "encargado" && window._soloVer) ? "block" : "none";
-  if(!window._rol){ if(port) port.style.display = "block"; if(txt) txt.textContent = "Entraste como: —"; if(btnPass) btnPass.style.display = "none"; return; }
-  if(port) port.style.display = "none";
+  if(!window._rol){ if(port) port.style.display = "block"; if(document.body && document.body.classList) document.body.classList.add("portada-activa"); if(txt) txt.textContent = "Entraste como: —"; if(btnPass) btnPass.style.display = "none"; return; }
+  if(port) port.style.display = "none"; if(document.body && document.body.classList) document.body.classList.remove("portada-activa"); cerrarModalesApp();
   if(txt){
     var rU = rolUsuario();
     if(rU === "principal") txt.textContent = "Entraste como: Administrador Principal ⭐ 🔐";
@@ -1852,6 +1872,7 @@ function aplicarRol(){
   if(cardM){ let puedeMat = puedeVerMaterial(); cardM.style.display = puedeMat ? "block" : "none"; if(puedeMat) renderMaterial(); }
 }
 function entrarAdmin(){
+  cerrarModalesApp();
   asegurarAdmins();
   var inpM = document.getElementById("passAdmin"); var vM = inpM ? (inpM.value || "") : "";
   if(vM === ADMIN_PASS){ var princ = (state.admins || []).filter(function(a){ return a && a.principal; })[0]; if(princ){ inpM.value = ""; window._rol = "admin"; window._adminActual = princ.nombre; window._esPrincipal = true; window._soloVer = false; window._verSolo = false; aplicarRol(); render(); return; } }
@@ -1868,14 +1889,24 @@ function entrarAdmin(){
   aplicarRol(); render();
   if(adm.temporal){ window._cambioObligatorio = true; setTimeout(function(){ abrirCambioPass(true); }, 60); }
 }
+function indicePorNombre(lista, nombre){
+  if(!nombre) return -1;
+  for(let i=0;i<(lista||[]).length;i++){ if(lista[i] && lista[i].nombre === nombre) return i; }
+  return -1;
+}
 function poblarSelAdmin(){
   asegurarAdmins();
   let sel = document.getElementById("selAdmin"); if(!sel) return;
   let actual = sel.value;
+  let nombreSel = "";
+  let idxV = parseInt(actual || "", 10);
+  if(!isNaN(idxV) && (state.admins || [])[idxV]) nombreSel = (state.admins || [])[idxV].nombre;
   let html = "";
   (state.admins || []).forEach(function(a, i){ html += '<option value="' + i + '">' + esc(a.principal ? "Administrador" : a.nombre) + '</option>'; });
   sel.innerHTML = html;
-  if(actual) sel.value = actual;
+  let nuevo = indicePorNombre(state.admins, nombreSel);
+  if(nuevo >= 0) sel.value = String(nuevo);
+  else if(actual) sel.value = actual;
 }
 function abrirCambioPass(obligatorio){
   window._cambioObligatorio = !!obligatorio;
@@ -1958,13 +1989,22 @@ function poblarSelEncargado(){
   let sel = document.getElementById("selEncargado"); if(!sel) return;
   let actual = sel.value;
   let lista = state.encargados || [];
+  let nombreSel = "";
+  if(actual && actual !== "VER_TODO"){
+    let idxV = parseInt(actual.replace("ENC:",""), 10);
+    if(!isNaN(idxV) && lista[idxV]) nombreSel = lista[idxV].nombre;
+  }
   let html = '<option value="">— Elige tu nombre —</option>';
   lista.forEach(function(e,i){ html += '<option value="ENC:'+i+'">'+e.nombre+' — '+e.taller+'</option>'; });
   html += '<option value="VER_TODO">👁 Ver todo (solo ver)</option>';
   sel.innerHTML = html;
-  if(actual) sel.value = actual;
+  if(actual === "VER_TODO"){ sel.value = "VER_TODO"; return; }
+  let nuevo = indicePorNombre(lista, nombreSel);
+  if(nuevo >= 0) sel.value = "ENC:" + nuevo;
+  else if(actual) sel.value = actual;
 }
 function entrarEncargado(){
+  cerrarModalesApp();
   let sel = document.getElementById("selEncargado");
   let v = sel ? sel.value : "";
   if(!v){ alert("Elige tu nombre en el menú. Si tu nombre no aparece, pídele al administrador que te registre."); try{ sel.focus(); }catch(e){} return; }
