@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bitácora CETIS No. 050 - Versión 56.1</title>
+<title>Bitácora CETIS No. 050 - Versión 56.6</title>
 <style>body{font-family:Arial,sans-serif;margin:0;background:#f3f6fb;color:#1a2333}header{background:#0b3d91;color:#fff;padding:18px;text-align:center}header h1{margin:0;font-size:22px}header p{margin:4px 0}.badge{background:#16a34a;color:#fff;display:inline-block;padding:6px 12px;border-radius:20px;font-weight:bold}.wrap{max-width:1100px;margin:auto;padding:14px}.tabs{display:flex;flex-wrap:wrap;gap:8px}.tab{border:1px solid #cbd5e1;background:#fff;padding:9px 12px;border-radius:10px;cursor:pointer}.tab.active{background:#0b3d91;color:#fff}.card{background:#fff;border-radius:14px;padding:14px;margin-top:12px;box-shadow:0 2px 10px rgba(0,0,0,.06)}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.pc{border:2px solid #e2e8f0;border-radius:12px;padding:10px;text-align:center}
 .pc .pc-back{display:none}
 .pc.volteada .pc-front{display:none}
@@ -15,7 +15,7 @@
 
 .btnRegresar{font-size:15px;padding:10px 18px}
 </style></head>
-<body><header><h1>CETIS No. 050 - Mariano Matamoros y Guridi</h1><p>Bitácora de Laboratorios / Talleres</p><span class="badge">VERSIÓN 56.4 - BUENA</span></header>
+<body><header><h1>CETIS No. 050 - Mariano Matamoros y Guridi</h1><p>Bitácora de Laboratorios / Talleres</p><span class="badge">VERSIÓN 56.6 - BUENA</span></header>
 <div id="portada" style="position:fixed;inset:0;background:#0b3d91;z-index:9999;overflow:auto;padding:18px 14px 30px;box-sizing:border-box">
 <div style="max-width:760px;margin:0 auto;text-align:center;color:#fff">
 <p style="font-size:14px;letter-spacing:2px;margin:6px 0 0">CETIS No. 050 - MARIANO MATAMOROS Y GURIDI</p>
@@ -352,7 +352,7 @@
 </div>
 </div>
 <script>
-var _VERSION_BITACORA = "56.4";
+var _VERSION_BITACORA = "56.6";
   try{ document.title = "Bitácora CETIS No. 050 - Versión " + _VERSION_BITACORA; }catch(e){}
 let ADMIN_PASS = "Cetis50admin"; // Contraseña inicial del administrador principal (se cambia desde la tarjeta Administradores)
 function esc(v){ return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
@@ -623,7 +623,7 @@ function render(){
     }
   }
   let pcsHtml = "";   let esAdmin = (window._rol === "admin"); let rU = rolUsuario(); let puedeOp = puedeOperarPCs();   let cLibre=0,cOcup=0,cMant=0;
-  for(let i=1;i<=s.pcs;i++){ let id="PC-"+String(i).padStart(2,"0"); let st=s.m[id]||"Libre"; if(st==="Libre") cLibre++; else if(st==="Ocupado") cOcup++; else if(st==="Mantenimiento") cMant++; let fallaTxt = (s.fallas||{})[id] || ""; let extraFalla = (st==="Mantenimiento" && fallaTxt) ? '<br><small style="color:#7f1d1d;display:block;margin-top:4px">🛠️ '+fallaTxt+'</small>' : ""; let notaMobiliario = (st!=="Mantenimiento" && fallaTxt) ? '<br><small style="color:#92400e;display:block;margin-top:4px">'+fallaTxt+'</small>' : ""; let notaCandado = (st==="Mantenimiento" && !puedeRepararEquipo()) ? '<br><small style="color:#92400e;display:block;margin-top:4px">🔒 Solo el administrador o soporte puede liberarla</small>' : ""; let pillEstado = (st==="Libre") ? '<span style="display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px;background:#dcfce7;color:#166534">✅ Libre</span>' : (st==="Ocupado" ? '<span style="display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px;background:#fee2e2;color:#991b1b">🔴 Ocupada</span>' : '<span style="display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px;background:#fde68a;color:#92400e">🛠️ En mantenimiento</span>');
+  for(let i=1;i<=s.pcs;i++){ let id="PC-"+String(i).padStart(2,"0"); let st=s.m[id]||"Libre"; if(st==="Libre") cLibre++; else if(st==="Ocupado") cOcup++; else if(st==="Mantenimiento") cMant++; let fallaTxt = (s.fallas||{})[id] || ""; let extraFalla = (st==="Mantenimiento" && fallaTxt) ? '<br><small style="color:#7f1d1d;display:block;margin-top:4px">🛠️ '+fallaTxt+'</small>' : ""; let notaMobiliario = (st!=="Mantenimiento" && fallaTxt) ? '<br><small style="color:#92400e;display:block;margin-top:4px">'+fallaTxt+'</small>' : ""; let notaCandado = (st==="Mantenimiento" && !puedeRepararEquipo()) ? '<br><small style="color:#92400e;display:block;margin-top:4px">🔒 Solo el administrador, soporte o el encargado puede liberarla</small>' : ""; let pillEstado = (st==="Libre") ? '<span style="display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px;background:#dcfce7;color:#166534">✅ Libre</span>' : (st==="Ocupado" ? '<span style="display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px;background:#fee2e2;color:#991b1b">🔴 Ocupada</span>' : '<span style="display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px;background:#fde68a;color:#92400e">🛠️ En mantenimiento</span>');
   let btnAccion = !puedeOp ? '' : (st==="Libre" ? '<button class="b4" onclick="setPC(\''+id+'\',\'Ocupado\')">Ocupado</button>' : (st==="Ocupado" ? '<button class="b2" onclick="setPC(\''+id+'\',\'Libre\')">Liberar</button>' : (puedeRepararEquipo() ? '<button class="b4" onclick="abrirReparar(\''+id+'\')">🔧 Reparar</button>' : '')));
   let puedeResolverMob = (st!=="Mantenimiento" && fallaTxt && (fallaTxt.indexOf("🪑")===0 || fallaTxt.indexOf("📝")===0) && (puedeResolverMobGlobal() || (rU==="encargado" && !window._soloVer))); let btnResolverMob = puedeResolverMob ? '<button class="b2" style="margin-top:6px" onclick="abrirResolverMobiliario(\''+id+'\')">'+(rU==="encargado" ? (fallaTxt.indexOf("📝")===0 ? "📝 Yo lo atendí" : "🪑 Yo lo atendí") : (fallaTxt.indexOf("📝")===0 ? "📝 Resolver reporte" : "🪑 Resolver mobiliario"))+'</button>' : ""; let btnFalla = ((st==="Mantenimiento" && puedeRepararEquipo()) || !puedeOp) ? '' : '<button class="b3" style="margin-top:6px;background:#fff;color:#dc2626;border:2px solid #dc2626;padding:7px 6px" onclick="falla(\''+id+'\')">Reportar falla</button>';
   let inv = (s.inventario||{})[id] || {};
@@ -827,21 +827,23 @@ function confirmarPCs(sinPCs){ if(!puedeOperarPCs()){ alert("Solo el administrad
   render();
 }
 function setPC(id, st){ if(!puedeOperarPCs()){ alert("Solo el administrador o el encargado de este taller puede cambiar el estado de las PCs."); return; }
-  if(window._pendientePCs && window._pendienteTaller===cur){ alert("Primero selecciona las computadoras de esta clase arriba y dale Confirmar."); return; }
+  // Ocupado y Libre son independientes de la clase: aunque haya una clase seleccionando PCs,
+  // el encargado puede prestar las libres a otros alumnos. No se bloquea este boton.
   if(state[cur].m[id]==="Mantenimiento" && st==="Ocupado"){ alert("No se puede ocupar, está en mantenimiento."); return; }
-  if(state[cur].m[id]==="Mantenimiento" && st==="Libre" && window._rol!=="admin"){ avisoSoloAdmin(); return; }
-  if(state[cur].m[id]==="Mantenimiento" && st==="Libre" && window._rol==="admin"){ abrirReparar(id); return; }
-  if(st==="Ocupado"){ let h=(HORARIOS[cur]||[])[0]; if(h){ preguntar("Hoy toca: "+h.m+" - "+h.doc+" - Grupo "+h.g+" - "+h.h+"\n¿Sí, es esta clase?", function(si){ if(si) aplicarCambioPC(); }); } }
+  if(state[cur].m[id]==="Mantenimiento" && st==="Libre" && !puedeRepararEquipo()){ avisoSoloAdmin(); return; }
+  if(state[cur].m[id]==="Mantenimiento" && st==="Libre" && puedeRepararEquipo()){ abrirReparar(id); return; }
+  // Sin pregunta de clase: Ocupado solo marca la PC ocupada (prestamo a un alumno).
   function aplicarCambioPC(){
     let prev = state[cur].m[id];
     state[cur].m[id]=st;
+    if(st==="Ocupado" && window._pcsSel){ window._pcsSel = window._pcsSel.filter(function(x){ return x!==id; }); }
     if(prev==="Mantenimiento" && st==="Libre"){ registrarReparacion(id); }
     save(); tursoGuardar(); render();
   }
   aplicarCambioPC();
 }
 function avisoSoloAdmin(){
-  alert("🔒 Solo el administrador puede dejar Libre una PC en mantenimiento, después de valorar la falla y darle solución o reparación.\n\nSi eres el administrador, sal y entra de nuevo como Administrador con tu contraseña.");
+  alert("🔒 Solo el administrador, soporte o el encargado puede dejar Libre una PC en mantenimiento, después de valorar la falla y darle solución o reparación.\n\nSi eres administrador, soporte o encargado, sal y entra de nuevo con tu acceso.");
 }
 function registrarReparacion(id, solucion){
   let f = (state[cur].fallas||{})[id] || "Falla reportada";
@@ -911,7 +913,7 @@ function confirmarFalla(){ if(!puedeOperarPCs()){ alert("Solo el administrador o
       save(); tursoGuardar(); render();
     });
 }
-function abrirReparar(id){ if(!puedeRepararEquipo()){ alert("Solo el administrador o soporte técnico puede reparar."); return; }
+function abrirReparar(id){ if(!puedeRepararEquipo()){ alert("Solo el administrador, soporte técnico o el encargado puede reparar."); return; }
   if(state[cur].m[id]!=="Mantenimiento") return;
   window._repararId = id;
   let tit = document.getElementById("repararTituloPC"); if(tit) tit.textContent = id;
@@ -943,7 +945,7 @@ function confirmarReparar(){
     }
     return;
   }
-  if(!puedeRepararEquipo()){ alert("Solo el administrador o soporte técnico puede reparar."); return; }
+  if(!puedeRepararEquipo()){ alert("Solo el administrador, soporte técnico o el encargado puede reparar."); return; }
   state[cur].m[id]="Libre";
   if(state[cur].requiereReemplazo) delete state[cur].requiereReemplazo[id];
   registrarReparacion(id, solucionTxt + " - Atendido por: " + nombreUsuarioActual());
@@ -1604,7 +1606,7 @@ function rolUsuario(){
 function esPrincipal(){ return window._rol === "admin" && !!window._esPrincipal; }
 function esSoloVer(){ var r = rolUsuario(); return r==="director"||r==="subdirector"||r==="jefe_sd_tv"||r==="ver_todo"; }
 function puedeOperarPCs(){ var r = rolUsuario(); return r==="principal"||r==="admin"||r==="encargado"; }
-function puedeRepararEquipo(){ var r = rolUsuario(); return r==="principal"||r==="admin"||r==="soporte"; }
+function puedeRepararEquipo(){ var r = rolUsuario(); return r==="principal"||r==="admin"||r==="soporte"||r==="encargado"; }
 function puedeResolverMobGlobal(){ var r = rolUsuario(); return r==="principal"||r==="admin"||r==="jefe_mobiliario"; }
 function puedeVerMaterial(){ var r = rolUsuario(); return r==="principal"||r==="director"||r==="jefe_mobiliario"||r==="soporte"; }
 function puedeRegistrarMaterial(){ var r = rolUsuario(); return r==="principal"||r==="jefe_mobiliario"||r==="soporte"; }
