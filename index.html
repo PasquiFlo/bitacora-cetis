@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bitácora CETIS No. 050 - Versión 55.5</title>
+<title>Bitácora CETIS No. 050 - Versión 56.1</title>
 <style>body{font-family:Arial,sans-serif;margin:0;background:#f3f6fb;color:#1a2333}header{background:#0b3d91;color:#fff;padding:18px;text-align:center}header h1{margin:0;font-size:22px}header p{margin:4px 0}.badge{background:#16a34a;color:#fff;display:inline-block;padding:6px 12px;border-radius:20px;font-weight:bold}.wrap{max-width:1100px;margin:auto;padding:14px}.tabs{display:flex;flex-wrap:wrap;gap:8px}.tab{border:1px solid #cbd5e1;background:#fff;padding:9px 12px;border-radius:10px;cursor:pointer}.tab.active{background:#0b3d91;color:#fff}.card{background:#fff;border-radius:14px;padding:14px;margin-top:12px;box-shadow:0 2px 10px rgba(0,0,0,.06)}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.pc{border:2px solid #e2e8f0;border-radius:12px;padding:10px;text-align:center}
 .pc .pc-back{display:none}
 .pc.volteada .pc-front{display:none}
@@ -15,7 +15,7 @@
 
 .btnRegresar{font-size:15px;padding:10px 18px}
 </style></head>
-<body><header><h1>CETIS No. 050 - Mariano Matamoros y Guridi</h1><p>Bitácora de Laboratorios / Talleres</p><span class="badge">VERSIÓN 55.5 - BUENA</span></header>
+<body><header><h1>CETIS No. 050 - Mariano Matamoros y Guridi</h1><p>Bitácora de Laboratorios / Talleres</p><span class="badge">VERSIÓN 56.2 - BUENA</span></header>
 <div id="portada" style="position:fixed;inset:0;background:#0b3d91;z-index:9999;overflow:auto;padding:18px 14px 30px;box-sizing:border-box">
 <div style="max-width:760px;margin:0 auto;text-align:center;color:#fff">
 <p style="font-size:14px;letter-spacing:2px;margin:6px 0 0">CETIS No. 050 - MARIANO MATAMOROS Y GURIDI</p>
@@ -34,11 +34,21 @@
 <div style="background:#dcfce7;color:#1a2333;border-radius:16px;padding:18px">
 <div style="font-size:38px">🧑‍🏫</div>
 <h2 style="margin:6px 0 4px">Encargado de Taller</h2>
-<p style="margin:0 0 10px;color:#64748b;font-size:14px">Registra docentes, escoge las PCs que van a usar y termina la clase. Sin contraseña.</p>
+<p style="margin:0 0 10px;color:#64748b;font-size:14px">Registra docentes, escoge las PCs que van a usar y termina la clase. Con contraseña personal.</p>
 <select id="selEncargado" style="width:100%;box-sizing:border-box;padding:11px;font-size:15px;margin-bottom:8px"></select>
+<input id="passEncargado" type="password" placeholder="Tu contraseña" style="width:100%;box-sizing:border-box;padding:11px;font-size:15px;margin-bottom:8px" onkeydown="if(event.key==='Enter') entrarEncargado()">
 <button class="b4" style="width:100%;padding:12px;font-size:16px" onclick="entrarEncargado()">Entrar como Encargado</button>
 <p style="font-size:12px;color:#64748b;margin:8px 0 0">Elige tu nombre: entras solo a tu taller. "Ver todo" es solo para ver, sin hacer cambios.</p>
 
+</div>
+<div style="background:#e0e7ff;color:#1a2333;border-radius:16px;padding:18px">
+<div style="font-size:38px">👔</div>
+<h2 style="margin:6px 0 4px">Directivos y Apoyo</h2>
+<p style="margin:0 0 10px;color:#64748b;font-size:14px">Director, Subdirector, Jefe de Servicios Docentes TV, Jefe de Mobiliario y Soporte Técnico. Con contraseña.</p>
+<select id="selUsuario" style="width:100%;box-sizing:border-box;padding:11px;font-size:15px;margin-bottom:8px"></select>
+<input id="passUsuario" type="password" placeholder="Tu contraseña" style="width:100%;box-sizing:border-box;padding:11px;font-size:15px;margin-bottom:8px" onkeydown="if(event.key==='Enter') entrarUsuario()">
+<button class="b1" style="width:100%;padding:12px;font-size:16px" onclick="entrarUsuario()">Entrar</button>
+<p style="font-size:12px;color:#64748b;margin:8px 0 0">El administrador principal te da de alta y te asigna tu clave temporal.</p>
 </div>
 </div>
 <p style="font-size:13px;opacity:.85;margin:16px 0 0">Elige cómo vas a entrar hoy. Puedes cambiar de acceso con el botón “Cambiar acceso” de arriba.</p>
@@ -46,7 +56,7 @@
 </div>
 <div id="modalCambioPass" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99"><div style="background:#fff;max-width:420px;margin:90px auto;padding:20px;border-radius:14px"><h3 id="tituloCambioPass">🔑 Cambiar contraseña</h3><p id="textoCambioPass" style="color:#64748b;font-size:14px"></p><label><small><b>Nueva contraseña</b></small></label><input id="nuevaPass1" type="password" placeholder="Nueva contraseña" style="width:100%;box-sizing:border-box"><label><small><b>Repite la nueva contraseña</b></small></label><input id="nuevaPass2" type="password" placeholder="Repite la contraseña" style="width:100%;box-sizing:border-box"><div class="row" style="margin-top:12px"><button class="b1" style="flex:1" onclick="confirmarCambioPass()">✅ Cambiar</button><button class="b2" style="flex:1" onclick="cancelarCambioPass()">Cancelar</button></div></div></div><div id="pagina-inicio" class="vistaPagina">
 <div class="wrap" id="contenido">
-<div class="row" style="align-items:center"><div><small id="textoRol">Entraste como: —</small></div><button class="b2" style="flex:0 0 auto" onclick="salirRol()">↩ Cambiar acceso</button></div>
+<div class="row" style="align-items:center"><div><small id="textoRol">Entraste como: —</small></div><button class="b2" style="flex:0 0 auto" onclick="salirRol()">↩ Cambiar acceso</button><button class="b2" id="btnCambiarMiPass" style="flex:0 0 auto;display:none" onclick="cambiarMiPass()">🔑 Cambiar mi contraseña</button></div>
 <div id="bannerSoloVer" style="display:none;background:#fef3c7;border:2px solid #f59e0b;border-radius:10px;padding:10px 12px;margin-top:8px;text-align:center"><b>👁 Estás en "Ver todo" — solo puedes ver.</b><br><small>No puedes registrar, cambiar PCs, reportar ni reparar. Para trabajar, sal y entra con tu nombre.</small></div>
 <div class="card" style="background:#e0f2fe;border:2px solid #0b3d91;text-align:center">
 <button class="b1" style="font-size:17px;padding:14px 20px;width:100%" onclick="actualizarDesdeTurso()">🔄 Actualizar</button>
@@ -56,6 +66,7 @@
 <button class="btnApartado" id="btnMenuInicio" data-apartado="app" onclick="mostrarPagina('inicio')">📅 Horario y registro</button>
 <button class="btnApartado" data-apartado="secRegistro" onclick="mostrarPagina('registro')">📋 Todos los registros</button>
 <button class="btnApartado" data-apartado="cardAdmins" onclick="mostrarPagina('admins')">👥 Administradores</button>
+<button class="btnApartado" data-apartado="cardUsuarios" onclick="mostrarPagina('usuarios')">👥 Directivos y apoyo</button>
 <button class="btnApartado" data-apartado="cardRespaldo" onclick="mostrarPagina('respaldo')">💾 Respaldo</button>
 <button class="btnApartado" data-apartado="secArchivo" onclick="mostrarPagina('archivo')">🗂 Archivo por año</button>
 <button class="btnApartado" data-apartado="secEncargados" onclick="mostrarPagina('encargados')">🧑‍🏫 Encargados y talleres</button>
@@ -67,14 +78,14 @@
 <div style="display:flex;gap:10px;align-items:center;margin:6px 0 12px"><button class="b2 btnRegresar" onclick="mostrarPagina('inicio')">⬅ Regresar</button><h2 style="margin:0">📋 Todos los registros</h2></div>
 <div class="card" id="secRegistro"><h3 id="tituloLog">Todos los registros</h3>
 <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin-bottom:10px">
-<b>🔎 Filtros - búsqueda personalizada</b>
+<b>🔎 Filtros - búsqueda personalizada</b><div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><button class="b2" id="chipHoy" style="padding:7px 12px;font-size:13px" onclick="aplicarChip('hoy')">📅 Hoy</button><button class="b2" id="chipSemana" style="padding:7px 12px;font-size:13px" onclick="aplicarChip('semana')">📅 Esta semana</button><button class="b2" id="chipPendientes" style="padding:7px 12px;font-size:13px" onclick="aplicarChip('pendientes')">⏳ Solo pendientes</button></div>
 <div class="row" style="margin-top:8px">
-<input id="fFecha" type="date" onchange="render()" style="flex:1" title="Fecha">
+<input id="fFecha" type="date" onchange="cambioFechaManual()" style="flex:1" title="Fecha">
 <select id="fDocente" onchange="render()" style="flex:1"><option value="">Todos los docentes</option></select>
 <select id="fGrupo" onchange="render()" style="flex:1"><option value="">Todos los grupos</option></select>
 <button class="b2" onclick="limpiarFiltros()" style="flex:0 0 auto">🧹 Limpiar filtros</button>
 </div>
-<p style="margin:8px 0 0"><small>Aquí quedan guardados <b>todos</b> los registros: profesores, fallas reparadas, cambios en inventario, internet y limpiezas. Por defecto ves solo el taller abierto; el administrador y quien entre en <b>Ver todo</b> pueden cambiar a <b>Todos los laboratorios</b>.</small></p>
+<div id="resumenTodos" style="margin:8px 0 0;padding:8px 10px;background:#f1f5f9;border-left:4px solid #0b3d91;border-radius:8px;font-size:13px;color:#334155">Cargando resumen…</div><p style="margin:8px 0 0"><small>Aquí quedan guardados <b>todos</b> los registros: profesores, fallas reparadas, cambios en inventario, internet y limpiezas. Por defecto ves solo el taller abierto; el administrador y quien entre en <b>Ver todo</b> pueden cambiar a <b>Todos los laboratorios</b>.</small></p>
 </div>
 </div>
 <div id="log"></div></div>
@@ -91,16 +102,20 @@
 </div>
 <div id="pagina-encargados" class="vistaPagina" style="display:none">
 <div style="display:flex;gap:10px;align-items:center;margin:6px 0 12px"><button class="b2 btnRegresar" onclick="mostrarPagina('inicio')">⬅ Regresar</button><h2 style="margin:0">🧑‍🏫 Encargados y talleres</h2></div>
-<div class="card" id="secEncargadosWrap"><h3 id="secEncargados">Encargados y talleres</h3><p><small>Registra a cada encargado con su taller. Al entrar con su nombre, cada uno solo verá y trabajará su taller.</small></p><div class="row"><input id="nuevoEncargadoNombre" placeholder="Nombre del encargado" style="flex:2"><select id="nuevoEncargadoTaller" style="flex:1"><option>Programación 1</option><option>Programación 2</option><option>Programación 3</option><option>Programación 4</option><option>Programación 5</option><option>Redes</option><option>Soporte</option><option>TICS</option></select><button class="b1" id="btnAgregarEncargado" onclick="agregarEncargado()">➕ Agregar</button><button class="b2" id="btnCancelarEditarEncargado" style="display:none" onclick="cancelarEditarEncargado()">✖ Cancelar</button></div><div id="listaEncargados"></div></div></div>
+<div class="card" id="secEncargadosWrap"><h3 id="secEncargados">Encargados y talleres</h3><p><small>Registra a cada encargado con su taller. Al entrar con su nombre, cada uno solo verá y trabajará su taller. Si le asignas contraseña temporal, al primer inicio se le pedirá cambiarla.</small></p><div class="row"><input id="nuevoEncargadoNombre" placeholder="Nombre del encargado" style="flex:2"><input id="nuevoEncargadoPass" type="password" placeholder="Contraseña temporal (opcional)" style="flex:1"><select id="nuevoEncargadoTaller" style="flex:1"><option>Programación 1</option><option>Programación 2</option><option>Programación 3</option><option>Programación 4</option><option>Programación 5</option><option>Redes</option><option>Soporte</option><option>TICS</option></select><button class="b1" id="btnAgregarEncargado" onclick="agregarEncargado()">➕ Agregar</button><button class="b2" id="btnCancelarEditarEncargado" style="display:none" onclick="cancelarEditarEncargado()">✖ Cancelar</button></div><div id="listaEncargados"></div></div></div>
 </div>
 
+<div id="pagina-usuarios" class="vistaPagina" style="display:none">
+<div style="display:flex;gap:10px;align-items:center;margin:6px 0 12px"><button class="b2 btnRegresar" onclick="mostrarPagina('inicio')">⬅ Regresar</button><h2 style="margin:0">👥 Directivos y apoyo</h2></div>
+<div class="card" id="cardUsuarios"><h3>👥 Directivos y apoyo</h3><p><small>Solo el administrador principal puede dar de alta, restablecer y quitar estas cuentas. Cada persona entra con su nombre y su contraseña personal. La contraseña asignada es temporal: al primer inicio se le pedirá cambiarla.</small></p><div id="listaUsuarios"></div><div id="formNuevoUsuario" style="margin-top:10px"><h4>Dar de alta</h4><div class="row"><input id="nuevoUsuarioNombre" placeholder="Nombre de la persona"><select id="nuevoUsuarioRol"><option value="director">Director</option><option value="subdirector">Subdirector</option><option value="jefe_sd_tv">Jefe de Servicios Docentes TV</option><option value="jefe_mobiliario">Jefe de Mobiliario</option><option value="soporte">Soporte Técnico</option></select><input id="nuevoUsuarioPass" type="password" placeholder="Contraseña temporal"></div><button class="b4" onclick="crearUsuario()">➕ Dar de alta</button></div></div></div>
 <div id="pagina-material" class="vistaPagina" style="display:none">
 <div style="display:flex;gap:10px;align-items:center;margin:6px 0 12px"><button class="b2 btnRegresar" onclick="mostrarPagina('inicio')">⬅ Regresar</button><h2 style="margin:0">📦 Material adquirido</h2></div>
-<div class="card" id="cardMaterial"><h3>📦 Material adquirido</h3><p><small>Solo el administrador principal puede ver y registrar este material. Queda guardado en la bitácora y se sincroniza igual que los demás registros.</small></p>
-<div class="row"><div><label><small>📅 Fecha</small></label><input id="matFecha" type="date"></div><div><label><small>🖥️ Artículo</small></label><input id="matArticulo" placeholder="Ej: Teclado, mouse, cable HDMI"></div></div>
+<div class="card" id="cardMaterial"><h3>📦 Material adquirido</h3><p><small>Mobiliario y Soporte reportan el material que cambian. Queda pendiente hasta que el Director lo valide. El Director ve todo; los demás roles no ven esta sección.</small></p>
+<div id="formMaterial"><div class="row"><div><label><small>📅 Fecha</small></label><input id="matFecha" type="date"></div><div><label><small>🖥️ Artículo</small></label><input id="matArticulo" placeholder="Ej: Teclado, mouse, cable HDMI"></div></div>
 <div class="row"><div><label><small>🔢 Cantidad</small></label><input id="matCantidad" type="number" min="1" value="1"></div><div><label><small>🏫 Taller donde quedó</small></label><select id="matTaller"><option>Programación 1</option><option>Programación 2</option><option>Programación 3</option><option>Programación 4</option><option>Programación 5</option><option>Redes</option><option>Soporte</option><option>TICS</option><option>Servicios Docentes</option></select></div></div>
+<div class="row"><div><label><small>🧩 Tipo</small></label><select id="matTipo"><option>Mobiliario</option><option>Equipo de cómputo</option></select></div><div><label><small>🖥️ PC (opcional)</small></label><input id="matPC" placeholder="Ej: PC-05"></div></div>
 <div class="row"><div><label><small>💲 Costo (opcional)</small></label><input id="matCosto" type="number" min="0" step="0.01" placeholder="0"></div><div><label><small>📝 Nota / proveedor</small></label><input id="matNota" placeholder="Ej: Compra en papelería, donación, etc."></div></div>
-<button class="b4" style="margin-top:8px" onclick="agregarMaterial()">➕ Registrar material</button>
+<button class="b4" style="margin-top:8px" onclick="agregarMaterial()">➕ Registrar material</button></div>
 <div id="listaMaterial" style="margin-top:14px"></div></div></div>
 <div id="modalFalla" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:10000;padding:16px;box-sizing:border-box;overflow:auto">
 <div style="max-width:460px;margin:40px auto;background:#fff;border-radius:16px;padding:18px">
@@ -334,7 +349,7 @@
 </div>
 </div>
 <script>
-var _VERSION_BITACORA = "55.5";
+var _VERSION_BITACORA = "56.2";
   try{ document.title = "Bitácora CETIS No. 050 - Versión " + _VERSION_BITACORA; }catch(e){}
 let ADMIN_PASS = "Cetis50admin"; // Contraseña inicial del administrador principal (se cambia desde la tarjeta Administradores)
 function esc(v){ return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
@@ -497,7 +512,27 @@ function cambiarTaller(t){ if(window._rol === "encargado" && !window._soloVer &&
 
 
 function ponerOjitos(){ document.querySelectorAll('input[type="password"]').forEach(function(inp){ if(inp.dataset.ojo) return; inp.dataset.ojo = "1"; var wrap = document.createElement("span"); wrap.className = "ojoWrap"; inp.parentNode.insertBefore(wrap, inp); wrap.appendChild(inp); var b = document.createElement("button"); b.type = "button"; b.className = "ojoBtn"; b.textContent = "👁️"; b.title = "Mostrar / ocultar contraseña"; b.onclick = function(){ var ver = inp.type === "password"; inp.type = ver ? "text" : "password"; b.textContent = ver ? "🙈" : "👁️"; }; wrap.appendChild(b); }); }
-function actualizarMenuApartados(){ document.querySelectorAll("#menuApartados [data-apartado]").forEach(function(btn){ var el = document.getElementById(btn.getAttribute("data-apartado")); var oculto = !el || el.style.display === "none"; var ap = btn.getAttribute("data-apartado"); if(window._rol === "encargado" && (ap === "secArchivo" || ap === "secEncargados")) oculto = true; if(window._rol === "encargado" && ap === "app") oculto = true; if(ap === "app"){ if(window._rol === "admin"){ let n = totalAlertasAdmin(); btn.textContent = "🔔 Alertas" + (n ? " ("+n+")" : ""); btn.onclick = function(){ mostrarPagina("alertas"); }; } else { btn.textContent = "📅 Horario y registro"; btn.onclick = function(){ mostrarPagina("inicio"); }; } } btn.style.display = oculto ? "none" : ""; }); }
+function actualizarMenuApartados(){
+  document.querySelectorAll("#menuApartados [data-apartado]").forEach(function(btn){
+    var el = document.getElementById(btn.getAttribute("data-apartado"));
+    var oculto = !el || el.style.display === "none";
+    var ap = btn.getAttribute("data-apartado");
+    if(window._rol === "encargado" && (ap === "secArchivo" || ap === "secEncargados")) oculto = true;
+    if(window._rol === "encargado" && ap === "app") oculto = true;
+    if(window._rol !== "admin" && (ap === "secEncargados" || ap === "cardAdmins" || ap === "cardRespaldo")) oculto = true;
+    if(!esPrincipal() && ap === "cardUsuarios") oculto = true;
+    if(!puedeVerMaterial() && ap === "cardMaterial") oculto = true;
+    if(ap === "app"){
+      if(window._rol === "admin"){ let n = totalAlertasAdmin(); btn.textContent = "🔔 Alertas" + (n ? " ("+n+")" : ""); btn.onclick = function(){ mostrarPagina("alertas"); }; }
+      else { btn.textContent = "📅 Horario y registro"; btn.onclick = function(){ mostrarPagina("inicio"); }; }
+    }
+    if(ap === "cardMaterial" && rolUsuario() === "director"){
+      let np = contarMaterialPendiente();
+      btn.textContent = "📦 Material adquirido" + (np ? " (" + np + " por validar)" : "");
+    }
+    btn.style.display = oculto ? "none" : "";
+  });
+}
 function irATodosLosRegistros(btn){ window._tipoRegistro = btn.dataset.tipo; window._verTodosLog = false; window._verTodosTipo = {}; mostrarPagina('registro'); render(); }
 function totalAlertasAdmin(){ let n = 0; talleres.forEach(function(tl){ let a = contarAlertasTaller(tl); n += (a.inter ? 1 : 0) + (a.pcs||[]).length + (a.limp ? 1 : 0); }); return n; }
 function irAAlerta(tipo, taller, pc){
@@ -523,16 +558,23 @@ function renderAlertasAdmin(){
   if(!html) html = '<div style="background:#dcfce7;color:#14532d;border-radius:12px;padding:12px 14px"><b>✅ Sin fallas pendientes en este momento</b><br><small>Todas las computadoras y el internet de los talleres están bien.</small></div>';
   el.innerHTML = html;
 }
-function mostrarPagina(p){ if(window._rol === "encargado" && (p === "archivo" || p === "encargados")) p = "inicio"; if(p === "material" && !window._esPrincipal) p = "inicio";
+function mostrarPagina(p){
+  var rU = rolUsuario();
+  if(p === "archivo" && rU === "encargado") p = "inicio";
+  if(p === "encargados" && window._rol !== "admin") p = "inicio";
+  if(p === "admins" && window._rol !== "admin") p = "inicio";
+  if(p === "respaldo" && window._rol !== "admin") p = "inicio";
+  if(p === "usuarios" && !esPrincipal()) p = "inicio";
+  if(p === "material" && !puedeVerMaterial()) p = "inicio";
   document.querySelectorAll(".vistaPagina").forEach(function(v){ v.style.display = (v.id === "pagina-" + p) ? "block" : "none"; });
   window.scrollTo(0, 0);
 }
-function render(){
+function render(){ let _cambioSaneado = false; talleres.forEach(function(tn){ if(sanearClaseOlvidada(state[tn])) _cambioSaneado = true; }); if(_cambioSaneado) save();
   if(window._tallerVerTodos !== cur){ window._tallerVerTodos = cur; window._verTodosLog = false; window._tipoRegistro = "Todos"; window._verTodosTipo = {}; }
   if(!Array.isArray(state.encargados) || !state.encargados.length) state.encargados=encargadosPorDefecto();
   asegurarAdmins();
   if(window._rol === "encargado" && !window._soloVer && window._miTaller) cur = window._miTaller;
-  poblarSelEncargado(); poblarSelAdmin(); renderListaEncargados();   if(!Array.isArray(state.materialAdquirido)) state.materialAdquirido = [];   renderMaterial();
+  poblarSelEncargado(); poblarSelAdmin(); poblarSelUsuario(); renderListaEncargados();   if(!Array.isArray(state.materialAdquirido)) state.materialAdquirido = [];   renderMaterial();
   actualizarAlertasPortada();
   renderTabs();
   let s = state[cur];
@@ -544,11 +586,11 @@ function render(){
   let hConIdx = h.map(function(x,i){ return {i:i, x:x}; });
   let hFil = (diaSel === "Todos") ? hConIdx : hConIdx.filter(function(o){ return o.x.d === diaSel; });
   let botonesDia = ["Todos"].concat(diasSemana).map(function(d){ return '<button class="b'+(d===diaSel?'1':'2')+'" style="padding:7px 10px" onclick="filtrarDiaHorario(\''+d+'\')">'+d+'</button>'; }).join(" ");
-  let cardsHorario = hFil.length ? hFil.map(function(o){ let x=o.x; let sel = (window._claseSel === o.i); let esVesp = parseInt(x.h.split(":")[0],10) >= 14; return '<div onclick="elegirClase('+o.i+')" style="background:'+(sel ? '#dcfce7' : (esVesp ? '#ede9fe' : '#f8fafc'))+';border:2px solid '+(sel ? '#16a34a' : (esVesp ? '#8b5cf6' : '#e2e8f0'))+';border-radius:10px;padding:10px;cursor:pointer"><b>'+x.h+'</b> '+(esVesp ? '<span style="background:#8b5cf6;color:#fff;border-radius:8px;padding:1px 7px;font-size:11px">🌙 Vespertino</span>' : '<span style="background:#f59e0b;color:#fff;border-radius:8px;padding:1px 7px;font-size:11px">☀️ Matutino</span>')+'<br><b>'+x.m+'</b><br><small>'+x.doc+' - Grupo '+x.g+'</small><br><small style="color:#16a34a"><b>'+(sel ? '✓ Seleccionada - Toca Registrar abajo' : '👆 Toca para registrar esta clase')+'</b></small></div>'; }).join("") : '<p><small>No hay clases este día en este taller.</small></p>';
+  let cardsHorario = hFil.length ? hFil.map(function(o){ let x=o.x; let sel = (window._claseSel === o.i); let esHoy = (x.d === diaHoy); let esVesp = parseInt(x.h.split(":")[0],10) >= 14; return '<div '+(esHoy ? 'onclick="elegirClase('+o.i+')"' : 'onclick="avisoDiaNoHoy()"')+' style="background:'+(!esHoy ? '#f1f5f9' : (sel ? '#dcfce7' : (esVesp ? '#ede9fe' : '#f8fafc')))+';border:2px solid '+(!esHoy ? '#cbd5e1' : (sel ? '#16a34a' : (esVesp ? '#8b5cf6' : '#e2e8f0')))+';border-radius:10px;padding:10px;cursor:'+(!esHoy ? 'not-allowed' : 'pointer')+'"><b>'+x.h+'</b> '+(esVesp ? '<span style="background:#8b5cf6;color:#fff;border-radius:8px;padding:1px 7px;font-size:11px">🌙 Vespertino</span>' : '<span style="background:#f59e0b;color:#fff;border-radius:8px;padding:1px 7px;font-size:11px">☀️ Matutino</span>')+'<br><b>'+x.m+'</b><br><small>'+x.doc+' - Grupo '+x.g+'</small><br><small style="color:#16a34a"><b>'+(sel ? '✓ Seleccionada - Toca Registrar abajo' : (esHoy ? '👆 Toca para registrar esta clase' : '🔒 Solo se registra el día de hoy'))+'</b></small></div>'; }).join("") : '<p><small>No hay clases este día en este taller.</small></p>';
   let horarioHtml = '<div><div style="background:#0b3d91;color:#fff;border-radius:10px;padding:9px 12px;text-align:center;font-weight:bold">📅 Horario - '+cur+' - '+diaSel+'</div><div style="text-align:center;margin-top:6px"><small><span style="color:#f59e0b">■</span> ☀️ Matutino &nbsp;&nbsp; <span style="color:#8b5cf6">■</span> 🌙 Vespertino</small></div><div id="horarioBox" style="display:block;margin-top:10px"><div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">'+botonesDia+'</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px">'+cardsHorario+'</div></div></div>';
   let logsAct = state[cur].log || [];
   let activa = null;
-  for(let k=logsAct.length-1;k>=0;k--){ if(!logsAct[k].salida){ activa = logsAct[k]; break; } }
+  for(let k=logsAct.length-1;k>=0;k--){ if(!logsAct[k].salida && (logsAct[k].fecha||"") === hoyFechaTxt()){ activa = logsAct[k]; break; } }
   let registrarHtml = '';
   if(activa){
     registrarHtml = '<div style="background:#fef3c7;border:2px solid #f59e0b;border-radius:12px;padding:12px;margin-top:20px"><b>🔒 Clase activa en este taller</b><br>Docente: <b>'+activa.doc+'</b><br>Materia: <b>'+activa.m+'</b> - Grupo: <b>'+activa.g+'</b> - Turno: <b>'+turnoDeLog(activa)+'</b><br><small>Entrada: '+activa.entrada+' - Para registrar otro docente, primero termina esta clase.</small><br><button class="b3" style="margin-top:10px;width:100%" onclick="termino()">⏹ Terminar clase actual</button></div>';
@@ -576,18 +618,17 @@ function render(){
       pcsPanelHtml = '<div style="background:#eff6ff;border:2px solid #2563eb;border-radius:12px;padding:14px;margin-top:20px"><b>🖥 Selecciona las computadoras que va a usar</b><br><small>Docente: <b>'+activa.doc+'</b> - '+activa.m+' - Grupo '+activa.g+'<br>Solo salen las libres. Las de mantenimiento no se pueden escoger.</small><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;margin:12px 0">'+botonesPC+'</div><small><b>Seleccionadas: '+selCount+' de '+libres.length+' libres</b></small><br><button class="b2" style="margin-top:10px" onclick="seleccionarTodasLibres()">Seleccionar todas las libres</button><br><button class="b1" style="width:100%;margin-top:10px" onclick="confirmarPCs(false)">✅ Confirmar PCs y guardar en bitácora</button></div>';
     }
   }
-  let pcsHtml = "";
-  let esAdmin = (window._rol === "admin");
-  for(let i=1;i<=s.pcs;i++){ let id="PC-"+String(i).padStart(2,"0"); let st=s.m[id]||"Libre"; let fallaTxt = (s.fallas||{})[id] || ""; let extraFalla = (st==="Mantenimiento" && fallaTxt) ? '<br><small style="color:#7f1d1d;display:block;margin-top:4px">🛠️ '+fallaTxt+'</small>' : ""; let notaCandado = (st==="Mantenimiento" && !esAdmin) ? '<br><small style="color:#92400e;display:block;margin-top:4px">🔒 Solo el administrador puede liberarla</small>' : ""; let btnLibre = (st==="Mantenimiento" && !esAdmin) ? '<button class="b2" style="opacity:.55" onclick="avisoSoloAdmin()">🔒 Libre</button>' : (st==="Mantenimiento" && esAdmin ? '<button class="b2" onclick="abrirReparar(\''+id+'\')">Libre</button>' : '<button class="b2" onclick="setPC(\''+id+'\',\'Libre\')">Libre</button>'); let btnFalla = (st==="Mantenimiento" && esAdmin) ? '<button class="b4" style="margin-top:6px" onclick="abrirReparar(\''+id+'\')">🔧 Reparar</button>' : '<button class="b3" style="margin-top:6px" onclick="falla(\''+id+'\')">Reportar falla</button>';
+  let pcsHtml = "";   let esAdmin = (window._rol === "admin"); let rU = rolUsuario(); let puedeOp = puedeOperarPCs();   let cLibre=0,cOcup=0,cMant=0;
+  for(let i=1;i<=s.pcs;i++){ let id="PC-"+String(i).padStart(2,"0"); let st=s.m[id]||"Libre"; if(st==="Libre") cLibre++; else if(st==="Ocupado") cOcup++; else if(st==="Mantenimiento") cMant++; let fallaTxt = (s.fallas||{})[id] || ""; let extraFalla = (st==="Mantenimiento" && fallaTxt) ? '<br><small style="color:#7f1d1d;display:block;margin-top:4px">🛠️ '+fallaTxt+'</small>' : ""; let notaMobiliario = (st!=="Mantenimiento" && fallaTxt) ? '<br><small style="color:#92400e;display:block;margin-top:4px">🪑 '+fallaTxt+'</small>' : ""; let notaCandado = (st==="Mantenimiento" && !puedeRepararEquipo()) ? '<br><small style="color:#92400e;display:block;margin-top:4px">🔒 Solo el administrador o soporte puede liberarla</small>' : ""; let pillEstado = (st==="Libre") ? '<span style="display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px;background:#dcfce7;color:#166534">✅ Libre</span>' : (st==="Ocupado" ? '<span style="display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px;background:#fee2e2;color:#991b1b">🔴 Ocupada</span>' : '<span style="display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px;background:#fde68a;color:#92400e">🛠️ En mantenimiento</span>');
+  let btnAccion = !puedeOp ? '' : (st==="Libre" ? '<button class="b4" onclick="setPC(\''+id+'\',\'Ocupado\')">Ocupado</button>' : (st==="Ocupado" ? '<button class="b2" onclick="setPC(\''+id+'\',\'Libre\')">Liberar</button>' : (puedeRepararEquipo() ? '<button class="b4" onclick="abrirReparar(\''+id+'\')">🔧 Reparar</button>' : '')));
+  let puedeResolverMob = (st!=="Mantenimiento" && fallaTxt && fallaTxt.indexOf("🪑")===0 && (puedeResolverMobGlobal() || (rU==="encargado" && !window._soloVer))); let btnResolverMob = puedeResolverMob ? '<button class="b2" style="margin-top:6px" onclick="abrirResolverMobiliario(\''+id+'\')">'+(rU==="encargado" ? "🪑 Yo lo atendí" : "🪑 Resolver mobiliario")+'</button>' : ""; let btnFalla = ((st==="Mantenimiento" && puedeRepararEquipo()) || !puedeOp) ? '' : '<button class="b3" style="margin-top:6px;background:#fff;color:#dc2626;border:2px solid #dc2626;padding:7px 6px" onclick="falla(\''+id+'\')">Reportar falla</button>';
   let inv = (s.inventario||{})[id] || {};
   let invHtml = '<b>📋 Inventario - '+id+'</b><br><small>'+cur+'</small><br><div style="text-align:left;font-size:12px;margin-top:6px;line-height:1.8">🖥️ <b>CPU:</b> '+(inv.cpu||'<span style="color:#94a3b8">Sin registrar</span>')+'<br>⌨️ <b>Teclado:</b> '+(inv.teclado||'<span style="color:#94a3b8">Sin registrar</span>')+'<br>🖱️ <b>Ratón:</b> '+(inv.raton||'<span style="color:#94a3b8">Sin registrar</span>')+'<br>🖥️ <b>Monitor:</b> '+(inv.monitor||'<span style="color:#94a3b8">Sin registrar</span>')+'</div>';
   let btnEditarInv = esAdmin ? '<button class="b1" style="margin-top:6px" onclick="abrirInventario(\''+id+'\')">✏️ Editar inventario</button>' : '<small style="color:#64748b;display:block;margin-top:6px">🔒 Solo el administrador puede editar</small>';
-  pcsHtml += '<div class="pc '+st+'" id="flip-'+id+'"><div class="pc-front"><b>'+id+' <span style="cursor:pointer" title="Ver inventario" onclick="voltearPC(\''+id+'\')">🔄</span></b><br><small>'+st+'</small>'+extraFalla+notaCandado+'<br><button class="b1" onclick="setPC(\''+id+'\',\'Ocupado\')">Ocupado</button> '+btnLibre+'<br>'+btnFalla+'</div><div class="pc-back">'+invHtml+btnEditarInv+'<br><button class="b2" style="margin-top:6px" onclick="verCambiosInventario(\''+id+'\')">📜 Ver cambios</button><br><button class="b2" style="margin-top:6px" onclick="voltearPC(\''+id+'\')">↩ Volver a la tarjeta</button></div></div>';
+  pcsHtml += '<div class="pc '+st+'" id="flip-'+id+'"><div class="pc-front"><b>'+id+' <span style="cursor:pointer" title="Ver inventario" onclick="voltearPC(\''+id+'\')">🔄</span></b><br>'+pillEstado+extraFalla+notaMobiliario+notaCandado+'<br>'+btnAccion+'<br>'+btnFalla+btnResolverMob+'</div><div class="pc-back">'+invHtml+btnEditarInv+'<br><button class="b2" style="margin-top:6px" onclick="verCambiosInventario(\''+id+'\')">📜 Ver cambios</button><br><button class="b2" style="margin-top:6px" onclick="voltearPC(\''+id+'\')">↩ Volver a la tarjeta</button></div></div>';
   }
-  if(esAdmin){ pcsHtml += '<div style="margin-top:10px;text-align:center"><button class="b4" style="padding:11px 18px;font-size:15px" onclick="exportarInventario()">⬇ Exportar inventario en Excel</button><br><small style="color:#64748b">Descarga el inventario de '+cur+' con los números de serie de CPU, Teclado, Ratón y Monitor.</small></div>'; }
-  let repHist = (s.reparaciones||[]);
-  let histHtml = "";
-  if(repHist.length){ let filasRep = repHist.slice(-5).reverse().map(function(r){ return "<tr><td>"+(r.pc||"")+"</td><td>"+(r.falla||"")+"</td><td>"+(r.solucion||"")+"</td><td>"+(r.solucionada||"")+"</td></tr>"; }).join(""); histHtml = '<div class="card" style="margin-top:14px"><h3>✅ Fallas ya reparadas - '+cur+'</h3><table><tr><th>PC</th><th>Falla reportada</th><th>Solución / mantenimiento dado</th><th>Fecha y hora de solución</th></tr>'+filasRep+'</table>'+(repHist.length>5 ? '<div style="text-align:center;margin-top:10px"><button class="b1" data-tipo="Fallas" onclick="irATodosLosRegistros(this)">👁 Ver todos los '+repHist.length+' registros de fallas reparadas</button></div>' : '')+'</div>'; }
+  let contadorPcs = '<div style="background:#fff;border-radius:12px;padding:10px 14px;margin:14px 0 4px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.08)"><b>'+s.pcs+' PCs · '+cLibre+' libres · '+cOcup+' ocupadas · '+cMant+' en mantenimiento</b></div>';   if(esAdmin){ pcsHtml += '<div style="margin-top:10px;text-align:center"><button class="b4" style="padding:11px 18px;font-size:15px" onclick="exportarInventario()">⬇ Exportar inventario en Excel</button><br><small style="color:#64748b">Descarga el inventario de '+cur+' con los números de serie de CPU, Teclado, Ratón y Monitor.</small></div>'; }
+  let repHist = (s.reparaciones||[]);   let histHtml = "";   let fallasPend = Object.keys(s.fallas||{}).map(function(pc){ return "<tr><td>"+pc+"</td><td>"+((s.fallas||{})[pc]||"")+"</td><td>⏳ Pendiente</td><td>⏳ Pendiente</td></tr>"; }).join("");   if(repHist.length || fallasPend){ let filasRep = fallasPend + repHist.slice(-5).reverse().map(function(r){ return "<tr><td>"+(r.pc||"")+"</td><td>"+(r.falla||"")+"</td><td>"+(r.solucion||"")+"</td><td>"+(r.solucionada||"")+"</td></tr>"; }).join(""); histHtml = '<div class="card" style="margin-top:14px"><h3>🛠️ Reportes de fallas - '+cur+'</h3><table><tr><th>PC</th><th>Falla reportada</th><th>Solución / mantenimiento dado</th><th>Fecha y hora de solución</th></tr>'+filasRep+'</table>'+(repHist.length>5 ? '<div style="text-align:center;margin-top:10px"><button class="b1" data-tipo="Fallas" onclick="irATodosLosRegistros(this)">👁 Ver todos los '+repHist.length+' registros de fallas reparadas</button></div>' : '')+'</div>'; }
   let invCamb = (s.invCambios||[]);
   if(invCamb.length){ let filasInv = invCamb.slice(-5).reverse().map(function(r){ return "<tr><td>"+(r.pc||"")+"</td><td>"+(r.campo||"")+"</td><td>"+(r.anterior||"Sin registrar")+"</td><td>"+(r.nuevo||"")+"</td><td>"+(r.fecha||"")+"</td></tr>"; }).join(""); histHtml += '<div class="card" style="margin-top:14px"><h3>📋 Cambios en inventario - '+cur+'</h3><table><tr><th>PC</th><th>Campo</th><th>Anterior</th><th>Nuevo</th><th>Fecha y hora</th></tr>'+filasInv+'</table>'+(invCamb.length>5 ? '<div style="text-align:center;margin-top:10px"><button class="b1" data-tipo="Inventario" onclick="irATodosLosRegistros(this)">👁 Ver todos los '+invCamb.length+' registros de cambios en inventario</button></div>' : '')+'</div>'; }
   let inter = s.internet || null;
@@ -597,8 +638,7 @@ function render(){
   } else {
     internetHtml = '<div style="margin-top:14px"><button class="b3" onclick="abrirInternet()">🌐 Reportar falla de internet en este taller</button></div>';
   }
-  let interHist = (s.internetHist||[]);
-  if(interHist.length){ let filasInter = interHist.slice(-5).reverse().map(function(r){ return "<tr><td>"+(r.falla||"")+"</td><td>"+(r.solucion||"")+"</td><td>"+(r.reportada||"")+"</td><td>"+(r.solucionada||"")+"</td></tr>"; }).join(""); histHtml += '<div class="card" style="margin-top:14px"><h3>🌐 Fallas de internet ya solucionadas - '+cur+'</h3><table><tr><th>Falla reportada</th><th>Solución dada</th><th>Reportada</th><th>Fecha y hora de solución</th></tr>'+filasInter+'</table>'+(interHist.length>5 ? '<div style="text-align:center;margin-top:10px"><button class="b1" data-tipo="Internet" onclick="irATodosLosRegistros(this)">👁 Ver todos los '+interHist.length+' registros de fallas de internet</button></div>' : '')+'</div>'; }
+  let interHist = (s.internetHist||[]);   let interPend = (inter && inter.activa) ? "<tr><td>"+(inter.falla||"")+"</td><td>⏳ Pendiente</td><td>"+(inter.reportada||"")+"</td><td>⏳ Pendiente</td></tr>" : "";   if(interHist.length || interPend){ let filasInter = interPend + interHist.slice(-5).reverse().map(function(r){ return "<tr><td>"+(r.falla||"")+"</td><td>"+(r.solucion||"")+"</td><td>"+(r.reportada||"")+"</td><td>"+(r.solucionada||"")+"</td></tr>"; }).join(""); histHtml += '<div class="card" style="margin-top:14px"><h3>🌐 Reportes de internet - '+cur+'</h3><table><tr><th>Falla reportada</th><th>Solución dada</th><th>Reportada</th><th>Fecha y hora de solución</th></tr>'+filasInter+'</table>'+(interHist.length>5 ? '<div style="text-align:center;margin-top:10px"><button class="b1" data-tipo="Internet" onclick="irATodosLosRegistros(this)">👁 Ver todos los '+interHist.length+' registros de fallas de internet</button></div>' : '')+'</div>'; }
   let limp = s.limpieza || null;
   let limpiezaHtml = "";
   if(limp && limp.activa){
@@ -606,10 +646,9 @@ function render(){
   } else {
     limpiezaHtml = '<div style="margin-top:10px"><button class="b2" style="background:#facc15" onclick="abrirLimpieza()">🧹 Reportar limpieza en este taller</button></div>';
   }
-  let limpHist = (s.limpiezaHist||[]);
-  if(limpHist.length){ let filasLimp = limpHist.slice(-5).reverse().map(function(r){ return "<tr><td>"+(r.motivo||"")+"</td><td>"+(r.hecho||"")+"</td><td>"+(r.reportada||"")+"</td><td>"+(r.realizada||"")+"</td></tr>"; }).join(""); histHtml += '<div class="card" style="margin-top:14px"><h3>🧹 Limpiezas realizadas - '+cur+'</h3><table><tr><th>Motivo reportado</th><th>Qué se realizó</th><th>Reportada</th><th>Fecha y hora realizada</th></tr>'+filasLimp+'</table>'+(limpHist.length>5 ? '<div style="text-align:center;margin-top:10px"><button class="b1" data-tipo="Limpiezas" onclick="irATodosLosRegistros(this)">👁 Ver todos los '+limpHist.length+' registros de limpiezas</button></div>' : '')+'</div>'; }
+  let limpHist = (s.limpiezaHist||[]);   let limpPend = (limp && limp.activa) ? "<tr><td>"+(limp.motivo||"")+"</td><td>⏳ Pendiente</td><td>"+(limp.reportada||"")+"</td><td>⏳ Pendiente</td></tr>" : "";   if(limpHist.length || limpPend){ let filasLimp = limpPend + limpHist.slice(-5).reverse().map(function(r){ return "<tr><td>"+(r.motivo||"")+"</td><td>"+(r.hecho||"")+"</td><td>"+(r.reportada||"")+"</td><td>"+(r.realizada||"")+"</td></tr>"; }).join(""); histHtml += '<div class="card" style="margin-top:14px"><h3>🧹 Reportes de limpieza - '+cur+'</h3><table><tr><th>Motivo reportado</th><th>Qué se realizó</th><th>Reportada</th><th>Fecha y hora realizada</th></tr>'+filasLimp+'</table>'+(limpHist.length>5 ? '<div style="text-align:center;margin-top:10px"><button class="b1" data-tipo="Limpiezas" onclick="irATodosLosRegistros(this)">👁 Ver todos los '+limpHist.length+' registros de limpiezas</button></div>' : '')+'</div>'; }
   let filaReactivar = '';
-  document.getElementById("app").innerHTML = '<div class="card">'+horarioHtml+registrarHtml+pcsPanelHtml+'<div style="height:24px"></div>'+filaReactivar+internetHtml+limpiezaHtml+'<p style="text-align:center;margin:6px 0 2px"><small style="color:#64748b">👆 Toca el 🔄 junto al nombre de la PC para ver su inventario.</small></p><div class="grid" style="margin-top:18px">'+pcsHtml+'</div></div>'+histHtml;
+  document.getElementById("app").innerHTML = '<div class="card">'+horarioHtml+registrarHtml+pcsPanelHtml+'<div style="height:24px"></div>'+filaReactivar+internetHtml+limpiezaHtml+'<p style="text-align:center;margin:6px 0 2px"><small style="color:#64748b">👆 Toca el 🔄 junto al nombre de la PC para ver su inventario.</small></p>'+contadorPcs+'<div class="grid" style="margin-top:18px">'+pcsHtml+'</div></div>'+histHtml;
   let tituloLog = document.getElementById("tituloLog");
   if(tituloLog) tituloLog.textContent = "Todos los registros - " + cur;
   let puedeVerTodosLabs = (window._rol === "admin" || !!window._soloVer);
@@ -656,13 +695,14 @@ function render(){
     if(m2) return new Date(+m2[1], +m2[2]-1, +m2[3]).getTime();
     return 0;
   }
-  let tipoSel = window._tipoRegistro || "Todos";
+  function enSemana(fechaTxt){ let t = ordFechaTxt(fechaTxt||""); if(!t) return false; let hoy = new Date(); hoy.setHours(0,0,0,0); let dow = (hoy.getDay()+6)%7; let lun = new Date(hoy.getTime() - dow*86400000); let dom = new Date(lun.getTime() + 6*86400000 + 86399999); return t >= lun.getTime() && t <= dom.getTime(); }
+let tipoSel = window._tipoRegistro || "Todos";
   if(!window._verTodosTipo) window._verTodosTipo = {};
   let colTaller = (alcance === "todos") ? ["Taller"] : [];
   function celdaTaller(tn){ return (alcance === "todos") ? [esc(tn||"")] : []; }
 
   // --- Profesores: formato con sus columnas ---
-  let logsProf = logs.filter(function(l){
+  let logsProf = logs.filter(function(l){ if(window._chipFiltro==="pendientes") return false; if(window._chipFiltro==="semana" && !enSemana(l.fecha)) return false;
     if(fFecTxt && l.fecha !== fFecTxt) return false;
     if(fGru && (l.g||"").toLowerCase().indexOf(fGru) === -1) return false;
     if(fDoc && (l.doc||"").toLowerCase().indexOf(fDoc) === -1) return false;
@@ -683,37 +723,43 @@ function render(){
     labsAlcance.forEach(function(tn){ let st = state[tn] || {}; (st[campo]||[]).forEach(function(r){ out.push({taller:tn, r:r}); }); });
     return out;
   }
-  let fallasAgg = recolectar("reparaciones");
+  let fallasAgg = recolectar("reparaciones");   labsAlcance.forEach(function(tn){ let st2 = state[tn] || {}; Object.keys(st2.fallas||{}).forEach(function(pc){ fallasAgg.push({taller:tn, r:{pc:pc, falla:st2.fallas[pc], solucion:"⏳ Pendiente", solucionada:"⏳ Pendiente"}}); }); });
   let invAgg = recolectar("invCambios");
-  let interAgg = recolectar("internetHist");
-  let limpAgg = recolectar("limpiezaHist");
-  let totalTodos = logs.length + fallasAgg.length + invAgg.length + interAgg.length + limpAgg.length;
-  let fallasOrd = fallasAgg.slice().sort(function(a,b){ return ordFechaTxt(b.r.solucionada) - ordFechaTxt(a.r.solucionada); });
+  let interAgg = recolectar("internetHist");   labsAlcance.forEach(function(tn){ let st2 = state[tn] || {}; if(st2.internet && st2.internet.activa){ interAgg.push({taller:tn, r:{falla:st2.internet.falla, solucion:"⏳ Pendiente", reportada:st2.internet.reportada, solucionada:"⏳ Pendiente"}}); } });
+  let limpAgg = recolectar("limpiezaHist");   labsAlcance.forEach(function(tn){ let st2 = state[tn] || {}; if(st2.limpieza && st2.limpieza.activa){ limpAgg.push({taller:tn, r:{motivo:st2.limpieza.motivo, hecho:"⏳ Pendiente", reportada:st2.limpieza.reportada, realizada:"⏳ Pendiente"}}); } });
+  let _hHoy = new Date(); let _hoyTxt = String(_hHoy.getDate()).padStart(2,"0")+"/"+String(_hHoy.getMonth()+1).padStart(2,"0")+"/"+_hHoy.getFullYear();
+  let _resClases = logs.filter(function(l){ return l.fecha === _hoyTxt; }).length;
+  let _resFallas = fallasAgg.filter(function(o){ return (o.r.solucionada||"").indexOf("Pendiente") !== -1; }).length;
+  let _resInter = interAgg.filter(function(o){ return (o.r.solucionada||"").indexOf("Pendiente") !== -1; }).length;
+  let _resLimp = limpAgg.filter(function(o){ return (o.r.realizada||"").indexOf("Pendiente") !== -1; }).length;
+  let _elRes = document.getElementById("resumenTodos"); if(_elRes) _elRes.innerHTML = "Hoy: "+_resClases+(_resClases===1?" clase":" clases")+" · "+_resFallas+(_resFallas===1?" falla pendiente":" fallas pendientes")+" · "+_resInter+(_resInter===1?" internet pendiente":" internet pendientes")+" · "+_resLimp+(_resLimp===1?" limpieza pendiente":" limpiezas pendientes");
+let totalTodos = logs.length + fallasAgg.length + invAgg.length + interAgg.length + limpAgg.length;
+  let fallasOrd = fallasAgg.slice().sort(function(a,b){ let pa=(a.r.solucionada||"").indexOf("Pendiente")!==-1, pb=(b.r.solucionada||"").indexOf("Pendiente")!==-1; if(pa&&!pb) return -1; if(!pa&&pb) return 1; return ordFechaTxt(b.r.solucionada) - ordFechaTxt(a.r.solucionada); });
   let clavesFallas = [];
-  let filasFallas = fallasOrd.filter(function(o){ return !fFecTxt || (o.r.solucionada||"").indexOf(fFecTxt) !== -1; }).map(function(o){
+  let filasFallas = fallasOrd.filter(function(o){ return (window._chipFiltro==="pendientes" ? (o.r.solucionada||"").indexOf("Pendiente") !== -1 : (window._chipFiltro==="semana" ? ((o.r.solucionada||"").indexOf("Pendiente") !== -1 || enSemana(o.r.solucionada)) : (!fFecTxt || (o.r.solucionada||"").indexOf(fFecTxt) !== -1 || (o.r.solucionada||"").indexOf("Pendiente") !== -1))); }).map(function(o){
     clavesFallas.push(claveRegistro("Fallas", o.taller, o.r)); let r = o.r; return celdaTaller(o.taller).concat([esc(r.pc||""), esc(r.falla||""), esc(r.solucion||""), esc(r.solucionada||"")]);
   });
   let invOrd = invAgg.slice().sort(function(a,b){ return ordFechaTxt(b.r.fecha) - ordFechaTxt(a.r.fecha); });
   let clavesInv = [];
-  let filasInv = invOrd.filter(function(o){ return !fFecTxt || (o.r.fecha||"").indexOf(fFecTxt) !== -1; }).map(function(o){
+  let filasInv = invOrd.filter(function(o){ return (window._chipFiltro==="pendientes" ? false : (window._chipFiltro==="semana" ? enSemana(o.r.fecha) : (!fFecTxt || (o.r.fecha||"").indexOf(fFecTxt) !== -1))); }).map(function(o){
     clavesInv.push(claveRegistro("Inventario", o.taller, o.r)); let r = o.r; return celdaTaller(o.taller).concat([esc(r.pc||""), esc(r.campo||""), esc(r.anterior||"Sin registrar"), esc(r.nuevo||""), esc(r.fecha||"")]);
   });
-  let interOrd = interAgg.slice().sort(function(a,b){ return ordFechaTxt(b.r.solucionada) - ordFechaTxt(a.r.solucionada); });
+  let interOrd = interAgg.slice().sort(function(a,b){ let pa=(a.r.solucionada||"").indexOf("Pendiente")!==-1, pb=(b.r.solucionada||"").indexOf("Pendiente")!==-1; if(pa&&!pb) return -1; if(!pa&&pb) return 1; return ordFechaTxt(b.r.solucionada) - ordFechaTxt(a.r.solucionada); });
   let clavesInter = [];
-  let filasInter = interOrd.filter(function(o){ return !fFecTxt || (o.r.solucionada||"").indexOf(fFecTxt) !== -1; }).map(function(o){
+  let filasInter = interOrd.filter(function(o){ return (window._chipFiltro==="pendientes" ? (o.r.solucionada||"").indexOf("Pendiente") !== -1 : (window._chipFiltro==="semana" ? ((o.r.solucionada||"").indexOf("Pendiente") !== -1 || enSemana(o.r.solucionada)) : (!fFecTxt || (o.r.solucionada||"").indexOf(fFecTxt) !== -1 || (o.r.solucionada||"").indexOf("Pendiente") !== -1))); }).map(function(o){
     clavesInter.push(claveRegistro("Internet", o.taller, o.r)); let r = o.r; return celdaTaller(o.taller).concat([esc(r.falla||""), esc(r.solucion||""), esc(r.reportada||""), esc(r.solucionada||"")]);
   });
-  let limpOrd = limpAgg.slice().sort(function(a,b){ return ordFechaTxt(b.r.realizada) - ordFechaTxt(a.r.realizada); });
+  let limpOrd = limpAgg.slice().sort(function(a,b){ let pa=(a.r.realizada||"").indexOf("Pendiente")!==-1, pb=(b.r.realizada||"").indexOf("Pendiente")!==-1; if(pa&&!pb) return -1; if(!pa&&pb) return 1; return ordFechaTxt(b.r.realizada) - ordFechaTxt(a.r.realizada); });
   let clavesLimp = [];
-  let filasLimp = limpOrd.filter(function(o){ return !fFecTxt || (o.r.realizada||"").indexOf(fFecTxt) !== -1; }).map(function(o){
+  let filasLimp = limpOrd.filter(function(o){ return (window._chipFiltro==="pendientes" ? (o.r.realizada||"").indexOf("Pendiente") !== -1 : (window._chipFiltro==="semana" ? ((o.r.realizada||"").indexOf("Pendiente") !== -1 || enSemana(o.r.realizada)) : (!fFecTxt || (o.r.realizada||"").indexOf(fFecTxt) !== -1 || (o.r.realizada||"").indexOf("Pendiente") !== -1))); }).map(function(o){
     clavesLimp.push(claveRegistro("Limpiezas", o.taller, o.r)); let r = o.r; return celdaTaller(o.taller).concat([esc(r.motivo||""), esc(r.hecho||""), esc(r.reportada||""), esc(r.realizada||"")]);
   });
   let secciones = [
     {clave:"Profesores", titulo:"👨‍🏫 Profesores que entraron al taller", columnas:colTaller.concat(["Fecha","Entrada","Salida","Materia","Docente","Grupo","Turno","PCs utilizadas"]).concat(window._esPrincipal ? ["Borrar"] : []), filas:filasProf, claves:clavesProf},
-    {clave:"Fallas", titulo:"✅ Fallas ya reparadas", columnas:colTaller.concat(["PC","Falla reportada","Solución / mantenimiento dado","Fecha y hora de solución"]), filas:filasFallas, claves:clavesFallas},
+    {clave:"Fallas", titulo:"🛠️ Reportes de fallas", columnas:colTaller.concat(["PC","Falla reportada","Solución / mantenimiento dado","Fecha y hora de solución"]), filas:filasFallas, claves:clavesFallas},
     {clave:"Inventario", titulo:"📋 Cambios en inventario", columnas:colTaller.concat(["PC","Campo","Anterior","Nuevo","Fecha y hora"]), filas:filasInv, claves:clavesInv},
-    {clave:"Internet", titulo:"🌐 Fallas de internet ya solucionadas", columnas:colTaller.concat(["Falla reportada","Solución dada","Reportada","Fecha y hora de solución"]), filas:filasInter, claves:clavesInter},
-    {clave:"Limpiezas", titulo:"🧹 Limpiezas realizadas", columnas:colTaller.concat(["Motivo reportado","Qué se realizó","Reportada","Fecha y hora realizada"]), filas:filasLimp, claves:clavesLimp}
+    {clave:"Internet", titulo:"🌐 Reportes de internet", columnas:colTaller.concat(["Falla reportada","Solución dada","Reportada","Fecha y hora de solución"]), filas:filasInter, claves:clavesInter},
+    {clave:"Limpiezas", titulo:"🧹 Reportes de limpieza", columnas:colTaller.concat(["Motivo reportado","Qué se realizó","Reportada","Fecha y hora realizada"]), filas:filasLimp, claves:clavesLimp}
   ];
   function pintarSeccion(sec){
     let mostrarTodos = !!window._verTodosTipo[sec.clave];
@@ -752,15 +798,18 @@ function verPcsUsadas(idx){
 function cerrarPcsUsadas(){
   let mod = document.getElementById("modalPcs"); if(mod) mod.style.display = "none";
 }
-function limpiarFiltros(){ ["fDocente","fFecha","fGrupo"].forEach(function(id){ let e=document.getElementById(id); if(e) e.value=""; }); window._tipoRegistro="Todos"; window._verTodosLog=false; window._verTodosTipo={}; render(); }
+function limpiarFiltros(){ ["fDocente","fFecha","fGrupo"].forEach(function(id){ let e=document.getElementById(id); if(e) e.value=""; }); window._chipFiltro=""; actualizarChips(); window._tipoRegistro="Todos"; window._verTodosLog=false; window._verTodosTipo={}; render(); }
+function aplicarChip(chip){ if(window._chipFiltro===chip) window._chipFiltro=""; else window._chipFiltro=chip; let f=document.getElementById("fFecha"); if(window._chipFiltro==="hoy"){ let h=new Date(); let iso=h.getFullYear()+"-"+String(h.getMonth()+1).padStart(2,"0")+"-"+String(h.getDate()).padStart(2,"0"); if(f) f.value=iso; } else if(f) f.value=""; actualizarChips(); render(); }
+function actualizarChips(){ [["chipHoy","hoy"],["chipSemana","semana"],["chipPendientes","pendientes"]].forEach(function(pp){ let el=document.getElementById(pp[0]); if(!el) return; let act=window._chipFiltro===pp[1]; el.style.background=act?"#0b3d91":""; el.style.color=act?"#fff":""; }); }
+function cambioFechaManual(){ window._chipFiltro=""; actualizarChips(); render(); }
 function toggleHorario(){ window._horarioAbierto = !window._horarioAbierto; render(); }
 function filtrarDiaHorario(d){ window._diaHorario = d; render(); }
-function elegirClase(i){ window._claseSel = i; window._manual = false; render(); }
-function limpiarSeleccion(){ window._claseSel = null; render(); }
-function toggleManual(){ window._manual = !window._manual; if(window._manual) window._claseSel = null; render(); }
-function togglePcSel(id){ if(!window._pcsSel) window._pcsSel=[]; let k=window._pcsSel.indexOf(id); if(k>=0) window._pcsSel.splice(k,1); else window._pcsSel.push(id); render(); }
-function seleccionarTodasLibres(){ let s2=state[cur]; window._pcsSel=[]; for(let i=1;i<=s2.pcs;i++){ let id="PC-"+String(i).padStart(2,"0"); if((s2.m[id]||"Libre")==="Libre") window._pcsSel.push(id); } render(); }
-function confirmarPCs(sinPCs){
+function elegirClase(i){ if(!puedeOperarPCs()){ alert("Solo el administrador o el encargado de este taller puede escoger la clase."); return; } let xx=(HORARIOS[cur]||[])[i]; if(xx && xx.d !== diaHoyNombre()){ avisoDiaNoHoy(); return; } window._claseSel = i; window._manual = false; render(); }
+function limpiarSeleccion(){ if(!puedeOperarPCs()){ alert("Solo el administrador o el encargado de este taller puede limpiar la selección."); return; } window._claseSel = null; render(); }
+function toggleManual(){ if(!puedeOperarPCs()){ alert("Solo el administrador o el encargado de este taller puede cambiar el modo de registro."); return; } window._manual = !window._manual; if(window._manual) window._claseSel = null; render(); }
+function togglePcSel(id){ if(!puedeOperarPCs()){ alert("Solo el administrador o el encargado de este taller puede seleccionar PCs."); return; } if(!window._pcsSel) window._pcsSel=[]; let k=window._pcsSel.indexOf(id); if(k>=0) window._pcsSel.splice(k,1); else window._pcsSel.push(id); render(); }
+function seleccionarTodasLibres(){ if(!puedeOperarPCs()){ alert("Solo el administrador o el encargado de este taller puede seleccionar PCs."); return; } let s2=state[cur]; window._pcsSel=[]; for(let i=1;i<=s2.pcs;i++){ let id="PC-"+String(i).padStart(2,"0"); if((s2.m[id]||"Libre")==="Libre") window._pcsSel.push(id); } render(); }
+function confirmarPCs(sinPCs){ if(!puedeOperarPCs()){ alert("Solo el administrador o el encargado de este taller puede confirmar PCs."); return; }
   let s2=state[cur]; let libres=[];
   for(let i=1;i<=s2.pcs;i++){ let id="PC-"+String(i).padStart(2,"0"); if((s2.m[id]||"Libre")==="Libre") libres.push(id); }
   if(!sinPCs && libres.length>0 && !(window._pcsSel||[]).length){ alert("Selecciona al menos una computadora."); return; }
@@ -773,7 +822,7 @@ function confirmarPCs(sinPCs){
   alert(sinPCs ? "Registrado en bitácora: Sin computadoras libres." : "Registrado en bitácora con: "+pcsTexto);
   render();
 }
-function setPC(id, st){
+function setPC(id, st){ if(!puedeOperarPCs()){ alert("Solo el administrador o el encargado de este taller puede cambiar el estado de las PCs."); return; }
   if(window._pendientePCs && window._pendienteTaller===cur){ alert("Primero selecciona las computadoras de esta clase arriba y dale Confirmar."); return; }
   if(state[cur].m[id]==="Mantenimiento" && st==="Ocupado"){ alert("No se puede ocupar, está en mantenimiento."); return; }
   if(state[cur].m[id]==="Mantenimiento" && st==="Libre" && window._rol!=="admin"){ avisoSoloAdmin(); return; }
@@ -793,18 +842,18 @@ function registrarReparacion(id, solucion){
   state[cur].reparaciones.push({pc:id, falla:f, solucion:(solucion||""), solucionada:new Date().toLocaleString()});
   if(state[cur].fallas) delete state[cur].fallas[id];
 }
-function ocuparTodas(){
+function ocuparTodas(){ if(!puedeOperarPCs()){ alert("Solo el administrador o el encargado de este taller puede ocupar PCs."); return; }
   if(window._pendientePCs && window._pendienteTaller===cur){ alert("Primero selecciona las computadoras de esta clase arriba y dale Confirmar."); return; }
   if(!confirm("¿Ocupar todas las PCs libres de "+cur+"? Las de mantenimiento NO se tocan.")) return;
   for(let i=1;i<=state[cur].pcs;i++){ let id="PC-"+String(i).padStart(2,"0"); if(state[cur].m[id]!=="Mantenimiento") state[cur].m[id]="Ocupado"; }
   save(); tursoGuardar(); render();
 }
-function liberarTodas(){
+function liberarTodas(){ if(!puedeOperarPCs()){ alert("Solo el administrador o el encargado de este taller puede liberar PCs."); return; }
   if(window._pendientePCs && window._pendienteTaller===cur){ alert("Primero selecciona las computadoras de esta clase arriba y dale Confirmar."); return; }
   for(let i=1;i<=state[cur].pcs;i++){ let id="PC-"+String(i).padStart(2,"0"); if(state[cur].m[id]!=="Mantenimiento") state[cur].m[id]="Libre"; }
   save(); tursoGuardar(); render();
 }
-function termino(){
+function termino(){ if(!puedeOperarPCs()){ alert("Solo el administrador o el encargado de este taller puede terminar la clase."); return; }
   window._pendientePCs = false; window._pcsSel = []; window._pendienteTaller = null;
   if(!confirm("¿Término de clase? Se liberan todas menos las de mantenimiento y se registra la salida del docente.")) return;
   liberarTodas();
@@ -813,7 +862,7 @@ function termino(){
   alert("Término de clase registrado. PCs liberadas, menos las de mantenimiento.");
   render();
 }
-function falla(id){
+function falla(id){ if(!puedeOperarPCs()){ alert("Solo el administrador o el encargado de este taller puede reportar fallas."); return; }
   window._fallaId = id;
   let tit = document.getElementById("fallaTituloPC"); if(tit) tit.textContent = id;
   let sel = document.getElementById("fallaTipo"); if(sel) sel.value = "";
@@ -824,20 +873,16 @@ function cerrarFalla(){
   let mod = document.getElementById("modalFalla"); if(mod) mod.style.display = "none";
   window._fallaId = null;
 }
-function confirmarFalla(){
+function confirmarFalla(){ if(!puedeOperarPCs()){ alert("Solo el administrador o el encargado de este taller puede reportar fallas."); return; }
   let id = window._fallaId; if(!id) return;
   let tipo = (document.getElementById("fallaTipo")||{}).value || "";
   if(!tipo){ alert("Escoge qué tipo de falla quieres registrar."); return; }
   let com = ((document.getElementById("fallaComentario")||{}).value || "").trim();
-  let f = tipo + (com ? " - " + com : "");
-  state[cur].m[id]="Mantenimiento";
-  if(!state[cur].fallas) state[cur].fallas={};
-  state[cur].fallas[id]=f+" - "+new Date().toLocaleString();
-  alert(id+" quedó en mantenimiento por: "+f);
+  let esMobiliario = /Mesa|Silla|mobiliario|Cables|rayado|manchas/i.test(tipo); let f = (esMobiliario ? "🪑 " : "") + tipo + (com ? " - " + com : ""); if(!state[cur].fallas) state[cur].fallas={}; state[cur].fallas[id]=f+" - "+new Date().toLocaleString(); if(esMobiliario){ alert(id+" sigue disponible. Reporte de mobiliario registrado: "+f+". La PC no se inhabilita, solo queda el reporte para el área de mobiliario."); } else { state[cur].m[id]="Mantenimiento"; alert(id+" quedó en mantenimiento por: "+f); }
   cerrarFalla();
   save(); tursoGuardar(); render();
 }
-function abrirReparar(id){
+function abrirReparar(id){ if(!puedeRepararEquipo()){ alert("Solo el administrador o soporte técnico puede reparar."); return; }
   if(state[cur].m[id]!=="Mantenimiento") return;
   window._repararId = id;
   let tit = document.getElementById("repararTituloPC"); if(tit) tit.textContent = id;
@@ -846,9 +891,10 @@ function abrirReparar(id){
   let com = document.getElementById("repararComentario"); if(com) com.value = "";
   let mod = document.getElementById("modalReparar"); if(mod) mod.style.display = "block";
 }
+function abrirResolverMobiliario(id){ if(!(puedeResolverMobGlobal() || rolUsuario()==="encargado")){ alert("Solo el encargado, el Jefe de Mobiliario o el administrador puede resolver mobiliario."); return; } if(window._rol==="encargado" && window._soloVer){ alert("Ver todo es solo para ver, no puedes resolver reportes."); return; } window._repararId = id; window._resolverMobiliario = true; let tit = document.getElementById("repararTituloPC"); if(tit) tit.textContent = id; let ft = document.getElementById("repararFallaTxt"); if(ft) ft.textContent = (state[cur].fallas||{})[id] || "Reporte de mobiliario"; let sel = document.getElementById("repararSolucion"); if(sel) sel.value = ""; let com = document.getElementById("repararComentario"); if(com) com.value = ""; let mod = document.getElementById("modalReparar"); if(mod) mod.style.display = "block"; }
 function cerrarReparar(){
   let mod = document.getElementById("modalReparar"); if(mod) mod.style.display = "none";
-  window._repararId = null;
+  window._repararId = null; window._resolverMobiliario = false;
 }
 function confirmarReparar(){
   let id = window._repararId; if(!id) return;
@@ -856,12 +902,29 @@ function confirmarReparar(){
   if(!sol){ alert("Escoge qué mantenimiento se le dio / cuál fue la solución."); return; }
   let com = ((document.getElementById("repararComentario")||{}).value || "").trim();
   let solucionTxt = sol + (com ? " - " + com : "");
+  if(window._resolverMobiliario){
+    if(!(puedeResolverMobGlobal() || rolUsuario()==="encargado")){ alert("Solo el encargado, el Jefe de Mobiliario o el administrador puede resolver mobiliario."); return; }
+    let quien = (window._rol==="admin") ? "Administrador" : (window._rol==="mobiliario" ? ("Jefe de Mobiliario: " + (window._usuarioNombre || "")) : ("Encargado: " + (window._encargadoNombre || "Encargado")));
+    registrarReparacion(id, solucionTxt + " - Atendido por: " + quien);
+    window._resolverMobiliario=false; cerrarReparar(); save(); tursoGuardar(); render();
+    if(/cambi[oó]|compr[oó]/i.test(solucionTxt) && puedeRegistrarMaterial()){
+      let art = /silla/i.test(solucionTxt) ? "Silla" : (/mesa/i.test(solucionTxt) ? "Mesa" : "Mobiliario");
+      window._matPrefill = {articulo: art, taller: cur, tipo: "Mobiliario", nota: "Resuelto en " + id + ": " + solucionTxt};
+      mostrarPagina("material"); renderMaterial();
+    }
+    return;
+  }
+  if(!puedeRepararEquipo()){ alert("Solo el administrador o soporte técnico puede reparar."); return; }
   state[cur].m[id]="Libre";
-  registrarReparacion(id, solucionTxt);
-  cerrarReparar();
-  save(); tursoGuardar(); render();
+  registrarReparacion(id, solucionTxt + " - Atendido por: " + nombreUsuarioActual());
+  cerrarReparar(); save(); tursoGuardar(); render();
+  if(/compr[oó]/i.test(solucionTxt) && puedeRegistrarMaterial()){
+    let art = /teclado/i.test(solucionTxt) ? "Teclado" : (/rat[oó]n/i.test(solucionTxt) ? "Ratón" : (/monitor/i.test(solucionTxt) ? "Monitor" : (/cable/i.test(solucionTxt) ? "Cable" : "Refacción")));
+    window._matPrefill = {articulo: art, taller: cur, tipo: "Equipo de cómputo", pc: id, nota: "Reparación de " + id + ": " + solucionTxt};
+    mostrarPagina("material"); renderMaterial();
+  }
 }
-function abrirInternet(){
+function abrirInternet(){ if(!puedeOperarPCs()){ alert("Solo el administrador o el encargado de este taller puede reportar internet."); return; }
   if(state[cur].internet && state[cur].internet.activa){ alert("Este taller ya tiene una falla de internet reportada."); return; }
   let tit = document.getElementById("internetTituloTaller"); if(tit) tit.textContent = cur;
   let sel = document.getElementById("internetFalla"); if(sel) sel.value = "";
@@ -871,7 +934,7 @@ function abrirInternet(){
 function cerrarInternet(){
   let mod = document.getElementById("modalInternet"); if(mod) mod.style.display = "none";
 }
-function confirmarInternet(){
+function confirmarInternet(){ if(!puedeOperarPCs()){ alert("Solo el administrador o el encargado de este taller puede reportar internet."); return; }
   let tipo = (document.getElementById("internetFalla")||{}).value || "";
   if(!tipo){ alert("Escoge qué falla tiene el internet del taller."); return; }
   let com = ((document.getElementById("internetComentario")||{}).value || "").trim();
@@ -893,7 +956,7 @@ function abrirInternetSol(){
 function cerrarInternetSol(){
   let mod = document.getElementById("modalInternetSol"); if(mod) mod.style.display = "none";
 }
-function confirmarInternetSol(){
+function confirmarInternetSol(){ if(!puedeOperarPCs()){ alert("Solo el administrador o el encargado de este taller puede resolver internet."); return; }
   let inter = state[cur].internet;
   if(!inter || !inter.activa) return;
   let sol = (document.getElementById("internetSolucion")||{}).value || "";
@@ -906,7 +969,7 @@ function confirmarInternetSol(){
   cerrarInternetSol();
   save(); tursoGuardar(); render();
 }
-function abrirLimpieza(){
+function abrirLimpieza(){ if(!puedeOperarPCs()){ alert("Solo el administrador o el encargado de este taller puede reportar limpieza."); return; }
   if(state[cur].limpieza && state[cur].limpieza.activa){ alert("Este taller ya tiene una limpieza pendiente reportada."); return; }
   let tit = document.getElementById("limpiezaTituloTaller"); if(tit) tit.textContent = cur;
   let sel = document.getElementById("limpiezaMotivo"); if(sel) sel.value = "";
@@ -916,7 +979,7 @@ function abrirLimpieza(){
 function cerrarLimpieza(){
   let mod = document.getElementById("modalLimpieza"); if(mod) mod.style.display = "none";
 }
-function confirmarLimpieza(){
+function confirmarLimpieza(){ if(!puedeOperarPCs()){ alert("Solo el administrador o el encargado de este taller puede reportar limpieza."); return; }
   let motivo = (document.getElementById("limpiezaMotivo")||{}).value || "";
   if(!motivo){ alert("Escoge por qué se necesita limpieza en el taller."); return; }
   let com = ((document.getElementById("limpiezaComentario")||{}).value || "").trim();
@@ -938,7 +1001,7 @@ function abrirLimpiezaHecho(){
 function cerrarLimpiezaHecho(){
   let mod = document.getElementById("modalLimpiezaHecho"); if(mod) mod.style.display = "none";
 }
-function confirmarLimpiezaHecho(){
+function confirmarLimpiezaHecho(){ if(!puedeOperarPCs()){ alert("Solo el administrador o el encargado de este taller puede cerrar limpiezas."); return; }
   let limp = state[cur].limpieza;
   if(!limp || !limp.activa) return;
   let hechas = [];
@@ -958,7 +1021,7 @@ function voltearPC(id){
   let el = document.getElementById("flip-"+id);
   if(el) el.classList.toggle("volteada");
 }
-function abrirInventario(id){
+function abrirInventario(id){ if(window._rol!=="admin"){ alert("Solo el administrador puede editar el inventario."); return; }
   if(window._rol !== "admin"){ alert("Solo el administrador puede editar el inventario."); return; }
   _invPC = id;
   let inv = ((state[cur].inventario||{})[id]) || {};
@@ -975,7 +1038,7 @@ function cerrarInventario(){
   let mod = document.getElementById("modalInventario"); if(mod) mod.style.display = "none";
   _invPC = null;
 }
-function guardarInventario(){
+function guardarInventario(){ if(window._rol!=="admin"){ alert("Solo el administrador puede editar el inventario."); return; }
   if(window._rol !== "admin"){ alert("Solo el administrador puede editar el inventario."); return; }
   let pass = (document.getElementById("invPass").value || "");
   if(!pass){ alert("Escribe tu contraseña para confirmar el cambio."); return; }
@@ -1138,16 +1201,16 @@ function autocompletarClase(){
   if(prev) prev.innerHTML = "<b>"+x.d+" "+x.h+"</b><br>Docente: <b>"+x.doc+"</b><br>Materia: <b>"+x.m+"</b><br>Grupo: <b>"+x.g+"</b><br><small>Ya está listo, solo dale Registrar.</small>";
 }
 function turnoDeLog(l){ if(l.turno) return l.turno; let e = String(l.entrada||""); let hh = parseInt(e.split(":")[0],10); if(/p\.?\s*m/i.test(e) && hh < 12) hh += 12; return (hh >= 14 ? "Vespertino" : "Matutino"); }
-function registrar(){
+function registrar(){ if(!puedeOperarPCs()){ alert("Solo el administrador o el encargado de este taller puede registrar clases."); return; }
   let logsR = state[cur].log || [];
-  for(let k=logsR.length-1;k>=0;k--){ if(!logsR[k].salida){ alert("Ya hay una clase activa con "+logsR[k].doc+". Primero dale a Terminar clase para registrar otro docente."); return; } }
+  for(let k=logsR.length-1;k>=0;k--){ if(!logsR[k].salida && (logsR[k].fecha||"") === hoyFechaTxt()){ alert("Ya hay una clase activa con "+logsR[k].doc+". Primero dale a Terminar clase para registrar otro docente."); return; } }
   let doc="", m="", g="", turno="Matutino";
   if(window._manual){
     doc=document.getElementById("doc").value; m=document.getElementById("mat").value; g=document.getElementById("gru").value;
     if(!doc){ alert("Escribe el nombre del docente"); return; }
     turno = (new Date().getHours() >= 14 ? "Vespertino" : "Matutino");
   } else if(window._claseSel != null){
-    let x=(HORARIOS[cur]||[])[window._claseSel]; if(!x){ alert("Vuelve a escoger la clase"); return; }
+    let x=(HORARIOS[cur]||[])[window._claseSel]; if(!x){ alert("Vuelve a escoger la clase"); return; } if(x.d !== diaHoyNombre()){ avisoDiaNoHoy(); window._claseSel = null; return; }
     doc=x.doc; m=x.m; g=x.g; turno = (parseInt(x.h.split(":")[0],10) >= 14 ? "Vespertino" : "Matutino");
   } else { alert("Primero toca una clase del horario de arriba"); return; }
   state[cur].log.push({fecha:new Date().toLocaleDateString(), entrada:new Date().toLocaleTimeString(), salida:"", m:m, doc:doc, g:g, turno:turno, pcs:""});
@@ -1263,14 +1326,25 @@ function borrarSeleccionados(tipo){
   if(!Array.isArray(state._borrados)) state._borrados = [];
   sel.forEach(function(k){ if(state._borrados.indexOf(k) === -1) state._borrados.push(k); });
   if(tipo === "Profesores"){ talleres.forEach(function(tn){ let st = state[tn]; if(!st || !Array.isArray(st.log)) return; st.log = st.log.filter(function(l){ return sel.indexOf(claveRegistro("Profesores", tn, l)) === -1; }); }); }
-  else if(tipo === "Fallas"){ talleres.forEach(function(tn){ let st = state[tn]; if(!st || !Array.isArray(st.reparaciones)) return; st.reparaciones = st.reparaciones.filter(function(r){ return sel.indexOf(claveRegistro("Fallas", tn, r)) === -1; }); }); }
+  else if(tipo === "Fallas"){ talleres.forEach(function(tn){ let st = state[tn]; if(!st) return; if(Array.isArray(st.reparaciones)) st.reparaciones = st.reparaciones.filter(function(r){ return sel.indexOf(claveRegistro("Fallas", tn, r)) === -1; }); Object.keys(st.fallas||{}).forEach(function(pc){ let rp = {pc:pc, falla:st.fallas[pc], solucion:"⏳ Pendiente", solucionada:"⏳ Pendiente"}; if(sel.indexOf(claveRegistro("Fallas", tn, rp)) !== -1){ delete st.fallas[pc]; if(st.m && st.m[pc] === "Mantenimiento") st.m[pc] = "Libre"; } }); }); }
   else if(tipo === "Inventario"){ talleres.forEach(function(tn){ let st = state[tn]; if(!st || !Array.isArray(st.invCambios)) return; st.invCambios = st.invCambios.filter(function(r){ return sel.indexOf(claveRegistro("Inventario", tn, r)) === -1; }); }); }
-  else if(tipo === "Internet"){ talleres.forEach(function(tn){ let st = state[tn]; if(!st || !Array.isArray(st.internetHist)) return; st.internetHist = st.internetHist.filter(function(r){ return sel.indexOf(claveRegistro("Internet", tn, r)) === -1; }); }); }
-  else if(tipo === "Limpiezas"){ talleres.forEach(function(tn){ let st = state[tn]; if(!st || !Array.isArray(st.limpiezaHist)) return; st.limpiezaHist = st.limpiezaHist.filter(function(r){ return sel.indexOf(claveRegistro("Limpiezas", tn, r)) === -1; }); }); }
+  else if(tipo === "Internet"){ talleres.forEach(function(tn){ let st = state[tn]; if(!st) return; if(Array.isArray(st.internetHist)) st.internetHist = st.internetHist.filter(function(r){ return sel.indexOf(claveRegistro("Internet", tn, r)) === -1; }); if(st.internet && st.internet.activa){ let rp = {falla:st.internet.falla, solucion:"⏳ Pendiente", reportada:st.internet.reportada, solucionada:"⏳ Pendiente"}; if(sel.indexOf(claveRegistro("Internet", tn, rp)) !== -1) st.internet = {activa:false}; } }); }
+  else if(tipo === "Limpiezas"){ talleres.forEach(function(tn){ let st = state[tn]; if(!st) return; if(Array.isArray(st.limpiezaHist)) st.limpiezaHist = st.limpiezaHist.filter(function(r){ return sel.indexOf(claveRegistro("Limpiezas", tn, r)) === -1; }); if(st.limpieza && st.limpieza.activa){ let rp = {motivo:st.limpieza.motivo, hecho:"⏳ Pendiente", reportada:st.limpieza.reportada, realizada:"⏳ Pendiente"}; if(sel.indexOf(claveRegistro("Limpiezas", tn, rp)) !== -1) st.limpieza = {activa:false}; } }); }
   else if(tipo === "Material"){ state.materialAdquirido = (state.materialAdquirido || []).filter(function(m){ return sel.indexOf(claveRegistro("Material", "", m)) === -1; }); }
   sel.forEach(function(k){ delete window._selBorrar[k]; });
   save(); tursoGuardar(true); render();
 }
+
+function hoyFechaTxt(){ return new Date().toLocaleDateString(); }
+function diaHoyNombre(){ let d = ["Domingo","Lunes","Martes","Mi\u00e9rcoles","Jueves","Viernes","S\u00e1bado"][new Date().getDay()]; if(["Lunes","Martes","Mi\u00e9rcoles","Jueves","Viernes"].indexOf(d) === -1) d = "Lunes"; return d; }
+function tieneClaseActivaHoy(st){ let lg = (st && st.log) || []; for(let k=lg.length-1;k>=0;k--){ if(!lg[k].salida && (lg[k].fecha||"") === hoyFechaTxt()) return true; } return false; }
+function sanearClaseOlvidada(st){
+  if(!st) return false; let cambio = false;
+  (st.log||[]).forEach(function(l){ if(!l.salida && (l.fecha||"") !== hoyFechaTxt()){ l.salida = "Cierre autom\u00e1tico"; cambio = true; } });
+  if(!tieneClaseActivaHoy(st)){ let mm = st.m || {}; Object.keys(mm).forEach(function(id){ if(mm[id] === "Ocupado"){ mm[id] = "Libre"; cambio = true; } }); }
+  return cambio;
+}
+function avisoDiaNoHoy(){ alert("Solo puedes registrar las clases de hoy (" + diaHoyNombre() + "). Las de otros d\u00edas solo se pueden ver."); }
 function fusionarEstados(local, remoto){
   let L = local || {};
   let R = remoto || {};
@@ -1328,7 +1402,7 @@ function fusionarEstados(local, remoto){
       if(lm === "Ocupado" || rm === "Ocupado"){ m[id] = "Ocupado"; continue; }
       m[id] = "Libre";
     }
-    ft.m = m;
+    ft.m = m; (ft.log||[]).forEach(function(l){ if(!l.salida && (l.fecha||"") !== hoyFechaTxt()) l.salida = "Cierre autom\u00e1tico"; }); if(!tieneClaseActivaHoy(ft)){ Object.keys(ft.m||{}).forEach(function(id){ if(ft.m[id] === "Ocupado") ft.m[id] = "Libre"; }); }
     Object.keys(rt).forEach(function(k){ if(!(k in ft)) ft[k] = JSON.parse(JSON.stringify(rt[k])); });
     Object.keys(lt).forEach(function(k){ if(!(k in ft)) ft[k] = JSON.parse(JSON.stringify(lt[k])); });
     f[tn] = ft;
@@ -1483,27 +1557,167 @@ function actualizarAlertasPortada(){
     el.innerHTML = '<div style="background:#fee2e2;color:#7f1d1d;border-radius:12px;padding:12px 14px;margin-bottom:14px;border:2px solid #dc2626"><div style="font-size:18px"><b>⚠️ ¡ATENCIÓN! Hay fallas pendientes: '+resumen+'</b></div><div style="margin-top:6px;font-size:14px">'+lineas.join("")+'</div><small style="color:#7f1d1d">Entra a cada taller para ver el detalle y marcar la solución.</small></div>';
   }
 }
+// ===== ROLES Y PERMISOS 56.2 =====
+function rolUsuario(){
+  if(window._rol === "admin") return window._esPrincipal ? "principal" : "admin";
+  if(window._rol === "directivo") return window._rolDirectivo || "director";
+  if(window._rol === "mobiliario") return "jefe_mobiliario";
+  if(window._rol === "soporte") return "soporte";
+  if(window._rol === "encargado") return window._soloVer ? "ver_todo" : "encargado";
+  return null;
+}
+function esPrincipal(){ return window._rol === "admin" && !!window._esPrincipal; }
+function esSoloVer(){ var r = rolUsuario(); return r==="director"||r==="subdirector"||r==="jefe_sd_tv"||r==="ver_todo"; }
+function puedeOperarPCs(){ var r = rolUsuario(); return r==="principal"||r==="admin"||r==="encargado"; }
+function puedeRepararEquipo(){ var r = rolUsuario(); return r==="principal"||r==="admin"||r==="soporte"; }
+function puedeResolverMobGlobal(){ var r = rolUsuario(); return r==="principal"||r==="admin"||r==="jefe_mobiliario"; }
+function puedeVerMaterial(){ var r = rolUsuario(); return r==="principal"||r==="director"||r==="jefe_mobiliario"||r==="soporte"; }
+function puedeRegistrarMaterial(){ var r = rolUsuario(); return r==="principal"||r==="jefe_mobiliario"||r==="soporte"; }
+function puedeValidarMaterial(){ return rolUsuario()==="director"; }
+function etiquetaRol(rol){ return rol==="director" ? "Director" : rol==="subdirector" ? "Subdirector" : rol==="jefe_sd_tv" ? "Jefe de Servicios Docentes TV" : rol==="jefe_mobiliario" ? "Jefe de Mobiliario" : rol==="soporte" ? "Soporte Técnico" : rol; }
+function nombreUsuarioActual(){
+  var r = rolUsuario();
+  if(r==="principal") return "Administrador Principal";
+  if(r==="admin") return "Administrador (" + (window._adminActual || "") + ")";
+  if(r==="director"||r==="subdirector"||r==="jefe_sd_tv"||r==="jefe_mobiliario"||r==="soporte") return etiquetaRol(r) + ": " + (window._usuarioNombre || "");
+  if(r==="encargado") return "Encargado: " + (window._encargadoNombre || "Encargado");
+  return "—";
+}
+function contarMaterialPendiente(){ return (state.materialAdquirido||[]).filter(function(m){ return m && m.estado!=="validado"; }).length; }
+function asegurarUsuarios(){ if(!Array.isArray(state.usuarios)) state.usuarios = []; }
+function cuentaActual(){
+  if(window._rol === "admin") return adminActual();
+  if(window._rol === "directivo" || window._rol === "mobiliario" || window._rol === "soporte"){ return (state.usuarios || [])[window._usuarioIdx] || null; }
+  if(window._rol === "encargado" && window._encargadoIdx != null){ return (state.encargados || [])[window._encargadoIdx] || null; }
+  return null;
+}
+function poblarSelUsuario(){
+  asegurarUsuarios();
+  let sel = document.getElementById("selUsuario"); if(!sel) return;
+  let actual = sel.value; let html = "";
+  (state.usuarios || []).forEach(function(u, i){ html += '<option value="' + i + '">' + esc(u.nombre) + ' — ' + esc(etiquetaRol(u.rol)) + '</option>'; });
+  sel.innerHTML = html; if(actual) sel.value = actual;
+}
+function entrarUsuario(){
+  asegurarUsuarios();
+  let sel = document.getElementById("selUsuario");
+  let idx = sel ? parseInt(sel.value || "0", 10) : 0; if(isNaN(idx)) idx = 0;
+  let u = (state.usuarios || [])[idx];
+  let inp = document.getElementById("passUsuario");
+  let v = inp ? (inp.value || "") : "";
+  if(!u){ alert("Aún no hay cuentas de directivos o apoyo. Pídele al administrador principal que te dé de alta."); return; }
+  if(!v){ alert("Escribe tu contraseña para entrar."); try{ inp.focus(); }catch(e){} return; }
+  if(v !== u.pass){ alert("Contraseña incorrecta. Intenta de nuevo."); inp.value = ""; try{ inp.focus(); }catch(e){} return; }
+  inp.value = "";
+  window._usuarioIdx = idx; window._usuarioNombre = u.nombre; window._rolDirectivo = u.rol;
+  window._encargadoIdx = null; window._encargadoNombre = ""; window._miTaller = null; window._adminActual = ""; window._esPrincipal = false;
+  if(u.rol === "director" || u.rol === "subdirector" || u.rol === "jefe_sd_tv"){ window._rol = "directivo"; window._verSolo = true; window._soloVer = false; }
+  else if(u.rol === "jefe_mobiliario"){ window._rol = "mobiliario"; window._verSolo = false; window._soloVer = false; }
+  else if(u.rol === "soporte"){ window._rol = "soporte"; window._verSolo = false; window._soloVer = false; }
+  aplicarRol(); render();
+  if(u.temporal){ window._cambioObligatorio = true; setTimeout(function(){ abrirCambioPass(true); }, 60); }
+  else if(u.rol === "director"){ let n = contarMaterialPendiente(); if(n) setTimeout(function(){ alert("Director: tienes " + n + " registro(s) de material por validar."); }, 400); }
+}
+function crearUsuario(){
+  if(!window._esPrincipal){ alert("Solo el administrador principal puede dar de alta."); return; }
+  let nom = (document.getElementById("nuevoUsuarioNombre").value || "").trim();
+  let rol = document.getElementById("nuevoUsuarioRol").value || "director";
+  let tmp = (document.getElementById("nuevoUsuarioPass").value || "");
+  if(!nom){ alert("Escribe el nombre de la persona."); return; }
+  if(!tmp){ alert("Escribe una contraseña temporal."); return; }
+  asegurarUsuarios();
+  if(state.usuarios.some(function(u){ return u.nombre.toLowerCase() === nom.toLowerCase(); })){ alert("Ya existe una cuenta con ese nombre."); return; }
+  state.usuarios.push({nombre: nom, rol: rol, pass: tmp, temporal: true});
+  document.getElementById("nuevoUsuarioNombre").value = ""; document.getElementById("nuevoUsuarioPass").value = "";
+  save(); tursoGuardar(); renderUsuarios(); poblarSelUsuario();
+  alert(etiquetaRol(rol) + " dado(a) de alta. Su contraseña es temporal: al primer inicio se le pedirá cambiarla.");
+}
+function restablecerPassUsuario(i){
+  if(!window._esPrincipal){ alert("Solo el administrador principal puede restablecer contraseñas."); return; }
+  let u = (state.usuarios || [])[i]; if(!u) return;
+  let nueva = prompt("Nueva contraseña temporal para " + u.nombre + " (" + etiquetaRol(u.rol) + "):");
+  if(nueva === null) return;
+  nueva = (nueva || "").trim();
+  if(!nueva){ alert("Escribe una contraseña temporal."); return; }
+  u.pass = nueva; u.temporal = true;
+  save(); tursoGuardar(); renderUsuarios(); poblarSelUsuario();
+  alert("Contraseña restablecida. " + u.nombre + " entrará con esta contraseña temporal y se le pedirá cambiarla.");
+}
+function eliminarUsuario(i){
+  if(!window._esPrincipal){ alert("Solo el administrador principal puede quitar cuentas."); return; }
+  let u = (state.usuarios || [])[i]; if(!u) return;
+  if(!confirm("¿Quitar la cuenta de " + u.nombre + " (" + etiquetaRol(u.rol) + ")? Ya no podrá entrar.")) return;
+  state.usuarios.splice(i, 1);
+  save(); tursoGuardar(true); renderUsuarios(); poblarSelUsuario();
+}
+function renderUsuarios(){
+  asegurarUsuarios();
+  let lista = document.getElementById("listaUsuarios"); if(!lista) return;
+  let esPrinc = !!window._esPrincipal; let html = "";
+  (state.usuarios || []).forEach(function(u, i){
+    html += '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px"><span style="flex:1"><b>' + esc(u.nombre) + '</b> — ' + esc(etiquetaRol(u.rol)) + (u.temporal ? ' 🔑 Contraseña temporal pendiente' : '') + '</span>';
+    if(esPrinc) html += '<button class="b2" onclick="restablecerPassUsuario(' + i + ')">🔑 Restablecer contraseña</button><button class="b2" onclick="eliminarUsuario(' + i + ')">🗑 Quitar</button>';
+    html += '</div>';
+  });
+  lista.innerHTML = html || '<p><small>Aún no hay cuentas de directivos o apoyo. Da de alta al Director, Subdirector, Jefe de Servicios Docentes TV, Jefe de Mobiliario y Soporte Técnico.</small></p>';
+  let form = document.getElementById("formNuevoUsuario"); if(form) form.style.display = esPrinc ? "block" : "none";
+}
+function restablecerPassEncargado(i){
+  if(!window._esPrincipal){ alert("Solo el administrador principal puede restablecer contraseñas."); return; }
+  let e = (state.encargados || [])[i]; if(!e) return;
+  let nueva = prompt("Nueva contraseña temporal para " + e.nombre + " (" + e.taller + "):");
+  if(nueva === null) return;
+  nueva = (nueva || "").trim();
+  if(!nueva){ alert("Escribe una contraseña temporal."); return; }
+  e.pass = nueva; e.temporal = true;
+  save(); tursoGuardar(); renderListaEncargados(); poblarSelEncargado();
+  alert("Contraseña restablecida. " + e.nombre + " entrará con esta contraseña temporal y se le pedirá cambiarla.");
+}
+function validarMaterial(i){
+  if(!puedeValidarMaterial()){ alert("Solo el Director puede validar material adquirido."); return; }
+  let m = (state.materialAdquirido||[])[i]; if(!m) return;
+  m.estado = "validado"; m.validadoPor = nombreUsuarioActual();
+  save(); tursoGuardar(); renderMaterial();
+  alert("✅ Material validado: " + m.articulo + " × " + m.cantidad);
+}
 function aplicarRol(){
   let port = document.getElementById("portada");
   let resp = document.getElementById("cardRespaldo");
   let cardA = document.getElementById("cardAdmins");
+  let cardU = document.getElementById("cardUsuarios");
+  let cardE = document.getElementById("secEncargadosWrap");
   let txt = document.getElementById("textoRol");
   let ban = document.getElementById("bannerSoloVer");
+  let btnPass = document.getElementById("btnCambiarMiPass");
   actualizarAlertasPortada();
   if(document.body && document.body.classList) document.body.classList.toggle("solo-ver", !!window._soloVer);
   if(ban) ban.style.display = (window._rol === "encargado" && window._soloVer) ? "block" : "none";
-  if(!window._rol){ if(port) port.style.display = "block"; if(txt) txt.textContent = "Entraste como: —"; return; }
+  if(!window._rol){ if(port) port.style.display = "block"; if(txt) txt.textContent = "Entraste como: —"; if(btnPass) btnPass.style.display = "none"; return; }
   if(port) port.style.display = "none";
   if(txt){
-    if(window._rol === "admin") txt.textContent = "Entraste como: " + (window._esPrincipal ? "Administrador" : (window._adminActual || "Administrador")) + " 🔐";
+    var rU = rolUsuario();
+    if(rU === "principal") txt.textContent = "Entraste como: Administrador Principal ⭐ 🔐";
+    else if(rU === "admin") txt.textContent = "Entraste como: " + (window._adminActual || "Administrador") + " 🔐";
+    else if(rU === "director") txt.textContent = "Entraste como: Director — " + (window._usuarioNombre || "") + " 👁 (solo ver, valida material)";
+    else if(rU === "subdirector") txt.textContent = "Entraste como: Subdirector — " + (window._usuarioNombre || "") + " 👁 (solo ver)";
+    else if(rU === "jefe_sd_tv") txt.textContent = "Entraste como: Jefe de Servicios Docentes TV — " + (window._usuarioNombre || "") + " 👁 (solo ver)";
+    else if(rU === "jefe_mobiliario") txt.textContent = "Entraste como: Jefe de Mobiliario — " + (window._usuarioNombre || "") + " 🪑";
+    else if(rU === "soporte") txt.textContent = "Entraste como: Soporte Técnico — " + (window._usuarioNombre || "") + " 🔧";
     else if(window._soloVer) txt.textContent = "Entraste como: Encargado — Ver todo (solo ver 👀)";
     else txt.textContent = "Entraste como: " + (window._encargadoNombre || "Encargado") + " — " + (window._miTaller || "");
   }
+  if(btnPass) btnPass.style.display = (rolUsuario() !== "ver_todo") ? "" : "none";
   if(resp) resp.style.display = (window._rol === "admin" ? "block" : "none");
-  if(cardA){ cardA.style.display = (window._rol === "admin" ? "block" : "none"); if(window._rol === "admin") renderAdmins(); }   let cardM = document.getElementById("cardMaterial");   if(cardM){ let puedeMat = (window._rol === "admin" && !!window._esPrincipal); cardM.style.display = puedeMat ? "block" : "none"; if(puedeMat) renderMaterial(); }
+  if(cardA){ cardA.style.display = (window._rol === "admin" ? "block" : "none"); if(window._rol === "admin") renderAdmins(); }
+  if(cardU){ cardU.style.display = esPrincipal() ? "block" : "none"; if(esPrincipal()) renderUsuarios(); }
+  if(cardE){ cardE.style.display = (window._rol === "admin" ? "block" : "none"); }
+  let cardM = document.getElementById("cardMaterial");
+  if(cardM){ let puedeMat = puedeVerMaterial(); cardM.style.display = puedeMat ? "block" : "none"; if(puedeMat) renderMaterial(); }
 }
 function entrarAdmin(){
   asegurarAdmins();
+  var inpM = document.getElementById("passAdmin"); var vM = inpM ? (inpM.value || "") : "";
+  if(vM === ADMIN_PASS){ var princ = (state.admins || []).filter(function(a){ return a && a.principal; })[0]; if(princ){ inpM.value = ""; window._rol = "admin"; window._adminActual = princ.nombre; window._esPrincipal = true; window._soloVer = false; window._verSolo = false; aplicarRol(); render(); return; } }
   let sel = document.getElementById("selAdmin");
   let idx = sel ? parseInt(sel.value || "0", 10) : 0; if(isNaN(idx)) idx = 0;
   let adm = (state.admins || [])[idx];
@@ -1513,7 +1727,7 @@ function entrarAdmin(){
   if(!v){ alert("Escribe tu contraseña para entrar."); try{ inp.focus(); }catch(e){} return; }
   if(v !== adm.pass){ alert("Contraseña incorrecta. Intenta de nuevo."); inp.value = ""; try{ inp.focus(); }catch(e){} return; }
   inp.value = "";
-  window._rol = "admin"; window._adminActual = adm.nombre; window._esPrincipal = !!adm.principal;
+  window._rol = "admin"; window._adminActual = adm.nombre; window._esPrincipal = !!adm.principal; window._soloVer = false; window._verSolo = false;
   aplicarRol(); render();
   if(adm.temporal){ window._cambioObligatorio = true; setTimeout(function(){ abrirCambioPass(true); }, 60); }
 }
@@ -1542,13 +1756,13 @@ function confirmarCambioPass(){
   if(!n1){ alert("Escribe tu contraseña nueva."); return; }
   if(n1.length < 4){ alert("Tu contraseña nueva debe tener al menos 4 caracteres."); return; }
   if(n1 !== n2){ alert("Las contraseñas no coinciden. Escríbelas igual dos veces."); document.getElementById("nuevaPass2").value = ""; return; }
-  let adm = adminActual(); if(!adm){ alert("No se encontró tu cuenta de administrador."); return; }
+  let adm = cuentaActual(); if(!adm){ alert("No se encontró tu cuenta."); return; }
   adm.pass = n1; adm.temporal = false;
   save(); tursoGuardar();
   document.getElementById("modalCambioPass").style.display = "none";
   window._cambioObligatorio = false;
   alert("✅ Contraseña cambiada. Ya puedes seguir.");
-  renderAdmins();
+  renderAdmins(); if(typeof renderUsuarios === "function") renderUsuarios(); renderListaEncargados();
 }
 function cancelarCambioPass(){
   document.getElementById("modalCambioPass").style.display = "none";
@@ -1613,15 +1827,24 @@ function entrarEncargado(){
   let v = sel ? sel.value : "";
   if(!v){ alert("Elige tu nombre en el menú. Si tu nombre no aparece, pídele al administrador que te registre."); try{ sel.focus(); }catch(e){} return; }
   if(v === "VER_TODO"){
-    window._rol = "encargado"; window._soloVer = true; window._miTaller = null; window._encargadoNombre = "Ver todo";
+    window._rol = "encargado"; window._soloVer = true; window._verSolo = false; window._miTaller = null; window._encargadoNombre = "Ver todo"; window._encargadoIdx = null;
   } else {
     let idx = parseInt(v.replace("ENC:",""), 10);
     let e = (state.encargados || [])[idx];
     if(!e){ alert("Ese encargado ya no está registrado. Elige otro."); poblarSelEncargado(); return; }
-    window._rol = "encargado"; window._soloVer = false; window._miTaller = e.taller; window._encargadoNombre = e.nombre;
+    let inp = document.getElementById("passEncargado");
+    let pv = inp ? (inp.value || "") : "";
+    if(e.pass){
+      if(!pv){ alert("Escribe tu contraseña para entrar."); try{ inp.focus(); }catch(e){} return; }
+      if(pv !== e.pass){ alert("Contraseña incorrecta. Intenta de nuevo."); inp.value = ""; try{ inp.focus(); }catch(e){} return; }
+      inp.value = "";
+    }
+    window._rol = "encargado"; window._soloVer = false; window._verSolo = false; window._miTaller = e.taller; window._encargadoNombre = e.nombre; window._encargadoIdx = idx;
     cur = e.taller;
   }
   aplicarRol(); render();
+  let cuenta = cuentaActual();
+  if(cuenta && cuenta.temporal){ window._cambioObligatorio = true; setTimeout(function(){ abrirCambioPass(true); }, 60); }
 }
 function agregarEncargado(){
   if(window._rol !== "admin"){ alert("Solo el administrador puede registrar encargados."); return; }
@@ -1630,18 +1853,18 @@ function agregarEncargado(){
   if(!n){ alert("Escribe el nombre del encargado"); return; }
   if(!Array.isArray(state.encargados)) state.encargados = [];
   if(window._editandoEncargado != null && state.encargados[window._editandoEncargado]){
-    state.encargados[window._editandoEncargado] = {nombre:n, taller:tl};
+    var viejoEnc = state.encargados[window._editandoEncargado]; var passNuevoEnc = (document.getElementById("nuevoEncargadoPass").value || "").trim(); state.encargados[window._editandoEncargado] = {nombre:n, taller:tl, pass: passNuevoEnc ? passNuevoEnc : (viejoEnc.pass || ""), temporal: passNuevoEnc ? true : !!viejoEnc.temporal};
   } else {
-    state.encargados.push({nombre:n, taller:tl});
+    var passNuevoEnc2 = (document.getElementById("nuevoEncargadoPass").value || "").trim(); state.encargados.push({nombre:n, taller:tl, pass: passNuevoEnc2, temporal: !!passNuevoEnc2});
   }
   cancelarEditarEncargado();
-  document.getElementById("nuevoEncargadoNombre").value = "";
+  document.getElementById("nuevoEncargadoNombre").value = ""; document.getElementById("nuevoEncargadoPass").value = "";
   save(); tursoGuardar(); render(); poblarSelEncargado(); renderListaEncargados();
 }
 function editarEncargado(i){
   if(window._rol !== "admin") return;
   let e = (state.encargados || [])[i]; if(!e) return;
-  document.getElementById("nuevoEncargadoNombre").value = e.nombre;
+  document.getElementById("nuevoEncargadoNombre").value = e.nombre; document.getElementById("nuevoEncargadoPass").value = "";
   document.getElementById("nuevoEncargadoTaller").value = e.taller;
   window._editandoEncargado = i;
   let b = document.getElementById("btnAgregarEncargado"); if(b) b.textContent = "💾 Guardar cambios";
@@ -1665,7 +1888,7 @@ function renderListaEncargados(){
   let lista = state.encargados || [];
   if(!lista.length){ d.innerHTML = '<p><small>Aún no hay encargados registrados. Agrega el nombre y el taller de cada uno.</small></p>'; return; }
   d.innerHTML = lista.map(function(e,i){
-    return '<div class="row" style="align-items:center;margin-top:6px"><span style="flex:1"><b>'+e.nombre+'</b> — '+e.taller+'</span><button class="b2" onclick="editarEncargado('+i+')">✏️ Editar</button>'+ (window._esPrincipal ? '<button class="b2" onclick="eliminarEncargado('+i+')">🗑 Quitar</button>' : '') +'</div>';
+    return '<div class="row" style="align-items:center;margin-top:6px"><span style="flex:1"><b>'+e.nombre+'</b> — '+e.taller+(e.temporal ? ' 🔑 Contraseña temporal pendiente' : (e.pass ? '' : ' ⚠️ Sin contraseña'))+'</span><button class="b2" onclick="editarEncargado('+i+')">✏️ Editar</button>'+ (window._esPrincipal ? '<button class="b2" onclick="restablecerPassEncargado('+i+')">🔑 Clave</button><button class="b2" onclick="eliminarEncargado('+i+')">🗑 Quitar</button>' : '') +'</div>';
   }).join("");
 }
 function borrarRegistroClase(idx){
@@ -1693,35 +1916,54 @@ function renderMaterial(){
   let d = document.getElementById("listaMaterial"); if(!d) return;
   if(!Array.isArray(state.materialAdquirido)) state.materialAdquirido = [];
   let lista = state.materialAdquirido;
+  let form = document.getElementById("formMaterial"); if(form) form.style.display = puedeRegistrarMaterial() ? "block" : "none";
+  if(window._matPrefill){
+    let pf = window._matPrefill; window._matPrefill = null;
+    let a = document.getElementById("matArticulo"); if(a && !a.value) a.value = pf.articulo || "";
+    let t = document.getElementById("matTaller"); if(t && pf.taller) t.value = pf.taller;
+    let tp = document.getElementById("matTipo"); if(tp && pf.tipo) tp.value = pf.tipo;
+    let pc = document.getElementById("matPC"); if(pc && pf.pc) pc.value = pf.pc;
+    let n = document.getElementById("matNota"); if(n && pf.nota) n.value = pf.nota;
+    let f = document.getElementById("matFecha"); if(f && !f.value) f.value = new Date().toISOString().slice(0,10);
+  }
   if(!lista.length){ d.innerHTML = '<p><small>Aún no hay material registrado.</small></p>'; return; }
   let total = 0;
   lista.forEach(function(m){ let c = parseFloat(m.costo||0); if(!isNaN(c)) total += c; });
+  let nPend = contarMaterialPendiente();
   let orden = lista.map(function(m, i){ return {m:m, i:i}; }).sort(function(a, b){ return String(b.m.fecha||"").localeCompare(String(a.m.fecha||"")); });
   if(!window._clavesVisibles) window._clavesVisibles = {};
   window._clavesVisibles["Material"] = orden.map(function(o){ return claveRegistro("Material", "", o.m); });
   let nSelMat = Object.keys(window._selBorrar||{}).filter(function(k){ return k.indexOf("Material|") === 0; }).length;
-  let barraMat = window._esPrincipal ? '<div class="row" style="align-items:center;gap:10px;margin:8px 0"><label><input type="checkbox" onchange="toggleSelBorrarTodos(\'Material\', this.checked)"> Seleccionar todo</label><button class="b2" style="background:#dc2626;color:#fff" onclick="borrarSeleccionados(\'Material\')">\uD83D\uDDD1 Borrar seleccionados (' + nSelMat + ')</button></div>' : '';
-  d.innerHTML = '<p><b>Registros: ' + lista.length + ' &nbsp;|&nbsp; Total invertido: $' + total.toFixed(2) + '</b></p>' + barraMat + orden.map(function(o, oi){ let m = o.m; let ckMat = claveRegistro("Material", "", m); let chkMat = window._esPrincipal ? '<input type="checkbox" ' + ((window._selBorrar||{})[ckMat] ? 'checked' : '') + ' onchange="toggleSelBorrarIdx(\'Material\', ' + oi + ', this.checked)" style="margin-right:8px">' : '';
-    return '<div class="row" style="align-items:center;margin-top:6px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:8px'>+chkMat+'<span style="flex:1"><b>' + esc(m.articulo||"") + '</b> × ' + esc(String(m.cantidad||"")) + '<br><small>📅 ' + esc(formatoFechaMat(m.fecha)) + ' &nbsp;|&nbsp; 🏫 ' + esc(m.taller||"") + ' &nbsp;|&nbsp; 💲 $' + (parseFloat(m.costo||0)||0).toFixed(2) + (m.nota ? ' &nbsp;|&nbsp; 📝 ' + esc(m.nota) : '') + '</small></span><button class="b2" onclick="eliminarMaterial(' + o.i + ')">🗑 Borrar</button></div>';
+  let barraMat = window._esPrincipal ? '<div class="row" style="align-items:center;gap:10px;margin:8px 0"><label><input type="checkbox" onchange="toggleSelBorrarTodos(\'Material\', this.checked)"> Seleccionar todo</label><button class="b2" style="background:#dc2626;color:#fff" onclick="borrarSeleccionados(\'Material\')">🗑 Borrar seleccionados (' + nSelMat + ')</button></div>' : '';
+  d.innerHTML = '<p><b>Registros: ' + lista.length + ' &nbsp;|&nbsp; Total invertido: $' + total.toFixed(2) + (nPend ? ' &nbsp;|&nbsp; ⏳ ' + nPend + ' por validar' : '') + '</b></p>' + barraMat + orden.map(function(o, oi){
+    let m = o.m;
+    let ckMat = claveRegistro("Material", "", m);
+    let chkMat = window._esPrincipal ? '<input type="checkbox" ' + ((window._selBorrar||{})[ckMat] ? 'checked' : '') + ' onchange="toggleSelBorrarIdx(\'Material\', ' + oi + ', this.checked)" style="margin-right:8px">' : '';
+    return '<div class="row" style="align-items:center;margin-top:6px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:8px">'+chkMat+'<span style="flex:1"><b>' + esc(m.articulo||"") + '</b> × ' + esc(String(m.cantidad||"")) + ' &nbsp;·&nbsp; ' + esc(m.tipo||"Material") + (m.pc ? ' &nbsp;·&nbsp; ' + esc(m.pc) : '') + '<br><small>📅 ' + esc(formatoFechaMat(m.fecha)) + ' &nbsp;|&nbsp; 🏫 ' + esc(m.taller||"") + ' &nbsp;|&nbsp; 💲 $' + (parseFloat(m.costo||0)||0).toFixed(2) + ' &nbsp;|&nbsp; 👤 ' + esc(m.reportadoPor||"") + (m.nota ? ' &nbsp;|&nbsp; 📝 ' + esc(m.nota) : '') + '</small><br><small>' + (m.estado==="validado" ? '✅ Validado por: ' + esc(m.validadoPor||"Director") : '⏳ Pendiente de validación por el Director') + '</small></span>' + (puedeValidarMaterial() && m.estado!=="validado" ? '<button class="b4" onclick="validarMaterial(' + o.i + ')">✅ Validar</button>' : '') + (window._esPrincipal ? '<button class="b2" onclick="eliminarMaterial(' + o.i + ')">🗑 Borrar</button>' : '') + '</div>';
   }).join("");
 }
 function agregarMaterial(){
-  if(!window._esPrincipal){ alert("Solo el administrador principal puede registrar material adquirido."); return; }
+  if(!puedeRegistrarMaterial()){ alert("Solo el administrador principal, el Jefe de Mobiliario o Soporte Técnico puede registrar material adquirido."); return; }
   let fecha = (document.getElementById("matFecha").value || "");
   let articulo = (document.getElementById("matArticulo").value || "").trim();
   let cantidad = parseInt(document.getElementById("matCantidad").value || "1", 10);
   let taller = (document.getElementById("matTaller").value || "");
+  let tipo = (document.getElementById("matTipo").value || "Mobiliario");
+  let pc = (document.getElementById("matPC").value || "").trim();
   let costo = parseFloat(document.getElementById("matCosto").value || "0");
   let nota = (document.getElementById("matNota").value || "").trim();
   if(!fecha){ alert("Elige la fecha."); return; }
   if(!articulo){ alert("Escribe el artículo."); return; }
   if(!cantidad || cantidad < 1){ alert("La cantidad debe ser al menos 1."); return; }
   if(isNaN(costo) || costo < 0) costo = 0;
+  let rU = rolUsuario();
+  if(rU === "jefe_mobiliario" && tipo !== "Mobiliario"){ alert("El Jefe de Mobiliario solo puede registrar mobiliario."); return; }
+  if(rU === "soporte" && tipo !== "Equipo de cómputo"){ alert("Soporte Técnico solo puede registrar equipo de cómputo y refacciones."); return; }
   if(!Array.isArray(state.materialAdquirido)) state.materialAdquirido = [];
-  state.materialAdquirido.push({fecha:fecha, articulo:articulo, cantidad:cantidad, taller:taller, costo:costo, nota:nota, registrado:new Date().toLocaleString()});
-  document.getElementById("matArticulo").value = ""; document.getElementById("matCantidad").value = "1"; document.getElementById("matCosto").value = ""; document.getElementById("matNota").value = "";
+  state.materialAdquirido.push({fecha:fecha, articulo:articulo, cantidad:cantidad, taller:taller, tipo:tipo, pc:pc, costo:costo, nota:nota, reportadoPor: nombreUsuarioActual(), estado:"pendiente", validadoPor:"", registrado:new Date().toLocaleString()});
+  document.getElementById("matArticulo").value = ""; document.getElementById("matCantidad").value = "1"; document.getElementById("matCosto").value = ""; document.getElementById("matNota").value = ""; document.getElementById("matPC").value = "";
   save(); tursoGuardar(); renderMaterial();
-  alert("Material registrado.");
+  alert("Material registrado. Queda pendiente de validación por el Director.");
 }
 function eliminarMaterial(i){
   if(!window._esPrincipal){ alert("Solo el administrador principal puede borrar material adquirido."); return; }
@@ -1729,23 +1971,28 @@ function eliminarMaterial(i){
   if(!confirm("¿Borrar " + m.articulo + " × " + m.cantidad + " (" + formatoFechaMat(m.fecha) + ")?")) return;
   state.materialAdquirido.splice(i, 1); let claveBorradoMat = claveRegistro("Material", "", m); if(!Array.isArray(state._borrados)) state._borrados = []; if(state._borrados.indexOf(claveBorradoMat) === -1) state._borrados.push(claveBorradoMat); save(); tursoGuardar(true); renderMaterial();
 }
-function salirRol(){ window._rol = null; window._soloVer = false; window._miTaller = null; window._encargadoNombre = ""; window._adminActual = ""; window._esPrincipal = false; window._cambioObligatorio = false; cur = talleres[0]; aplicarRol(); render(); window.scrollTo(0,0); }
+function salirRol(){ window._rol = null; window._soloVer = false; window._verSolo = false; window._miTaller = null; window._encargadoNombre = ""; window._adminActual = ""; window._esPrincipal = false; window._cambioObligatorio = false; window._rolDirectivo = ""; window._usuarioIdx = null; window._usuarioNombre = ""; window._encargadoIdx = null; cur = talleres[0]; aplicarRol(); render(); window.scrollTo(0,0); }
 render();
 aplicarRol();
 actualizarEstadoTurso();
 if(tursoActivo){ sincronizar(); }
 document.addEventListener("click", function(e){
-  if(!window._soloVer) return;
+  if(!window._soloVer && !window._verSolo) return;
+  if(e.target && e.target.closest && e.target.closest("#modalCambioPass")) return;
   let t = (e.target && e.target.closest) ? e.target.closest("button, a, input, select, textarea, [onclick]") : null;
   if(!t) return;
   if(t.classList && t.classList.contains("tab")) return;
-  if(t.getAttribute && t.getAttribute("onclick") === "salirRol()") return;
+  let oc = (t.getAttribute && t.getAttribute("onclick")) || "";
+  let permitidos = ["salirRol(", "cambiarMiPass(", "cancelarCambioPass(", "confirmarCambioPass(", "mostrarPagina(", "validarMaterial(", "voltearPC(", "verCambiosInventario(", "aplicarChip(", "cambioFechaManual(", "filtrarDiaHorario(", "toggleHorario(", "exportarHistorialExcel(", "verPcsUsadas(", "cerrarPcsUsadas(", "cerrarFalla(", "cerrarReparar(", "cerrarInternet(", "cerrarInternetSol(", "cerrarLimpieza(", "cerrarLimpiezaHecho(", "cerrarInvCambios(", "cerrarInventario("];
+  for(let i=0;i<permitidos.length;i++){ if(oc.indexOf(permitidos[i])===0) return; }
   e.preventDefault(); e.stopPropagation();
-  alert("Estás en 'Ver todo' (solo ver). No puedes hacer cambios. Para trabajar, sal y entra con tu nombre.");
+  if(window._verSolo) alert("Estás en modo solo ver. No puedes hacer cambios.");
+  else alert("Estás en 'Ver todo' (solo ver). No puedes hacer cambios. Para trabajar, sal y entra con tu nombre.");
 }, true);
 document.addEventListener("keydown", function(e){
-  if(!window._soloVer) return;
+  if(!window._soloVer && !window._verSolo) return;
   let tg = e.target;
+  if(tg && tg.closest && tg.closest("#modalCambioPass")) return;
   if(tg && /INPUT|TEXTAREA|SELECT/.test(tg.tagName)) e.preventDefault();
 }, true);
 
