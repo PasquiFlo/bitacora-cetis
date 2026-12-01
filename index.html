@@ -15,7 +15,7 @@
 
 .btnRegresar{font-size:15px;padding:10px 18px}
 </style></head>
-<body><header><h1>CETIS No. 050 - Mariano Matamoros y Guridi</h1><p>Bitácora de Laboratorios / Talleres</p><span class="badge">VERSIÓN 56.5 - BUENA</span></header>
+<body><header><h1>CETIS No. 050 - Mariano Matamoros y Guridi</h1><p>Bitácora de Laboratorios / Talleres</p><span class="badge">VERSIÓN 56.4 - BUENA</span></header>
 <div id="portada" style="position:fixed;inset:0;background:#0b3d91;z-index:9999;overflow:auto;padding:18px 14px 30px;box-sizing:border-box">
 <div style="max-width:760px;margin:0 auto;text-align:center;color:#fff">
 <p style="font-size:14px;letter-spacing:2px;margin:6px 0 0">CETIS No. 050 - MARIANO MATAMOROS Y GURIDI</p>
@@ -352,7 +352,7 @@
 </div>
 </div>
 <script>
-var _VERSION_BITACORA = "56.5";
+var _VERSION_BITACORA = "56.4";
   try{ document.title = "Bitácora CETIS No. 050 - Versión " + _VERSION_BITACORA; }catch(e){}
 let ADMIN_PASS = "Cetis50admin"; // Contraseña inicial del administrador principal (se cambia desde la tarjeta Administradores)
 function esc(v){ return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
@@ -831,8 +831,7 @@ function setPC(id, st){ if(!puedeOperarPCs()){ alert("Solo el administrador o el
   if(state[cur].m[id]==="Mantenimiento" && st==="Ocupado"){ alert("No se puede ocupar, está en mantenimiento."); return; }
   if(state[cur].m[id]==="Mantenimiento" && st==="Libre" && window._rol!=="admin"){ avisoSoloAdmin(); return; }
   if(state[cur].m[id]==="Mantenimiento" && st==="Libre" && window._rol==="admin"){ abrirReparar(id); return; }
-  // Ocupado y Libre son independientes: no se pregunta por la clase.
-  // Un alumno puede pedir un equipo prestado para una tarea sin que sea una clase.
+  if(st==="Ocupado"){ let h=(HORARIOS[cur]||[])[0]; if(h){ preguntar("Hoy toca: "+h.m+" - "+h.doc+" - Grupo "+h.g+" - "+h.h+"\n¿Sí, es esta clase?", function(si){ if(si) aplicarCambioPC(); }); } }
   function aplicarCambioPC(){
     let prev = state[cur].m[id];
     state[cur].m[id]=st;
@@ -895,7 +894,7 @@ function confirmarFalla(){ if(!puedeOperarPCs()){ alert("Solo el administrador o
   let f = tipo + (com ? " - " + com : "");
   let estadoAntes = state[cur].m[id] || "Libre";
   cerrarFalla();
-  preguntar("¿La falla de "+id+" ("+f+") necesita REEMPLAZO o MANTENIMIENTO ESPECIALIZADO?\n\n✅ SÍ → la PC queda BLOQUEADA hasta que soporte la repare.\n❌ NO → la PC sigue disponible y tú puedes darle solución (limpiar la tinta, reconectar cables, etc.).\n\nEj: teclado que ya no funciona o mesa quebrada → SÍ. Tinta que puedes limpiar → NO.",
+  preguntar("¿La falla de "+id+" ("+f+") necesita REEMPLAZO o MANTENIMIENTO ESPECIALIZADO?\n\n✅ SÍ → la PC queda BLOQUEADA hasta que soporte o el administrador la repare.\n❌ NO → la PC sigue disponible, queda el reporte marcado con 📝 y el encargado lo cierra cuando lo resuelva.\n\nEj: teclado que ya no funciona o mesa quebrada → SÍ. Tinta que puedes limpiar con un paño húmedo → NO.",
     function(si){
       if(!state[cur].fallas) state[cur].fallas={};
       if(si){
