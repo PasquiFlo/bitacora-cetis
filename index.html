@@ -15,7 +15,7 @@
 
 .btnRegresar{font-size:15px;padding:10px 18px}
 </style></head>
-<body><header><h1>CETIS No. 050 - Mariano Matamoros y Guridi</h1><p>Bitácora de Laboratorios / Talleres</p><span class="badge">VERSIÓN 56.2 - BUENA</span></header>
+<body><header><h1>CETIS No. 050 - Mariano Matamoros y Guridi</h1><p>Bitácora de Laboratorios / Talleres</p><span class="badge">VERSIÓN 56.3 - BUENA</span></header>
 <div id="portada" style="position:fixed;inset:0;background:#0b3d91;z-index:9999;overflow:auto;padding:18px 14px 30px;box-sizing:border-box">
 <div style="max-width:760px;margin:0 auto;text-align:center;color:#fff">
 <p style="font-size:14px;letter-spacing:2px;margin:6px 0 0">CETIS No. 050 - MARIANO MATAMOROS Y GURIDI</p>
@@ -54,7 +54,10 @@
 <p style="font-size:13px;opacity:.85;margin:16px 0 0">Elige cómo vas a entrar hoy. Puedes cambiar de acceso con el botón “Cambiar acceso” de arriba.</p>
 </div>
 </div>
-<div id="modalCambioPass" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99"><div style="background:#fff;max-width:420px;margin:90px auto;padding:20px;border-radius:14px"><h3 id="tituloCambioPass">🔑 Cambiar contraseña</h3><p id="textoCambioPass" style="color:#64748b;font-size:14px"></p><label><small><b>Nueva contraseña</b></small></label><input id="nuevaPass1" type="password" placeholder="Nueva contraseña" style="width:100%;box-sizing:border-box"><label><small><b>Repite la nueva contraseña</b></small></label><input id="nuevaPass2" type="password" placeholder="Repite la contraseña" style="width:100%;box-sizing:border-box"><div class="row" style="margin-top:12px"><button class="b1" style="flex:1" onclick="confirmarCambioPass()">✅ Cambiar</button><button class="b2" style="flex:1" onclick="cancelarCambioPass()">Cancelar</button></div></div></div><div id="pagina-inicio" class="vistaPagina">
+<div id="modalCambioPass" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99"><div style="background:#fff;max-width:420px;margin:90px auto;padding:20px;border-radius:14px"><h3 id="tituloCambioPass">🔑 Cambiar contraseña</h3><p id="textoCambioPass" style="color:#64748b;font-size:14px"></p><label><small><b>Nueva contraseña</b></small></label><input id="nuevaPass1" type="password" placeholder="Nueva contraseña" style="width:100%;box-sizing:border-box"><label><small><b>Repite la nueva contraseña</b></small></label><input id="nuevaPass2" type="password" placeholder="Repite la contraseña" style="width:100%;box-sizing:border-box"><div class="row" style="margin-top:12px"><button class="b1" style="flex:1" onclick="confirmarCambioPass()">✅ Cambiar</button><button class="b2" style="flex:1" onclick="cancelarCambioPass()">Cancelar</button></div></div></div><div id="modalAviso" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:120"><div style="background:#fff;max-width:440px;margin:110px auto;padding:20px;border-radius:14px"><h3 style="margin:0 0 8px">📋 Bitácora CETIS 50</h3><p id="textoAviso" style="color:#334155;font-size:15px;white-space:pre-line;margin:0 0 14px"></p><div class="row"><button class="b1" style="flex:1" onclick="cerrarAviso()">✅ Entendido</button></div></div></div>
+<div id="modalConfirm" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:121"><div style="background:#fff;max-width:440px;margin:110px auto;padding:20px;border-radius:14px"><h3 style="margin:0 0 8px">❓ ¿Confirmas?</h3><p id="textoConfirm" style="color:#334155;font-size:15px;white-space:pre-line;margin:0 0 14px"></p><div class="row"><button class="b1" style="flex:1" onclick="responderConfirm(true)">✅ Sí</button><button class="b2" style="flex:1" onclick="responderConfirm(false)">❌ No</button></div></div></div>
+<div id="modalPrompt" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:122"><div style="background:#fff;max-width:440px;margin:110px auto;padding:20px;border-radius:14px"><h3 style="margin:0 0 8px">🔑 Contraseña temporal</h3><p id="textoPrompt" style="color:#334155;font-size:15px;white-space:pre-line;margin:0 0 10px"></p><input id="inputPrompt" type="password" placeholder="Escribe la contraseña temporal" style="width:100%;box-sizing:border-box;padding:11px;font-size:15px" onkeydown="if(event.key==='Enter') responderPrompt(true)"><div class="row" style="margin-top:12px"><button class="b1" style="flex:1" onclick="responderPrompt(true)">✅ Asignar</button><button class="b2" style="flex:1" onclick="responderPrompt(false)">Cancelar</button></div></div></div>
+<div id="pagina-inicio" class="vistaPagina">
 <div class="wrap" id="contenido">
 <div class="row" style="align-items:center"><div><small id="textoRol">Entraste como: —</small></div><button class="b2" style="flex:0 0 auto" onclick="salirRol()">↩ Cambiar acceso</button><button class="b2" id="btnCambiarMiPass" style="flex:0 0 auto;display:none" onclick="cambiarMiPass()">🔑 Cambiar mi contraseña</button></div>
 <div id="bannerSoloVer" style="display:none;background:#fef3c7;border:2px solid #f59e0b;border-radius:10px;padding:10px 12px;margin-top:8px;text-align:center"><b>👁 Estás en "Ver todo" — solo puedes ver.</b><br><small>No puedes registrar, cambiar PCs, reportar ni reparar. Para trabajar, sal y entra con tu nombre.</small></div>
@@ -349,7 +352,7 @@
 </div>
 </div>
 <script>
-var _VERSION_BITACORA = "56.2";
+var _VERSION_BITACORA = "56.3";
   try{ document.title = "Bitácora CETIS No. 050 - Versión " + _VERSION_BITACORA; }catch(e){}
 let ADMIN_PASS = "Cetis50admin"; // Contraseña inicial del administrador principal (se cambia desde la tarjeta Administradores)
 function esc(v){ return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
@@ -827,11 +830,14 @@ function setPC(id, st){ if(!puedeOperarPCs()){ alert("Solo el administrador o el
   if(state[cur].m[id]==="Mantenimiento" && st==="Ocupado"){ alert("No se puede ocupar, está en mantenimiento."); return; }
   if(state[cur].m[id]==="Mantenimiento" && st==="Libre" && window._rol!=="admin"){ avisoSoloAdmin(); return; }
   if(state[cur].m[id]==="Mantenimiento" && st==="Libre" && window._rol==="admin"){ abrirReparar(id); return; }
-  if(st==="Ocupado"){ let h=(HORARIOS[cur]||[])[0]; if(h && !confirm("Hoy toca: "+h.m+" - "+h.doc+" - Grupo "+h.g+" - "+h.h+"\n¿Sí, es esta clase?")){ return; } }
-  let prev = state[cur].m[id];
-  state[cur].m[id]=st;
-  if(prev==="Mantenimiento" && st==="Libre"){ registrarReparacion(id); }
-  save(); tursoGuardar(); render();
+  if(st==="Ocupado"){ let h=(HORARIOS[cur]||[])[0]; if(h){ preguntar("Hoy toca: "+h.m+" - "+h.doc+" - Grupo "+h.g+" - "+h.h+"\n¿Sí, es esta clase?", function(si){ if(si) aplicarCambioPC(); }); } }
+  function aplicarCambioPC(){
+    let prev = state[cur].m[id];
+    state[cur].m[id]=st;
+    if(prev==="Mantenimiento" && st==="Libre"){ registrarReparacion(id); }
+    save(); tursoGuardar(); render();
+  }
+  aplicarCambioPC();
 }
 function avisoSoloAdmin(){
   alert("🔒 Solo el administrador puede dejar Libre una PC en mantenimiento, después de valorar la falla y darle solución o reparación.\n\nSi eres el administrador, sal y entra de nuevo como Administrador con tu contraseña.");
@@ -844,10 +850,13 @@ function registrarReparacion(id, solucion){
 }
 function ocuparTodas(){ if(!puedeOperarPCs()){ alert("Solo el administrador o el encargado de este taller puede ocupar PCs."); return; }
   if(window._pendientePCs && window._pendienteTaller===cur){ alert("Primero selecciona las computadoras de esta clase arriba y dale Confirmar."); return; }
-  if(!confirm("¿Ocupar todas las PCs libres de "+cur+"? Las de mantenimiento NO se tocan.")) return;
+  preguntar("¿Ocupar todas las PCs libres de "+cur+"? Las de mantenimiento NO se tocan.", function(si){
+  if(!si) return;
   for(let i=1;i<=state[cur].pcs;i++){ let id="PC-"+String(i).padStart(2,"0"); if(state[cur].m[id]!=="Mantenimiento") state[cur].m[id]="Ocupado"; }
   save(); tursoGuardar(); render();
+  });
 }
+
 function liberarTodas(){ if(!puedeOperarPCs()){ alert("Solo el administrador o el encargado de este taller puede liberar PCs."); return; }
   if(window._pendientePCs && window._pendienteTaller===cur){ alert("Primero selecciona las computadoras de esta clase arriba y dale Confirmar."); return; }
   for(let i=1;i<=state[cur].pcs;i++){ let id="PC-"+String(i).padStart(2,"0"); if(state[cur].m[id]!=="Mantenimiento") state[cur].m[id]="Libre"; }
@@ -855,13 +864,16 @@ function liberarTodas(){ if(!puedeOperarPCs()){ alert("Solo el administrador o e
 }
 function termino(){ if(!puedeOperarPCs()){ alert("Solo el administrador o el encargado de este taller puede terminar la clase."); return; }
   window._pendientePCs = false; window._pcsSel = []; window._pendienteTaller = null;
-  if(!confirm("¿Término de clase? Se liberan todas menos las de mantenimiento y se registra la salida del docente.")) return;
+  preguntar("¿Término de clase? Se liberan todas menos las de mantenimiento y se registra la salida del docente.", function(si){
+  if(!si) return;
   liberarTodas();
   let logs = state[cur].log||[];
   if(logs.length && !logs[logs.length-1].salida){ logs[logs.length-1].salida = new Date().toLocaleTimeString(); save(); tursoGuardar(); }
   alert("Término de clase registrado. PCs liberadas, menos las de mantenimiento.");
   render();
+  });
 }
+
 function falla(id){ if(!puedeOperarPCs()){ alert("Solo el administrador o el encargado de este taller puede reportar fallas."); return; }
   window._fallaId = id;
   let tit = document.getElementById("fallaTituloPC"); if(tit) tit.textContent = id;
@@ -1224,10 +1236,13 @@ function registrar(){ if(!puedeOperarPCs()){ alert("Solo el administrador o el e
   state[cur].pcs=n; save(); tursoGuardar(); render();
 }
 function reactivar(){
-  if(!confirm("¿Reactivar Programación 3? Se liberan sus PCs.")) return;
+  preguntar("¿Reactivar Programación 3? Se liberan sus PCs.", function(si){
+  if(!si) return;
   for(let i=1;i<=30;i++){ state["Programación 3"].m["PC-"+String(i).padStart(2,"0")]="Libre"; }
   save(); tursoGuardar(); render();
+  });
 }
+
 function exportar(){
   let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
   let a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="bitacora-respaldo-"+new Date().toISOString().slice(0,10)+".json"; a.click();
@@ -1322,7 +1337,8 @@ function borrarSeleccionados(tipo){
   if(!window._esPrincipal){ alert("Solo el administrador principal puede borrar registros."); return; }
   let sel = Object.keys(window._selBorrar || {}).filter(function(k){ return k.indexOf(tipo + "|") === 0; });
   if(!sel.length){ alert("Primero marca con \u2713 los registros que quieres borrar."); return; }
-  if(!confirm("\u00bfBorrar " + sel.length + " registro(s) de " + tipo + "? Esta acci\u00f3n no se puede deshacer.")) return;
+  preguntar("\u00bfBorrar " + sel.length + " registro(s) de " + tipo + "? Esta acci\u00f3n no se puede deshacer.", function(si){
+  if(!si) return;
   if(!Array.isArray(state._borrados)) state._borrados = [];
   sel.forEach(function(k){ if(state._borrados.indexOf(k) === -1) state._borrados.push(k); });
   if(tipo === "Profesores"){ talleres.forEach(function(tn){ let st = state[tn]; if(!st || !Array.isArray(st.log)) return; st.log = st.log.filter(function(l){ return sel.indexOf(claveRegistro("Profesores", tn, l)) === -1; }); }); }
@@ -1333,6 +1349,7 @@ function borrarSeleccionados(tipo){
   else if(tipo === "Material"){ state.materialAdquirido = (state.materialAdquirido || []).filter(function(m){ return sel.indexOf(claveRegistro("Material", "", m)) === -1; }); }
   sel.forEach(function(k){ delete window._selBorrar[k]; });
   save(); tursoGuardar(true); render();
+  });
 }
 
 function hoyFechaTxt(){ return new Date().toLocaleDateString(); }
@@ -1635,21 +1652,26 @@ function crearUsuario(){
 function restablecerPassUsuario(i){
   if(!window._esPrincipal){ alert("Solo el administrador principal puede restablecer contraseñas."); return; }
   let u = (state.usuarios || [])[i]; if(!u) return;
-  let nueva = prompt("Nueva contraseña temporal para " + u.nombre + " (" + etiquetaRol(u.rol) + "):");
+  pedirTexto("Nueva contraseña temporal para " + u.nombre + " (" + etiquetaRol(u.rol) + "):", function(nueva){
   if(nueva === null) return;
   nueva = (nueva || "").trim();
-  if(!nueva){ alert("Escribe una contraseña temporal."); return; }
+  if(!nueva){ aviso("Escribe una contraseña temporal."); return; }
   u.pass = nueva; u.temporal = true;
   save(); tursoGuardar(); renderUsuarios(); poblarSelUsuario();
   alert("Contraseña restablecida. " + u.nombre + " entrará con esta contraseña temporal y se le pedirá cambiarla.");
+  });
 }
+
 function eliminarUsuario(i){
   if(!window._esPrincipal){ alert("Solo el administrador principal puede quitar cuentas."); return; }
   let u = (state.usuarios || [])[i]; if(!u) return;
-  if(!confirm("¿Quitar la cuenta de " + u.nombre + " (" + etiquetaRol(u.rol) + ")? Ya no podrá entrar.")) return;
+  preguntar("¿Quitar la cuenta de " + u.nombre + " (" + etiquetaRol(u.rol) + ")? Ya no podrá entrar.", function(si){
+  if(!si) return;
   state.usuarios.splice(i, 1);
   save(); tursoGuardar(true); renderUsuarios(); poblarSelUsuario();
+  });
 }
+
 function renderUsuarios(){
   asegurarUsuarios();
   let lista = document.getElementById("listaUsuarios"); if(!lista) return;
@@ -1665,14 +1687,16 @@ function renderUsuarios(){
 function restablecerPassEncargado(i){
   if(!window._esPrincipal){ alert("Solo el administrador principal puede restablecer contraseñas."); return; }
   let e = (state.encargados || [])[i]; if(!e) return;
-  let nueva = prompt("Nueva contraseña temporal para " + e.nombre + " (" + e.taller + "):");
+  pedirTexto("Nueva contraseña temporal para " + e.nombre + " (" + e.taller + "):", function(nueva){
   if(nueva === null) return;
   nueva = (nueva || "").trim();
-  if(!nueva){ alert("Escribe una contraseña temporal."); return; }
+  if(!nueva){ aviso("Escribe una contraseña temporal."); return; }
   e.pass = nueva; e.temporal = true;
   save(); tursoGuardar(); renderListaEncargados(); poblarSelEncargado();
   alert("Contraseña restablecida. " + e.nombre + " entrará con esta contraseña temporal y se le pedirá cambiarla.");
+  });
 }
+
 function validarMaterial(i){
   if(!puedeValidarMaterial()){ alert("Solo el Director puede validar material adquirido."); return; }
   let m = (state.materialAdquirido||[])[i]; if(!m) return;
@@ -1680,6 +1704,36 @@ function validarMaterial(i){
   save(); tursoGuardar(); renderMaterial();
   alert("✅ Material validado: " + m.articulo + " × " + m.cantidad);
 }
+// ===== DIALOGOS DENTRO DE LA APP 56.3 (sin alert/confirm/prompt del sistema, que en el .exe se atoran) =====
+function _mostrarModalApp(id){ var m=document.getElementById(id); if(m) m.style.display="block"; }
+function _ocultarModalApp(id){ var m=document.getElementById(id); if(m) m.style.display="none"; }
+function aviso(msg){
+  var t=document.getElementById("textoAviso"); if(t) t.textContent=String(msg==null?"":msg);
+  _mostrarModalApp("modalAviso");
+}
+function cerrarAviso(){ _ocultarModalApp("modalAviso"); }
+window.alert = function(msg){ aviso(msg); };
+function preguntar(msg, cb){
+  var t=document.getElementById("textoConfirm"); if(t) t.textContent=String(msg==null?"":msg);
+  window._confirmCb = cb || null;
+  _mostrarModalApp("modalConfirm");
+}
+function responderConfirm(si){ _ocultarModalApp("modalConfirm"); var cb=window._confirmCb; window._confirmCb=null; if(cb){ try{cb(!!si);}catch(e){} } }
+function pedirTexto(msg, cb){
+  var t=document.getElementById("textoPrompt"); if(t) t.textContent=String(msg==null?"":msg);
+  var inp=document.getElementById("inputPrompt"); if(inp) inp.value="";
+  window._promptCb = cb || null;
+  _mostrarModalApp("modalPrompt");
+  setTimeout(function(){ try{ inp.focus(); }catch(e){} }, 60);
+}
+function responderPrompt(aceptar){
+  var inp=document.getElementById("inputPrompt");
+  var val = aceptar ? (inp ? inp.value : "") : null;
+  _ocultarModalApp("modalPrompt");
+  var cb=window._promptCb; window._promptCb=null;
+  if(cb){ try{cb(val);}catch(e){} }
+}
+
 function aplicarRol(){
   let port = document.getElementById("portada");
   let resp = document.getElementById("cardRespaldo");
@@ -1784,21 +1838,26 @@ function crearAdmin(){
 function restablecerPassAdmin(i){
   if(!window._esPrincipal){ alert("Solo el administrador principal puede restablecer contraseñas."); return; }
   let adm = (state.admins || [])[i]; if(!adm || adm.principal){ alert("La contraseña del administrador principal no se restablece aquí. Usa 'Cambiar mi contraseña'."); return; }
-  let nueva = prompt("Nueva contraseña temporal para " + adm.nombre + ":");
+  pedirTexto("Nueva contraseña temporal para " + adm.nombre + ":", function(nueva){
   if(nueva === null) return;
   nueva = (nueva || "").trim();
-  if(!nueva){ alert("Escribe una contraseña temporal."); return; }
+  if(!nueva){ aviso("Escribe una contraseña temporal."); return; }
   adm.pass = nueva; adm.temporal = true;
   save(); tursoGuardar(); renderAdmins();
   alert("Contraseña restablecida. " + adm.nombre + " entrará con esta contraseña temporal y se le pedirá cambiarla.");
+  });
 }
+
 function eliminarAdmin(i){
   if(!window._esPrincipal){ alert("Solo el administrador principal puede quitar administradores."); return; }
   let adm = (state.admins || [])[i]; if(!adm || adm.principal){ alert("No se puede quitar al administrador principal."); return; }
-  if(!confirm("¿Quitar al administrador " + adm.nombre + "? Ya no podrá entrar.")) return;
+  preguntar("¿Quitar al administrador " + adm.nombre + "? Ya no podrá entrar.", function(si){
+  if(!si) return;
   state.admins.splice(i, 1);
   save(); tursoGuardar(true); renderAdmins();
+  });
 }
+
 function cambiarMiPass(){ abrirCambioPass(false); }
 function renderAdmins(){
   let lista = document.getElementById("listaAdmins"); if(!lista) return;
@@ -1879,10 +1938,13 @@ function cancelarEditarEncargado(){
 function eliminarEncargado(i){
   if(window._rol !== "admin" || !window._esPrincipal){ alert("Solo el administrador principal puede quitar encargados."); return; }
   let e = (state.encargados || [])[i]; if(!e) return;
-  if(!confirm("¿Quitar a " + e.nombre + " (" + e.taller + ") de la lista de encargados?")) return;
+  preguntar("¿Quitar a " + e.nombre + " (" + e.taller + ") de la lista de encargados?", function(si){
+  if(!si) return;
   state.encargados.splice(i, 1);
   save(); tursoGuardar(true); render(); poblarSelEncargado(); renderListaEncargados();
+  });
 }
+
 function renderListaEncargados(){
   let d = document.getElementById("listaEncargados"); if(!d) return;
   let lista = state.encargados || [];
@@ -1895,7 +1957,8 @@ function borrarRegistroClase(idx){
   if(!window._esPrincipal){ alert("Solo el administrador principal puede borrar registros."); return; }
   let l = (window._logsFiltrados||[])[idx]; if(!l){ alert("No se encontró ese registro."); return; }
   // Ya entraste con tu contraseña de administrador principal, no se vuelve a pedir.
-  if(!confirm("¿Borrar el registro de " + (l.doc||"") + " (" + (l.fecha||"") + " " + (l.entrada||"") + ") en " + (l.taller||"") + "? Esta acción no se puede deshacer.")) return;
+  preguntar("¿Borrar el registro de " + (l.doc||"") + " (" + (l.fecha||"") + " " + (l.entrada||"") + ") en " + (l.taller||"") + "? Esta acción no se puede deshacer.", function(si){
+  if(!si) return;
   let arr = ((state[l.taller]||{}).log || []);
   let pos = (typeof l._idx === "number" && arr[l._idx]) ? l._idx : -1;
   if(pos < 0){ pos = arr.findIndex(function(x){ return x && x.fecha === l.fecha && x.entrada === l.entrada && x.doc === l.doc && x.g === l.g && x.m === l.m; }); }
@@ -1906,7 +1969,9 @@ function borrarRegistroClase(idx){
   if(state._borrados.indexOf(claveBorrado) === -1) state._borrados.push(claveBorrado);
   save(); tursoGuardar(true); render();
   alert("Registro borrado.");
+  });
 }
+
 function formatoFechaMat(f){
   let pp = String(f||"").split("-");
   if(pp.length === 3) return pp[2] + "/" + pp[1] + "/" + pp[0];
@@ -1968,9 +2033,12 @@ function agregarMaterial(){
 function eliminarMaterial(i){
   if(!window._esPrincipal){ alert("Solo el administrador principal puede borrar material adquirido."); return; }
   let m = (state.materialAdquirido||[])[i]; if(!m) return;
-  if(!confirm("¿Borrar " + m.articulo + " × " + m.cantidad + " (" + formatoFechaMat(m.fecha) + ")?")) return;
+  preguntar("¿Borrar " + m.articulo + " × " + m.cantidad + " (" + formatoFechaMat(m.fecha) + ")?", function(si){
+  if(!si) return;
   state.materialAdquirido.splice(i, 1); let claveBorradoMat = claveRegistro("Material", "", m); if(!Array.isArray(state._borrados)) state._borrados = []; if(state._borrados.indexOf(claveBorradoMat) === -1) state._borrados.push(claveBorradoMat); save(); tursoGuardar(true); renderMaterial();
+  });
 }
+
 function salirRol(){ window._rol = null; window._soloVer = false; window._verSolo = false; window._miTaller = null; window._encargadoNombre = ""; window._adminActual = ""; window._esPrincipal = false; window._cambioObligatorio = false; window._rolDirectivo = ""; window._usuarioIdx = null; window._usuarioNombre = ""; window._encargadoIdx = null; cur = talleres[0]; aplicarRol(); render(); window.scrollTo(0,0); }
 render();
 aplicarRol();
@@ -1978,12 +2046,12 @@ actualizarEstadoTurso();
 if(tursoActivo){ sincronizar(); }
 document.addEventListener("click", function(e){
   if(!window._soloVer && !window._verSolo) return;
-  if(e.target && e.target.closest && e.target.closest("#modalCambioPass")) return;
+  if(e.target && e.target.closest && e.target.closest("#modalCambioPass, #modalAviso, #modalConfirm, #modalPrompt")) return;
   let t = (e.target && e.target.closest) ? e.target.closest("button, a, input, select, textarea, [onclick]") : null;
   if(!t) return;
   if(t.classList && t.classList.contains("tab")) return;
   let oc = (t.getAttribute && t.getAttribute("onclick")) || "";
-  let permitidos = ["salirRol(", "cambiarMiPass(", "cancelarCambioPass(", "confirmarCambioPass(", "mostrarPagina(", "validarMaterial(", "voltearPC(", "verCambiosInventario(", "aplicarChip(", "cambioFechaManual(", "filtrarDiaHorario(", "toggleHorario(", "exportarHistorialExcel(", "verPcsUsadas(", "cerrarPcsUsadas(", "cerrarFalla(", "cerrarReparar(", "cerrarInternet(", "cerrarInternetSol(", "cerrarLimpieza(", "cerrarLimpiezaHecho(", "cerrarInvCambios(", "cerrarInventario("];
+  let permitidos = ["salirRol(", "cambiarMiPass(", "cancelarCambioPass(", "confirmarCambioPass(", "mostrarPagina(", "validarMaterial(", "voltearPC(", "verCambiosInventario(", "aplicarChip(", "cambioFechaManual(", "filtrarDiaHorario(", "toggleHorario(", "exportarHistorialExcel(", "verPcsUsadas(", "cerrarPcsUsadas(", "cerrarFalla(", "cerrarReparar(", "cerrarInternet(", "cerrarInternetSol(", "cerrarLimpieza(", "cerrarLimpiezaHecho(", "cerrarInvCambios(", "cerrarInventario(", "cerrarAviso(", "responderConfirm(", "responderPrompt("];
   for(let i=0;i<permitidos.length;i++){ if(oc.indexOf(permitidos[i])===0) return; }
   e.preventDefault(); e.stopPropagation();
   if(window._verSolo) alert("Estás en modo solo ver. No puedes hacer cambios.");
@@ -1992,7 +2060,7 @@ document.addEventListener("click", function(e){
 document.addEventListener("keydown", function(e){
   if(!window._soloVer && !window._verSolo) return;
   let tg = e.target;
-  if(tg && tg.closest && tg.closest("#modalCambioPass")) return;
+  if(tg && tg.closest && tg.closest("#modalCambioPass, #modalAviso, #modalConfirm, #modalPrompt")) return;
   if(tg && /INPUT|TEXTAREA|SELECT/.test(tg.tagName)) e.preventDefault();
 }, true);
 
