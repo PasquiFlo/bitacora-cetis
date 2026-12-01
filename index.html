@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bitácora CETIS No. 050 - Versión 56.7</title>
+<title>Bitácora CETIS No. 050 - Versión 56.9</title>
 <style>body{font-family:Arial,sans-serif;margin:0;background:#f3f6fb;color:#1a2333}header{background:#0b3d91;color:#fff;padding:18px;text-align:center}header h1{margin:0;font-size:22px}header p{margin:4px 0}.badge{background:#16a34a;color:#fff;display:inline-block;padding:6px 12px;border-radius:20px;font-weight:bold}.wrap{max-width:1100px;margin:auto;padding:14px}.tabs{display:flex;flex-wrap:wrap;gap:8px}.tab{border:1px solid #cbd5e1;background:#fff;padding:9px 12px;border-radius:10px;cursor:pointer}.tab.active{background:#0b3d91;color:#fff}.card{background:#fff;border-radius:14px;padding:14px;margin-top:12px;box-shadow:0 2px 10px rgba(0,0,0,.06)}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.pc{border:2px solid #e2e8f0;border-radius:12px;padding:10px;text-align:center}
 .pc .pc-back{display:none}
 .pc.volteada .pc-front{display:none}
@@ -15,7 +15,7 @@
 
 .btnRegresar{font-size:15px;padding:10px 18px}
 </style></head>
-<body><header><h1>CETIS No. 050 - Mariano Matamoros y Guridi</h1><p>Bitácora de Laboratorios / Talleres</p><span class="badge">VERSIÓN 56.7 - BUENA</span></header>
+<body><header><h1>CETIS No. 050 - Mariano Matamoros y Guridi</h1><p>Bitácora de Laboratorios / Talleres</p><span class="badge">VERSIÓN 56.9 - BUENA</span></header>
 <div id="portada" style="position:fixed;inset:0;background:#0b3d91;z-index:9999;overflow:auto;padding:18px 14px 30px;box-sizing:border-box">
 <div style="max-width:760px;margin:0 auto;text-align:center;color:#fff">
 <p style="font-size:14px;letter-spacing:2px;margin:6px 0 0">CETIS No. 050 - MARIANO MATAMOROS Y GURIDI</p>
@@ -110,7 +110,7 @@
 
 <div id="pagina-usuarios" class="vistaPagina" style="display:none">
 <div style="display:flex;gap:10px;align-items:center;margin:6px 0 12px"><button class="b2 btnRegresar" onclick="mostrarPagina('inicio')">⬅ Regresar</button><h2 style="margin:0">👥 Directivos y apoyo</h2></div>
-<div class="card" id="cardUsuarios"><h3>👥 Directivos y apoyo</h3><p><small>Solo el administrador principal puede dar de alta, restablecer y quitar estas cuentas. Cada persona entra con su nombre y su contraseña personal. La contraseña asignada es temporal: al primer inicio se le pedirá cambiarla.</small></p><div id="listaUsuarios"></div><div id="formNuevoUsuario" style="margin-top:10px"><h4>Dar de alta</h4><div class="row"><input id="nuevoUsuarioNombre" placeholder="Nombre de la persona"><select id="nuevoUsuarioRol"><option value="director">Director</option><option value="subdirector">Subdirector</option><option value="jefe_sd_tv">Jefe de Servicios Docentes TV</option><option value="jefe_mobiliario">Jefe de Mobiliario</option><option value="soporte">Soporte Técnico</option></select><input id="nuevoUsuarioPass" type="password" placeholder="Contraseña temporal"></div><button class="b4" onclick="crearUsuario()">➕ Dar de alta</button></div></div></div>
+<div class="card" id="cardUsuarios"><h3>👥 Directivos y apoyo</h3><p><small>Solo el administrador principal puede dar de alta, restablecer y quitar estas cuentas. Cada persona entra con su nombre y su contraseña personal. La contraseña asignada es temporal: al primer inicio se le pedirá cambiarla.</small></p><div id="listaUsuarios"></div><div id="formNuevoUsuario" style="margin-top:10px"><h4>Dar de alta</h4><div class="row"><input id="nuevoUsuarioNombre" placeholder="Nombre de la persona"><select id="nuevoUsuarioRol"><option value="director">Director</option><option value="subdirector">Subdirector</option><option value="jefe_sd_tv">Jefe de Servicios Docentes TV</option><option value="jefe_mobiliario">Jefe de Mobiliario</option><option value="soporte">Soporte Técnico</option></select><input id="nuevoUsuarioPass" type="password" placeholder="Contraseña temporal"></div><button class="b4" id="btnCrearUsuario" onclick="crearUsuario()">➕ Dar de alta</button><button class="b2" id="btnCancelarEditarUsuario" style="display:none" onclick="cancelarEditarUsuario()">✖ Cancelar</button></div></div></div>
 <div id="pagina-material" class="vistaPagina" style="display:none">
 <div style="display:flex;gap:10px;align-items:center;margin:6px 0 12px"><button class="b2 btnRegresar" onclick="mostrarPagina('inicio')">⬅ Regresar</button><h2 style="margin:0">📦 Material adquirido</h2></div>
 <div class="card" id="cardMaterial"><h3>📦 Material adquirido</h3><p><small>Mobiliario y Soporte reportan el material que cambian. Queda pendiente hasta que el Director lo valide. El Director ve todo; los demás roles no ven esta sección.</small></p>
@@ -352,7 +352,7 @@
 </div>
 </div>
 <script>
-var _VERSION_BITACORA = "56.7";
+var _VERSION_BITACORA = "56.9";
   try{ document.title = "Bitácora CETIS No. 050 - Versión " + _VERSION_BITACORA; }catch(e){}
 let ADMIN_PASS = "Cetis50admin"; // Contraseña inicial del administrador principal (se cambia desde la tarjeta Administradores)
 function esc(v){ return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
@@ -1384,6 +1384,38 @@ function sanearClaseOlvidada(st){
   return cambio;
 }
 function avisoDiaNoHoy(){ alert("Solo puedes registrar las clases de hoy (" + diaHoyNombre() + "). Las de otros d\u00edas solo se pueden ver."); }
+// ===== CUENTAS (admins / encargados / directivos): fusion por nombre, gana la mas reciente =====
+function fusionarCuentas(L, R, borrados){
+  var mapa = {};
+  (R||[]).concat(L||[]).forEach(function(c){
+    if(!c || !c.nombre) return;
+    var k = String(c.nombre).toLowerCase();
+    if((borrados||[]).indexOf(k) >= 0) return;
+    var ex = mapa[k];
+    if(!ex) mapa[k] = JSON.parse(JSON.stringify(c));
+    else if((c.actualizado||0) > (ex.actualizado||0)) mapa[k] = JSON.parse(JSON.stringify(c));
+  });
+  return Object.keys(mapa).map(function(k){ return mapa[k]; });
+}
+function normalizarAdmins(lista){
+  var arr = (lista||[]).filter(function(a){ return a && a.nombre; });
+  var yaPrincipal = false;
+  arr = arr.filter(function(a){ if(a.principal){ if(yaPrincipal) return false; yaPrincipal = true; } return true; });
+  arr.forEach(function(a){ if(a.principal) a.nombre = "Administrador"; });
+  if(!arr.some(function(a){ return a.principal; })) arr.unshift({nombre:"Administrador", pass: ADMIN_PASS, principal:true, temporal:false, actualizado: 0});
+  return arr;
+}
+function fusionarSoloUsuarios(remoto){
+  if(!remoto) return;
+  var bU = unionJson(state._usuariosBorrados, remoto._usuariosBorrados);
+  var bE = unionJson(state._encargadosBorrados, remoto._encargadosBorrados);
+  var bA = unionJson(state._adminsBorrados, remoto._adminsBorrados);
+  state._usuariosBorrados = bU; state._encargadosBorrados = bE; state._adminsBorrados = bA;
+  state.usuarios = fusionarCuentas(state.usuarios, remoto.usuarios, bU);
+  state.encargados = fusionarCuentas(state.encargados, remoto.encargados, bE);
+  if(!state.encargados.length) state.encargados = encargadosPorDefecto();
+  state.admins = normalizarAdmins(fusionarCuentas(state.admins, remoto.admins, bA));
+}
 function fusionarEstados(local, remoto){
   let L = local || {};
   let R = remoto || {};
@@ -1447,21 +1479,16 @@ function fusionarEstados(local, remoto){
     Object.keys(lt).forEach(function(k){ if(!(k in ft)) ft[k] = JSON.parse(JSON.stringify(lt[k])); });
     f[tn] = ft;
   });
-  let enc = {};
-  (R.encargados || []).concat(L.encargados || []).forEach(function(e){ if(e && e.nombre) enc[e.nombre] = {nombre: e.nombre, taller: e.taller}; });
-  let admMap = {};
-  (R.admins || []).concat(L.admins || []).forEach(function(a){ if(!a || !a.nombre) return; let k = a.nombre.toLowerCase(); if(!admMap[k]) admMap[k] = a; else { let ex = admMap[k]; if(ex.temporal && !a.temporal) admMap[k] = a; } });
-  let listaAdm = Object.keys(admMap).map(function(k){ return admMap[k]; });
-  let yaPrincipal = false;
-  listaAdm = listaAdm.filter(function(a){ if(a && a.principal){ if(yaPrincipal) return false; yaPrincipal = true; } return true; });
-  listaAdm.forEach(function(a){ if(a && a.principal) a.nombre = "Administrador"; });
-  if(!listaAdm.some(function(a){ return a && a.principal; })) listaAdm.unshift({nombre:"Administrador", pass: ADMIN_PASS, principal:true, temporal:false});
-  f.admins = listaAdm;
-  let listaEnc = Object.keys(enc).map(function(k){ return enc[k]; });
-  if(!listaEnc.length) listaEnc = encargadosPorDefecto();
-  f.encargados = listaEnc;
-  Object.keys(R).forEach(function(k){ if(talleres.indexOf(k) < 0 && k !== "encargados" && k !== "admins" && k !== "_meta") f[k] = JSON.parse(JSON.stringify(R[k])); });
-  Object.keys(L).forEach(function(k){ if(talleres.indexOf(k) < 0 && k !== "encargados" && k !== "admins" && k !== "_meta") f[k] = JSON.parse(JSON.stringify(L[k])); });
+  var bU = unionJson(L._usuariosBorrados, R._usuariosBorrados);
+  var bE = unionJson(L._encargadosBorrados, R._encargadosBorrados);
+  var bA = unionJson(L._adminsBorrados, R._adminsBorrados);
+  f._usuariosBorrados = bU; f._encargadosBorrados = bE; f._adminsBorrados = bA;
+  f.usuarios = fusionarCuentas(L.usuarios, R.usuarios, bU);
+  f.encargados = fusionarCuentas(L.encargados, R.encargados, bE);
+  if(!f.encargados.length) f.encargados = encargadosPorDefecto();
+  f.admins = normalizarAdmins(fusionarCuentas(L.admins, R.admins, bA));
+  Object.keys(R).forEach(function(k){ if(talleres.indexOf(k) < 0 && k !== "encargados" && k !== "admins" && k !== "usuarios" && k !== "_usuariosBorrados" && k !== "_encargadosBorrados" && k !== "_adminsBorrados" && k !== "_meta") f[k] = JSON.parse(JSON.stringify(R[k])); });
+  Object.keys(L).forEach(function(k){ if(talleres.indexOf(k) < 0 && k !== "encargados" && k !== "admins" && k !== "usuarios" && k !== "_usuariosBorrados" && k !== "_encargadosBorrados" && k !== "_adminsBorrados" && k !== "_meta") f[k] = JSON.parse(JSON.stringify(L[k])); });
   f.materialAdquirido = unionJson(L.materialAdquirido, R.materialAdquirido).filter(function(m){ return borrados.indexOf(claveRegistro("Material", "", m)) === -1; });
   f._borrados = borrados;
   f._meta = {updatedAt: Date.now(), device: DEVICE_ID};
@@ -1518,8 +1545,17 @@ async function tursoGuardar(yaFusionado){
   if(!tursoActivo) return false;
   if(!yaSincronizado && estadoVacio(state)){ marcarPendiente(true); return false; }
   try{
-    // No se fusiona al subir: lo que acaba de pulsar el usuario manda.
-    // La fusion solo ocurre al recibir (sincronizar / tursoCargar).
+    // Al subir solo se fusionan las CUENTAS (admins / encargados / directivos) con el servidor,
+    // para que una computadora no borre lo que registro otra. Las PCs nunca se fusionan aqui:
+    // lo que acaba de pulsar el usuario manda.
+    if(!yaFusionado){
+      try{
+        let j = await tursoQuery("SELECT value FROM records WHERE collection='bitacora' AND id='estado'");
+        let remoto = null;
+        try{ let val = extraerValorTurso(j); if(val) remoto = JSON.parse(val); }catch(e){}
+        if(remoto && Object.keys(remoto).length){ fusionarSoloUsuarios(remoto); save(); }
+      }catch(e){}
+    }
     await tursoQuery("CREATE TABLE IF NOT EXISTS records (collection TEXT, id TEXT, value TEXT, PRIMARY KEY (collection, id))");
     let r = await tursoQuery("INSERT OR REPLACE INTO records (collection, id, value) VALUES ('bitacora','estado', ?)", [{type:"text", value: JSON.stringify(state)}]);
     if(!r || !r.results) throw new Error("Sin respuesta del servidor");
@@ -1657,13 +1693,44 @@ function crearUsuario(){
   let rol = document.getElementById("nuevoUsuarioRol").value || "director";
   let tmp = (document.getElementById("nuevoUsuarioPass").value || "");
   if(!nom){ alert("Escribe el nombre de la persona."); return; }
-  if(!tmp){ alert("Escribe una contraseña temporal."); return; }
   asegurarUsuarios();
+  let editIdx = (window._editandoUsuario != null) ? window._editandoUsuario : null;
+  if(editIdx != null && state.usuarios[editIdx]){
+    if(state.usuarios.some(function(u, j){ return j !== editIdx && u.nombre.toLowerCase() === nom.toLowerCase(); })){ alert("Ya existe una cuenta con ese nombre."); return; }
+    let viejo = state.usuarios[editIdx];
+    if(viejo.nombre.toLowerCase() !== nom.toLowerCase()){
+      if(!Array.isArray(state._usuariosBorrados)) state._usuariosBorrados = [];
+      state._usuariosBorrados.push(viejo.nombre.toLowerCase());
+    }
+    state.usuarios[editIdx] = {nombre: nom, rol: rol, pass: tmp ? tmp : (viejo.pass || ""), temporal: tmp ? true : !!viejo.temporal, actualizado: Date.now()};
+    cancelarEditarUsuario();
+    document.getElementById("nuevoUsuarioNombre").value = ""; document.getElementById("nuevoUsuarioPass").value = "";
+    save(); tursoGuardar(); renderUsuarios(); poblarSelUsuario();
+    alert("✅ Cambios guardados para " + nom + ".");
+    return;
+  }
+  if(!tmp){ alert("Escribe una contraseña temporal."); return; }
   if(state.usuarios.some(function(u){ return u.nombre.toLowerCase() === nom.toLowerCase(); })){ alert("Ya existe una cuenta con ese nombre."); return; }
-  state.usuarios.push({nombre: nom, rol: rol, pass: tmp, temporal: true});
+  state.usuarios.push({nombre: nom, rol: rol, pass: tmp, temporal: true, actualizado: Date.now()});
   document.getElementById("nuevoUsuarioNombre").value = ""; document.getElementById("nuevoUsuarioPass").value = "";
   save(); tursoGuardar(); renderUsuarios(); poblarSelUsuario();
   alert(etiquetaRol(rol) + " dado(a) de alta. Su contraseña es temporal: al primer inicio se le pedirá cambiarla.");
+}
+function editarUsuario(i){
+  if(!window._esPrincipal){ alert("Solo el administrador principal puede editar."); return; }
+  let u = (state.usuarios || [])[i]; if(!u) return;
+  document.getElementById("nuevoUsuarioNombre").value = u.nombre;
+  document.getElementById("nuevoUsuarioRol").value = u.rol || "director";
+  document.getElementById("nuevoUsuarioPass").value = "";
+  window._editandoUsuario = i;
+  let b = document.getElementById("btnCrearUsuario"); if(b) b.textContent = "💾 Guardar cambios";
+  let c = document.getElementById("btnCancelarEditarUsuario"); if(c) c.style.display = "inline-block";
+  document.getElementById("nuevoUsuarioNombre").focus();
+}
+function cancelarEditarUsuario(){
+  window._editandoUsuario = null;
+  let b = document.getElementById("btnCrearUsuario"); if(b) b.textContent = "➕ Dar de alta";
+  let c = document.getElementById("btnCancelarEditarUsuario"); if(c) c.style.display = "none";
 }
 function restablecerPassUsuario(i){
   if(!window._esPrincipal){ alert("Solo el administrador principal puede restablecer contraseñas."); return; }
@@ -1672,7 +1739,7 @@ function restablecerPassUsuario(i){
   if(nueva === null) return;
   nueva = (nueva || "").trim();
   if(!nueva){ aviso("Escribe una contraseña temporal."); return; }
-  u.pass = nueva; u.temporal = true;
+  u.pass = nueva; u.temporal = true; u.actualizado = Date.now();
   save(); tursoGuardar(); renderUsuarios(); poblarSelUsuario();
   alert("Contraseña restablecida. " + u.nombre + " entrará con esta contraseña temporal y se le pedirá cambiarla.");
   });
@@ -1683,8 +1750,8 @@ function eliminarUsuario(i){
   let u = (state.usuarios || [])[i]; if(!u) return;
   preguntar("¿Quitar la cuenta de " + u.nombre + " (" + etiquetaRol(u.rol) + ")? Ya no podrá entrar.", function(si){
   if(!si) return;
-  state.usuarios.splice(i, 1);
-  save(); tursoGuardar(true); renderUsuarios(); poblarSelUsuario();
+  if(!Array.isArray(state._usuariosBorrados)) state._usuariosBorrados=[]; if(u.nombre) state._usuariosBorrados.push(u.nombre.toLowerCase()); state.usuarios.splice(i, 1);
+  save(); tursoGuardar(); renderUsuarios(); poblarSelUsuario();
   });
 }
 
@@ -1694,7 +1761,7 @@ function renderUsuarios(){
   let esPrinc = !!window._esPrincipal; let html = "";
   (state.usuarios || []).forEach(function(u, i){
     html += '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px"><span style="flex:1"><b>' + esc(u.nombre) + '</b> — ' + esc(etiquetaRol(u.rol)) + (u.temporal ? ' 🔑 Contraseña temporal pendiente' : '') + '</span>';
-    if(esPrinc) html += '<button class="b2" onclick="restablecerPassUsuario(' + i + ')">🔑 Restablecer contraseña</button><button class="b2" onclick="eliminarUsuario(' + i + ')">🗑 Quitar</button>';
+    if(esPrinc) html += '<button class="b2" onclick="editarUsuario(' + i + ')">✏️ Editar</button><button class="b2" onclick="restablecerPassUsuario(' + i + ')">🔑 Restablecer contraseña</button><button class="b2" onclick="eliminarUsuario(' + i + ')">🗑 Quitar</button>';
     html += '</div>';
   });
   lista.innerHTML = html || '<p><small>Aún no hay cuentas de directivos o apoyo. Da de alta al Director, Subdirector, Jefe de Servicios Docentes TV, Jefe de Mobiliario y Soporte Técnico.</small></p>';
@@ -1707,7 +1774,7 @@ function restablecerPassEncargado(i){
   if(nueva === null) return;
   nueva = (nueva || "").trim();
   if(!nueva){ aviso("Escribe una contraseña temporal."); return; }
-  e.pass = nueva; e.temporal = true;
+  e.pass = nueva; e.temporal = true; e.actualizado = Date.now();
   save(); tursoGuardar(); renderListaEncargados(); poblarSelEncargado();
   alert("Contraseña restablecida. " + e.nombre + " entrará con esta contraseña temporal y se le pedirá cambiarla.");
   });
@@ -1827,7 +1894,7 @@ function confirmarCambioPass(){
   if(n1.length < 4){ alert("Tu contraseña nueva debe tener al menos 4 caracteres."); return; }
   if(n1 !== n2){ alert("Las contraseñas no coinciden. Escríbelas igual dos veces."); document.getElementById("nuevaPass2").value = ""; return; }
   let adm = cuentaActual(); if(!adm){ alert("No se encontró tu cuenta."); return; }
-  adm.pass = n1; adm.temporal = false;
+  adm.pass = n1; adm.temporal = false; adm.actualizado = Date.now();
   save(); tursoGuardar();
   document.getElementById("modalCambioPass").style.display = "none";
   window._cambioObligatorio = false;
@@ -1846,7 +1913,7 @@ function crearAdmin(){
   if(!tmp){ alert("Escribe una contraseña temporal para el nuevo administrador."); return; }
   asegurarAdmins();
   if(state.admins.some(function(a){ return a.nombre.toLowerCase() === nom.toLowerCase(); })){ alert("Ya existe un administrador con ese nombre."); return; }
-  state.admins.push({nombre: nom, pass: tmp, principal: false, temporal: true});
+  state.admins.push({nombre: nom, pass: tmp, principal: false, temporal: true, actualizado: Date.now()});
   document.getElementById("nuevoAdminNombre").value = ""; document.getElementById("nuevoAdminPass").value = "";
   save(); tursoGuardar(); renderAdmins();
   alert("Administrador dado de alta. Su contraseña es temporal: cuando entre por primera vez se le pedirá cambiarla.");
@@ -1858,7 +1925,7 @@ function restablecerPassAdmin(i){
   if(nueva === null) return;
   nueva = (nueva || "").trim();
   if(!nueva){ aviso("Escribe una contraseña temporal."); return; }
-  adm.pass = nueva; adm.temporal = true;
+  adm.pass = nueva; adm.temporal = true; adm.actualizado = Date.now();
   save(); tursoGuardar(); renderAdmins();
   alert("Contraseña restablecida. " + adm.nombre + " entrará con esta contraseña temporal y se le pedirá cambiarla.");
   });
@@ -1869,8 +1936,8 @@ function eliminarAdmin(i){
   let adm = (state.admins || [])[i]; if(!adm || adm.principal){ alert("No se puede quitar al administrador principal."); return; }
   preguntar("¿Quitar al administrador " + adm.nombre + "? Ya no podrá entrar.", function(si){
   if(!si) return;
-  state.admins.splice(i, 1);
-  save(); tursoGuardar(true); renderAdmins();
+  if(!Array.isArray(state._adminsBorrados)) state._adminsBorrados=[]; if(adm.nombre) state._adminsBorrados.push(adm.nombre.toLowerCase()); state.admins.splice(i, 1);
+  save(); tursoGuardar(); renderAdmins();
   });
 }
 
@@ -1928,9 +1995,9 @@ function agregarEncargado(){
   if(!n){ alert("Escribe el nombre del encargado"); return; }
   if(!Array.isArray(state.encargados)) state.encargados = [];
   if(window._editandoEncargado != null && state.encargados[window._editandoEncargado]){
-    var viejoEnc = state.encargados[window._editandoEncargado]; var passNuevoEnc = (document.getElementById("nuevoEncargadoPass").value || "").trim(); state.encargados[window._editandoEncargado] = {nombre:n, taller:tl, pass: passNuevoEnc ? passNuevoEnc : (viejoEnc.pass || ""), temporal: passNuevoEnc ? true : !!viejoEnc.temporal};
+    var viejoEnc = state.encargados[window._editandoEncargado]; var passNuevoEnc = (document.getElementById("nuevoEncargadoPass").value || "").trim(); state.encargados[window._editandoEncargado] = {nombre:n, taller:tl, actualizado: Date.now(), pass: passNuevoEnc ? passNuevoEnc : (viejoEnc.pass || ""), temporal: passNuevoEnc ? true : !!viejoEnc.temporal};
   } else {
-    var passNuevoEnc2 = (document.getElementById("nuevoEncargadoPass").value || "").trim(); state.encargados.push({nombre:n, taller:tl, pass: passNuevoEnc2, temporal: !!passNuevoEnc2});
+    var passNuevoEnc2 = (document.getElementById("nuevoEncargadoPass").value || "").trim(); state.encargados.push({nombre:n, taller:tl, pass: passNuevoEnc2, temporal: !!passNuevoEnc2, actualizado: Date.now()});
   }
   cancelarEditarEncargado();
   document.getElementById("nuevoEncargadoNombre").value = ""; document.getElementById("nuevoEncargadoPass").value = "";
@@ -1956,8 +2023,8 @@ function eliminarEncargado(i){
   let e = (state.encargados || [])[i]; if(!e) return;
   preguntar("¿Quitar a " + e.nombre + " (" + e.taller + ") de la lista de encargados?", function(si){
   if(!si) return;
-  state.encargados.splice(i, 1);
-  save(); tursoGuardar(true); render(); poblarSelEncargado(); renderListaEncargados();
+  if(!Array.isArray(state._encargadosBorrados)) state._encargadosBorrados=[]; if(e.nombre) state._encargadosBorrados.push(e.nombre.toLowerCase()); state.encargados.splice(i, 1);
+  save(); tursoGuardar(); render(); poblarSelEncargado(); renderListaEncargados();
   });
 }
 
