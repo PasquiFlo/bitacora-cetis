@@ -1,4 +1,4 @@
 {
-  "version": 58.1,
-  "nota": "Bitácora CETIS 50 - versión web actual (58.1). Corrección: la sección Reportar material del Director había quedado anidada dentro de Inventario y por eso se veía en blanco. Ahora las 5 secciones son independientes y Reportar material ya muestra su formulario."
+  "version": 58.2,
+  "nota": "Bitácora CETIS 50 - versión web actual (58.2). El Director ya puede agregar, quitar y renombrar opciones de Categoría y ¿Dónde quedó? en su sección Reportar material, y en Material validado puede Modificar o Borrar solo el material que él reportó."
 }
