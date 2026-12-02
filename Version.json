@@ -1,4 +1,4 @@
 {
-  "version": 58,
-  "nota": "Bitácora CETIS 50 - versión web actual (58). El Director ahora puede reportar material adquirido en su propia sección: Talleres, Mobiliario, Salones, Pintura, Equipo de cómputo, Limpieza, Papelería, Deportes, Herramientas, Jardinería, Seguridad, Instalaciones, Otros. Lo que registra queda validado de inmediato."
+  "version": 58.1,
+  "nota": "Bitácora CETIS 50 - versión web actual (58.1). Corrección: la sección Reportar material del Director había quedado anidada dentro de Inventario y por eso se veía en blanco. Ahora las 5 secciones son independientes y Reportar material ya muestra su formulario."
 }

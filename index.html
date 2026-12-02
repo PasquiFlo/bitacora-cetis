@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bitácora CETIS No. 050 - Versión 58</title>
+<title>Bitácora CETIS No. 050 - Versión 58.1</title>
 <style>body{font-family:Arial,sans-serif;margin:0;background:#f3f6fb;color:#1a2333}
 body.portada-activa{overflow:hidden}header{background:#0b3d91;color:#fff;padding:18px;text-align:center}header h1{margin:0;font-size:22px}header p{margin:4px 0}.badge{background:#16a34a;color:#fff;display:inline-block;padding:6px 12px;border-radius:20px;font-weight:bold}.wrap{max-width:1100px;margin:auto;padding:14px}.tabs{display:flex;flex-wrap:wrap;gap:8px}.tab{border:1px solid #cbd5e1;background:#fff;padding:9px 12px;border-radius:10px;cursor:pointer}.tab.active{background:#0b3d91;color:#fff}.card{background:#fff;border-radius:14px;padding:14px;margin-top:12px;box-shadow:0 2px 10px rgba(0,0,0,.06)}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.pc{border:2px solid #e2e8f0;border-radius:12px;padding:10px;text-align:center}
 .pc .pc-back{display:none}
@@ -16,13 +16,13 @@ body.portada-activa{overflow:hidden}header{background:#0b3d91;color:#fff;padding
 
 .btnRegresar{font-size:15px;padding:10px 18px}
 </style></head>
-<body class="portada-activa"><header><h1>CETIS No. 050 - Mariano Matamoros y Guridi</h1><p>Bitácora de Laboratorios / Talleres</p><span class="badge">VERSIÓN 58 - BUENA</span></header>
+<body class="portada-activa"><header><h1>CETIS No. 050 - Mariano Matamoros y Guridi</h1><p>Bitácora de Laboratorios / Talleres</p><span class="badge">VERSIÓN 58.1 - BUENA</span></header>
 <div id="portada" style="position:fixed;inset:0;background:#0b3d91;z-index:9999;overflow:auto;padding:18px 14px 30px;box-sizing:border-box">
 <div style="max-width:760px;margin:0 auto;text-align:center;color:#fff">
 <p style="font-size:14px;letter-spacing:2px;margin:6px 0 0">CETIS No. 050 - MARIANO MATAMOROS Y GURIDI</p>
 <h1 style="font-size:30px;margin:8px 0 4px">Bitácora de Laboratorios</h1>
 <p style="opacity:.9;margin:0 0 18px">Talleres de Programación, Redes, Soporte y TICS - Turno Matutino y Vespertino</p>
-<div style="margin:0 0 14px"><button id="btnActualizarPlataforma" onclick="actualizarPlataforma()" style="background:#fff;color:#0b3d91;border:none;border-radius:999px;padding:10px 18px;font-weight:bold;font-size:15px;cursor:pointer">🔄 Actualizar plataforma</button><p style="margin:6px 0 0;font-size:12px;opacity:.85"><small id="textoVersionPortada">Versión 58 - BUENA</small>
+<div style="margin:0 0 14px"><button id="btnActualizarPlataforma" onclick="actualizarPlataforma()" style="background:#fff;color:#0b3d91;border:none;border-radius:999px;padding:10px 18px;font-weight:bold;font-size:15px;cursor:pointer">🔄 Actualizar plataforma</button><p style="margin:6px 0 0;font-size:12px;opacity:.85"><small id="textoVersionPortada">Versión 58.1 - BUENA</small>
 <script>if(window.bitacoraApp && window.bitacoraApp.esExe){ var _b=document.getElementById("btnActualizarPlataforma"); if(_b) _b.textContent="🔄 Buscar actualizaciones"; }</script></p></div>
 <div id="alertasPortada" style="text-align:left"></div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:left">
@@ -176,6 +176,7 @@ body.portada-activa{overflow:hidden}header{background:#0b3d91;color:#fff;padding
 <p><small>Series registradas por PC en cada taller. Solo lectura para el Director.</small></p>
 <div class="row" style="gap:10px;flex-wrap:wrap"><button class="b4" onclick="exportarInventarioTodos()">📥 Descargar inventario completo</button></div>
 <div id="inventarioDirector" style="margin-top:12px"></div>
+</div>
 </div>
 <div id="secDirReportar" class="secDirector" style="display:none">
 <div class="card">
@@ -433,7 +434,7 @@ body.portada-activa{overflow:hidden}header{background:#0b3d91;color:#fff;padding
 </div>
 </div>
 <script>
-var _VERSION_BITACORA = "58";
+var _VERSION_BITACORA = "58.1";
   try{ document.title = "Bitácora CETIS No. 050 - Versión " + _VERSION_BITACORA; }catch(e){}
 let ADMIN_PASS = "Cetis50admin"; // Contraseña inicial del administrador principal (se cambia desde la tarjeta Administradores)
 function esc(v){ return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
