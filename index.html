@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bitácora CETIS No. 050 - Versión 57.7</title>
+<title>Bitácora CETIS No. 050 - Versión 58</title>
 <style>body{font-family:Arial,sans-serif;margin:0;background:#f3f6fb;color:#1a2333}
 body.portada-activa{overflow:hidden}header{background:#0b3d91;color:#fff;padding:18px;text-align:center}header h1{margin:0;font-size:22px}header p{margin:4px 0}.badge{background:#16a34a;color:#fff;display:inline-block;padding:6px 12px;border-radius:20px;font-weight:bold}.wrap{max-width:1100px;margin:auto;padding:14px}.tabs{display:flex;flex-wrap:wrap;gap:8px}.tab{border:1px solid #cbd5e1;background:#fff;padding:9px 12px;border-radius:10px;cursor:pointer}.tab.active{background:#0b3d91;color:#fff}.card{background:#fff;border-radius:14px;padding:14px;margin-top:12px;box-shadow:0 2px 10px rgba(0,0,0,.06)}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.pc{border:2px solid #e2e8f0;border-radius:12px;padding:10px;text-align:center}
 .pc .pc-back{display:none}
@@ -16,13 +16,13 @@ body.portada-activa{overflow:hidden}header{background:#0b3d91;color:#fff;padding
 
 .btnRegresar{font-size:15px;padding:10px 18px}
 </style></head>
-<body class="portada-activa"><header><h1>CETIS No. 050 - Mariano Matamoros y Guridi</h1><p>Bitácora de Laboratorios / Talleres</p><span class="badge">VERSIÓN 57.7 - BUENA</span></header>
+<body class="portada-activa"><header><h1>CETIS No. 050 - Mariano Matamoros y Guridi</h1><p>Bitácora de Laboratorios / Talleres</p><span class="badge">VERSIÓN 58 - BUENA</span></header>
 <div id="portada" style="position:fixed;inset:0;background:#0b3d91;z-index:9999;overflow:auto;padding:18px 14px 30px;box-sizing:border-box">
 <div style="max-width:760px;margin:0 auto;text-align:center;color:#fff">
 <p style="font-size:14px;letter-spacing:2px;margin:6px 0 0">CETIS No. 050 - MARIANO MATAMOROS Y GURIDI</p>
 <h1 style="font-size:30px;margin:8px 0 4px">Bitácora de Laboratorios</h1>
 <p style="opacity:.9;margin:0 0 18px">Talleres de Programación, Redes, Soporte y TICS - Turno Matutino y Vespertino</p>
-<div style="margin:0 0 14px"><button id="btnActualizarPlataforma" onclick="actualizarPlataforma()" style="background:#fff;color:#0b3d91;border:none;border-radius:999px;padding:10px 18px;font-weight:bold;font-size:15px;cursor:pointer">🔄 Actualizar plataforma</button><p style="margin:6px 0 0;font-size:12px;opacity:.85"><small id="textoVersionPortada">Versión 57.7 - BUENA</small>
+<div style="margin:0 0 14px"><button id="btnActualizarPlataforma" onclick="actualizarPlataforma()" style="background:#fff;color:#0b3d91;border:none;border-radius:999px;padding:10px 18px;font-weight:bold;font-size:15px;cursor:pointer">🔄 Actualizar plataforma</button><p style="margin:6px 0 0;font-size:12px;opacity:.85"><small id="textoVersionPortada">Versión 58 - BUENA</small>
 <script>if(window.bitacoraApp && window.bitacoraApp.esExe){ var _b=document.getElementById("btnActualizarPlataforma"); if(_b) _b.textContent="🔄 Buscar actualizaciones"; }</script></p></div>
 <div id="alertasPortada" style="text-align:left"></div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:left">
@@ -117,26 +117,80 @@ body.portada-activa{overflow:hidden}header{background:#0b3d91;color:#fff;padding
 <div id="pagina-director" class="vistaPagina" style="display:none">
 <div style="display:flex;gap:10px;align-items:center;margin:6px 0 12px;flex-wrap:wrap">
 <button class="b2" onclick="salirRol()">↩ Cambiar acceso</button>
+<button class="b2" onclick="cambiarMiPass()">🔑 Cambiar mi contraseña</button>
 <h2 style="margin:0">📊 Panel del Director</h2>
 </div>
-<div class="card">
-<h3>📊 Panel del Director</h3>
-<p><small id="textoRolDirector"></small></p>
-<p><small>Solo reportes y validación. Aquí ves el material por autorizar, lo ya validado y los reportes de los talleres. Para tu rendición de cuentas descarga el expediente completo.</small></p>
 <div class="row" style="gap:10px;flex-wrap:wrap">
 <button class="b1" onclick="actualizarDesdeTurso()">🔄 Actualizar</button>
 <button class="b4" onclick="exportarExpedienteDirector()">📥 Descargar expediente completo</button>
 <button class="b2" onclick="exportarMaterialExcel()">📥 Descargar solo material</button>
 </div>
-<div id="resumenDirector" style="margin-top:12px"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0">
+<button class="b1" id="btnDirResumen" onclick="mostrarSeccionDirector('resumen')">📊 Resumen</button>
+<button class="b2" id="btnDirMaterial" onclick="mostrarSeccionDirector('material')">📦 Material</button>
+<button class="b2" id="btnDirTalleres" onclick="mostrarSeccionDirector('talleres')">🏫 Talleres</button>
+<button class="b2" id="btnDirInventario" onclick="mostrarSeccionDirector('inventario')">🖥️ Inventario</button>
+<button class="b2" id="btnDirReportar" onclick="mostrarSeccionDirector('reportar')">📦 Reportar material</button>
 </div>
-<div class="card"><h3>⏳ Material por autorizar</h3><div id="listaMaterialPendienteDirector"></div></div>
-<div class="card"><h3>✅ Material validado</h3><div id="listaMaterialValidadoDirector"></div></div>
-<div class="card"><h3>🖥️ Inventario de los laboratorios</h3>
+<div id="secDirResumen" class="secDirector">
+<div class="card">
+<div id="fechaTurnoDirector" style="font-size:20px;font-weight:bold"></div>
+<p><small id="textoRolDirector"></small></p>
+<div id="avisoNuevoDirector"></div>
+<div id="resumenDirector" style="margin-top:10px"></div>
+<div id="statsDirector" style="margin-top:12px"></div>
+</div>
+<div class="card">
+<h3>👀 ¿Qué necesita mi atención hoy?</h3>
+<div id="atencionHoyDirector"></div>
+</div>
+<div class="card">
+<h3>🕐 Lo que se hizo esta semana</h3>
+<div id="semanaDirector"></div>
+</div>
+</div>
+<div id="secDirMaterial" class="secDirector" style="display:none">
+<div class="card">
+<h3>⏳ Material por autorizar</h3>
+<button class="b4" id="btnValidarTodo" onclick="validarTodoMaterial()">✅ Validar todo</button>
+<div id="listaMaterialPendienteDirector" style="margin-top:8px"></div>
+</div>
+<div class="card">
+<h3>✅ Material validado</h3>
+<div id="listaMaterialValidadoDirector"></div>
+</div>
+</div>
+<div id="secDirTalleres" class="secDirector" style="display:none">
+<div class="card">
+<h3>🏫 Resumen por taller</h3>
+<div id="resumenTalleresDirector"></div>
+</div>
+<div class="card">
+<h3>📋 Reportes de los talleres</h3>
+<div id="reportesDirector"></div>
+</div>
+</div>
+<div id="secDirInventario" class="secDirector" style="display:none">
+<div class="card">
+<h3>🖥️ Inventario de los laboratorios</h3>
 <p><small>Series registradas por PC en cada taller. Solo lectura para el Director.</small></p>
 <div class="row" style="gap:10px;flex-wrap:wrap"><button class="b4" onclick="exportarInventarioTodos()">📥 Descargar inventario completo</button></div>
-<div id="inventarioDirector" style="margin-top:12px"></div></div>
-<div class="card"><h3>📋 Reportes de los talleres</h3><div id="reportesDirector"></div></div>
+<div id="inventarioDirector" style="margin-top:12px"></div>
+</div>
+<div id="secDirReportar" class="secDirector" style="display:none">
+<div class="card">
+<h3>📦 Reportar material adquirido</h3>
+<p><small>Registra el material que adquiriste para la escuela. Queda <b>validado de inmediato</b>, porque tú eres quien valida el material.</small></p>
+<div id="formMaterialDirector">
+<div class="row"><div><label><small>📅 Fecha</small></label><input id="dirMatFecha" type="date"></div><div><label><small>🧩 Categoría</small></label><select id="dirMatCategoria"><option>Talleres</option><option>Mobiliario</option><option>Salones</option><option>Pintura</option><option>Equipo de cómputo</option><option>Limpieza</option><option>Papelería</option><option>Deportes</option><option>Herramientas</option><option>Jardinería</option><option>Seguridad</option><option>Instalaciones</option><option>Otros</option></select></div></div>
+<div class="row"><div><label><small>🖥️ Artículo</small></label><input id="dirMatArticulo" placeholder="Ej: 10 botes de pintura blanca, 5 mesas, 2 balones"></div><div><label><small>🔢 Cantidad</small></label><input id="dirMatCantidad" type="number" min="1" value="1"></div></div>
+<div class="row"><div><label><small>🏫 ¿Dónde quedó?</small></label><select id="dirMatUbicacion"><option>Toda la escuela</option><option>Programación 1</option><option>Programación 2</option><option>Programación 3</option><option>Programación 4</option><option>Programación 5</option><option>Redes</option><option>Soporte</option><option>TICS</option><option>Servicios Docentes</option><option>Salones</option><option>Dirección</option><option>Patio / Exterior</option></select></div><div><label><small>💲 Costo (opcional)</small></label><input id="dirMatCosto" type="number" min="0" step="0.01" placeholder="0"></div></div>
+<div class="row"><div><label><small>📝 Nota / proveedor</small></label><input id="dirMatNota" placeholder="Ej: Compra en ferretería, donación, etc."></div></div>
+<button class="b4" style="margin-top:8px" onclick="guardarMaterialDirector()">➕ Registrar material</button>
+</div>
+<p style="margin-top:12px"><small>Tu registro aparece en <b>Material validado</b> y el Administrador Principal también lo verá en su sección de Material adquirido.</small></p>
+</div>
+</div>
 </div>
 <div id="pagina-material" class="vistaPagina" style="display:none">
 <div style="display:flex;gap:10px;align-items:center;margin:6px 0 12px"><button class="b2 btnRegresar" onclick="mostrarPagina('inicio')">⬅ Regresar</button><h2 style="margin:0">📦 Material adquirido</h2></div>
@@ -379,7 +433,7 @@ body.portada-activa{overflow:hidden}header{background:#0b3d91;color:#fff;padding
 </div>
 </div>
 <script>
-var _VERSION_BITACORA = "57.7";
+var _VERSION_BITACORA = "58";
   try{ document.title = "Bitácora CETIS No. 050 - Versión " + _VERSION_BITACORA; }catch(e){}
 let ADMIN_PASS = "Cetis50admin"; // Contraseña inicial del administrador principal (se cambia desde la tarjeta Administradores)
 function esc(v){ return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
@@ -598,6 +652,7 @@ function mostrarPagina(p){
   if(p === "material" && !puedeVerMaterial()) p = "inicio";
   if(p === "director" && rU !== "director") p = "inicio";
   if(p === "inicio" && rU === "director") p = "director";
+  if(p === "director") mostrarSeccionDirector("resumen");
   document.querySelectorAll(".vistaPagina").forEach(function(v){ v.style.display = (v.id === "pagina-" + p) ? "block" : "none"; });
   window.scrollTo(0, 0);
 }
@@ -1289,7 +1344,7 @@ function renderDirector(){
   // Si otro rol llega aqui (por ejemplo, tras un cambio de acceso), se vacia
   // para que no quede contenido del Director a la vista.
   if(rolUsuario() !== "director"){
-    ["resumenDirector","listaMaterialPendienteDirector","listaMaterialValidadoDirector","inventarioDirector","reportesDirector"].forEach(function(id){ var el = document.getElementById(id); if(el) el.innerHTML = ""; });
+    ["resumenDirector","statsDirector","avisoNuevoDirector","atencionHoyDirector","semanaDirector","resumenTalleresDirector","listaMaterialPendienteDirector","listaMaterialValidadoDirector","inventarioDirector","reportesDirector","fechaTurnoDirector"].forEach(function(id){ var el = document.getElementById(id); if(el) el.innerHTML = ""; });
     var tD = document.getElementById("textoRolDirector"); if(tD) tD.textContent = "";
     return;
   }
@@ -1316,7 +1371,94 @@ function renderDirector(){
   });
   function porFechaDesc(a, b){ return String(b.fecha || b.reportada || "").localeCompare(String(a.fecha || a.reportada || "")); }
   repHist.sort(porFechaDesc); interHist.sort(porFechaDesc); limpHist.sort(porFechaDesc); invHist.sort(porFechaDesc);
-  dRes.innerHTML = '<p><b>📦 Material por autorizar: ' + pend.length + ' ($' + totalPend.toFixed(2) + ') &nbsp;|&nbsp; ✅ Validado: ' + val.length + ' ($' + totalVal.toFixed(2) + ')</b><br><small>🛠️ Fallas pendientes: ' + fallasPend.length + ' &nbsp;|&nbsp; 🌐 Internet pendiente: ' + interPend.length + ' &nbsp;|&nbsp; 🧹 Limpiezas pendientes: ' + limpPend.length + ' &nbsp;|&nbsp; 📅 Clases registradas: ' + nClases + '</small></p>';
+  // ===== Panel del Director 57.9: fecha, semaforo, tarjetas, atencion, semana, talleres =====
+  let hoyTxt = hoyFechaTxt();
+  let fechaTurno = document.getElementById("fechaTurnoDirector");
+  if(fechaTurno){
+    let dias = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+    let meses = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+    let ah = new Date();
+    let turno = ah.getHours() >= 14 ? "🌙 Turno vespertino" : "☀️ Turno matutino";
+    fechaTurno.textContent = "Hoy: " + dias[ah.getDay()] + " " + ah.getDate() + " de " + meses[ah.getMonth()] + " de " + ah.getFullYear() + " — " + turno;
+  }
+  let avisoNuevo = document.getElementById("avisoNuevoDirector");
+  let vistoHasta = 0;
+  try{ vistoHasta = parseInt(localStorage.getItem("bitacora_director_visto_hasta") || "0", 10) || 0; }catch(e){ vistoHasta = 0; }
+  let nuevos = pend.filter(function(o){ return (o.m.agregado || 0) > vistoHasta; });
+  if(avisoNuevo){
+    if(!vistoHasta) avisoNuevo.innerHTML = "";
+    else if(nuevos.length) avisoNuevo.innerHTML = '<div style="background:#fef9c3;border:2px solid #eab308;border-radius:12px;padding:12px;margin-top:10px;font-weight:bold">🆕 Tienes ' + nuevos.length + ' registro(s) nuevo(s) por autorizar desde tu última visita.</div>';
+    else avisoNuevo.innerHTML = "";
+  }
+  if((document.getElementById("pagina-director")||{}).style.display !== "none"){ try{ localStorage.setItem("bitacora_director_visto_hasta", String(Date.now())); }catch(e){} }
+  let totalPendientes = pend.length + fallasPend.length + interPend.length + limpPend.length;
+  let semaforo = "";
+  if(totalPendientes === 0) semaforo = '<div style="background:#dcfce7;border:2px solid #16a34a;border-radius:14px;padding:14px;font-size:18px;font-weight:bold;text-align:center">🟢 Todo en orden — No tienes nada pendiente</div>';
+  else if(fallasPend.length + interPend.length + limpPend.length === 0) semaforo = '<div style="background:#fef9c3;border:2px solid #eab308;border-radius:14px;padding:14px;font-size:18px;font-weight:bold;text-align:center">🟡 Tienes ' + pend.length + ' registro(s) por autorizar</div>';
+  else semaforo = '<div style="background:#fee2e2;border:2px solid #dc2626;border-radius:14px;padding:14px;font-size:18px;font-weight:bold;text-align:center">🔴 Tienes ' + totalPendientes + ' asunto(s) por atender</div>';
+  dRes.innerHTML = semaforo;
+  let totEnMant = 0;
+  talleres.forEach(function(tn){ let st2 = state[tn] || {}; let mm = st2.m || {}; Object.keys(mm).forEach(function(k){ if(mm[k] === "Mantenimiento") totEnMant++; }); });
+  function tarjetaDir(num, etiqueta, color){
+    return '<div style="background:#fff;border:2px solid #e2e8f0;border-radius:14px;padding:14px;text-align:center"><div style="font-size:36px;font-weight:bold;color:' + color + '">' + num + '</div><div><small>' + etiqueta + '</small></div></div>';
+  }
+  let statsEl = document.getElementById("statsDirector");
+  if(statsEl) statsEl.innerHTML = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">' + tarjetaDir(pend.length, "📦 Material por autorizar<br><b>$" + totalPend.toFixed(2) + "</b>", "#b45309") + tarjetaDir(fallasPend.length, "🛠️ Fallas pendientes", "#dc2626") + tarjetaDir(interPend.length + limpPend.length, "🌐 Internet + 🧹 Limpiezas", "#7c3aed") + tarjetaDir(totEnMant, "🖥️ PCs en mantenimiento", "#0369a1") + '</div>';
+  let aten = document.getElementById("atencionHoyDirector");
+  if(aten){
+    let hA = "";
+    pend.forEach(function(o){
+      let m = o.m;
+      hA += '<div class="row" style="align-items:center;margin-top:8px;background:#fffbeb;border:1px solid #f59e0b;border-radius:10px;padding:10px"><span style="flex:1"><b>📦 Autorizar:</b> ' + esc(m.articulo||"") + ' × ' + esc(String(m.cantidad||"")) + ' <small>· ' + esc(m.taller||"") + ' · $' + (parseFloat(m.costo||0)||0).toFixed(2) + '</small></span><button class="b4" onclick="validarMaterial(' + o.i + ')">✅ Autorizar</button></div>';
+    });
+    fallasPend.forEach(function(x){
+      hA += '<div class="row" style="align-items:center;margin-top:8px;background:#fef2f2;border:1px solid #fca5a5;border-radius:10px;padding:10px"><span style="flex:1"><b>🛠️ Falla:</b> ' + esc(x.taller) + ' — ' + esc(x.pc) + ': ' + esc(x.falla||"") + '</span><button class="b2" onclick="verTalleresDirector()">👁 Ver</button></div>';
+    });
+    interPend.forEach(function(x){
+      hA += '<div class="row" style="align-items:center;margin-top:8px;background:#f5f3ff;border:1px solid #c4b5fd;border-radius:10px;padding:10px"><span style="flex:1"><b>🌐 Internet:</b> ' + esc(x.taller) + ': ' + esc(x.falla||"") + '</span><button class="b2" onclick="verTalleresDirector()">👁 Ver</button></div>';
+    });
+    limpPend.forEach(function(x){
+      hA += '<div class="row" style="align-items:center;margin-top:8px;background:#f5f3ff;border:1px solid #c4b5fd;border-radius:10px;padding:10px"><span style="flex:1"><b>🧹 Limpieza:</b> ' + esc(x.taller) + ': ' + esc(x.motivo||"") + '</span><button class="b2" onclick="verTalleresDirector()">👁 Ver</button></div>';
+    });
+    if(!hA) hA = '<div style="background:#dcfce7;border:2px solid #16a34a;border-radius:12px;padding:14px;font-size:17px;font-weight:bold;text-align:center">✅ Hoy todo está en orden, no tienes nada pendiente.</div>';
+    aten.innerHTML = hA;
+  }
+  let sem = document.getElementById("semanaDirector");
+  if(sem){
+    let valSem = val.filter(function(o){ let d = haceDias(o.m.validadoFecha); return d != null && d <= 7; });
+    let repSem = repHist.filter(function(x){ let d = haceDias(x.fecha); return d != null && d <= 7; });
+    let hS = "";
+    hS += '<h4 style="margin:8px 0 4px">✅ Material validado esta semana (' + valSem.length + ')</h4>';
+    hS += valSem.length ? '<ul>' + valSem.slice(0,5).map(function(o){ let m = o.m; return '<li><b>' + esc(m.articulo||"") + '</b> × ' + esc(String(m.cantidad||"")) + ' <small>· ' + esc(m.taller||"") + ' · $' + (parseFloat(m.costo||0)||0).toFixed(2) + ' · ' + esc(m.validadoFecha||"") + '</small></li>'; }).join("") + '</ul>' : '<p><small>Sin material validado esta semana.</small></p>';
+    hS += '<h4 style="margin:8px 0 4px">🛠️ Reparaciones de esta semana (' + repSem.length + ')</h4>';
+    hS += repSem.length ? '<ul>' + repSem.slice(0,5).map(function(x){ return '<li><b>' + esc(x.taller) + ' — ' + esc(x.pc||"") + '</b>: ' + esc(x.falla||"") + ' → ' + esc(x.solucion||"") + ' <small>(' + esc(x.fecha||"") + ')</small></li>'; }).join("") + '</ul>' : '<p><small>Sin reparaciones esta semana.</small></p>';
+    if(!valSem.length && !repSem.length && (val.length || repHist.length)){
+      hS += '<p><small>Últimos registros anteriores:</small></p><ul>';
+      val.slice(-3).reverse().forEach(function(o){ let m = o.m; hS += '<li>📦 ' + esc(m.articulo||"") + ' <small>· ' + esc(m.taller||"") + ' · ' + esc(m.validadoFecha||"") + '</small></li>'; });
+      repHist.slice(0,3).forEach(function(x){ hS += '<li>🛠️ ' + esc(x.taller) + ' — ' + esc(x.pc||"") + ': ' + esc(x.falla||"") + ' <small>(' + esc(x.fecha||"") + ')</small></li>'; });
+      hS += '</ul>';
+    }
+    sem.innerHTML = hS;
+  }
+  let rT = document.getElementById("resumenTalleresDirector");
+  if(rT){
+    let filasT = "", totL = 0, totO = 0, totM = 0, totF = 0, totC = 0;
+    talleres.forEach(function(tn){
+      let st = state[tn] || {};
+      let n = st.pcs || 0;
+      let libres = 0, ocup = 0, mant = 0;
+      for(let i=1;i<=n;i++){ let id = "PC-" + String(i).padStart(2,"0"); let est = (st.m||{})[id] || "Libre"; if(est === "Mantenimiento") mant++; else if(est === "Ocupado") ocup++; else libres++; }
+      let fallas = Object.keys(st.fallas || {}).length;
+      let clasesHoy = (st.log || []).filter(function(l){ return (l.fecha||"") === hoyTxt; }).length;
+      totL += libres; totO += ocup; totM += mant; totF += fallas; totC += clasesHoy;
+      filasT += '<tr><td><b>' + esc(tn) + '</b></td><td>' + libres + '</td><td>' + ocup + '</td><td>' + mant + '</td><td>' + fallas + '</td><td>' + clasesHoy + '</td></tr>';
+    });
+    rT.innerHTML = '<div style="overflow-x:auto"><table border="1" style="border-collapse:collapse;width:100%;font-size:14px;text-align:center"><tr><th>Taller</th><th>🟢 Libres</th><th>🔴 Ocupadas</th><th>🛠️ En mantenimiento</th><th>⚠️ Fallas</th><th>📅 Clases hoy</th></tr>' + filasT + '<tr><td><b>Total</b></td><td><b>' + totL + '</b></td><td><b>' + totO + '</b></td><td><b>' + totM + '</b></td><td><b>' + totF + '</b></td><td><b>' + totC + '</b></td></tr></table></div>';
+  }
+  let fDir = document.getElementById("dirMatFecha");
+  if(fDir && !fDir.value) fDir.value = new Date().toISOString().slice(0,10);
+  let bVT = document.getElementById("btnValidarTodo");
+  if(bVT){ bVT.style.display = pend.length ? "" : "none"; bVT.textContent = "✅ Validar todo (" + pend.length + ")"; }
   let dPend = document.getElementById("listaMaterialPendienteDirector");
   if(dPend) dPend.innerHTML = pend.length ? pend.map(function(o){
     let m = o.m;
@@ -1325,7 +1467,7 @@ function renderDirector(){
   let dVal = document.getElementById("listaMaterialValidadoDirector");
   if(dVal) dVal.innerHTML = val.length ? val.map(function(o){
     let m = o.m;
-    return '<div class="row" style="align-items:center;margin-top:6px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:8px"><span style="flex:1"><b>' + esc(m.articulo||"") + '</b> × ' + esc(String(m.cantidad||"")) + ' &nbsp;·&nbsp; ' + esc(m.tipo||"Material") + (m.pc ? ' &nbsp;·&nbsp; ' + esc(m.pc) : '') + '<br><small>📅 ' + esc(formatoFechaMat(m.fecha)) + ' &nbsp;|&nbsp; 🏫 ' + esc(m.taller||"") + ' &nbsp;|&nbsp; 💲 $' + (parseFloat(m.costo||0)||0).toFixed(2) + ' &nbsp;|&nbsp; 👤 ' + esc(m.reportadoPor||"") + (m.nota ? ' &nbsp;|&nbsp; 📝 ' + esc(m.nota) : '') + '</small><br><small>✅ Validado por: ' + esc(m.validadoPor||"Director") + (m.validadoFecha ? ' &nbsp;|&nbsp; 📅 ' + esc(m.validadoFecha) : '') + '</small></span></div>';
+    return '<div class="row" style="align-items:center;margin-top:6px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:8px"><span style="flex:1"><b>' + esc(m.articulo||"") + '</b> × ' + esc(String(m.cantidad||"")) + ' &nbsp;·&nbsp; ' + esc(m.tipo||"Material") + (m.pc ? ' &nbsp;·&nbsp; ' + esc(m.pc) : '') + '<br><small>📅 ' + esc(formatoFechaMat(m.fecha)) + ' &nbsp;|&nbsp; 🏫 ' + esc(m.taller||"") + ' &nbsp;|&nbsp; 💲 $' + (parseFloat(m.costo||0)||0).toFixed(2) + ' &nbsp;|&nbsp; 👤 ' + esc(m.reportadoPor||"") + (m.nota ? ' &nbsp;|&nbsp; 📝 ' + esc(m.nota) : '') + '</small><br><small>✅ Validado por: ' + esc(m.validadoPor||"Director") + (m.origen === "director" ? ' &nbsp;|&nbsp; 👔 Reportado por el Director' : '') + (m.validadoFecha ? ' &nbsp;|&nbsp; 📅 ' + esc(m.validadoFecha) : '') + '</small></span></div>';
   }).join("") : '<p><small>Aún no hay material validado.</small></p>';
   let dInv = document.getElementById("inventarioDirector");
   if(dInv){
@@ -2154,6 +2296,71 @@ function restablecerPassEncargado(i){
   });
 }
 
+function mostrarSeccionDirector(sec){
+    var secs = ["resumen","material","talleres","inventario","reportar"];
+    secs.forEach(function(k){
+      var el = document.getElementById("secDir" + k.charAt(0).toUpperCase() + k.slice(1));
+      if(el) el.style.display = (k === sec) ? "block" : "none";
+      var btn = document.getElementById("btnDir" + k.charAt(0).toUpperCase() + k.slice(1));
+      if(btn) btn.className = (k === sec) ? "b1" : "b2";
+    });
+    window._seccionDirector = sec;
+  }
+  function verTalleresDirector(){ mostrarSeccionDirector("talleres"); }
+  function haceDias(fechaStr){
+    if(!fechaStr) return null;
+    let parte = String(fechaStr).split(",")[0].trim();
+    let p = parte.split("/");
+    if(p.length !== 3) return null;
+    let d = parseInt(p[0],10), m = parseInt(p[1],10), y = parseInt(p[2],10);
+    if(isNaN(d) || isNaN(m) || isNaN(y)) return null;
+    if(y < 100) y += 2000;
+    let f = new Date(y, m-1, d);
+    if(isNaN(f.getTime())) return null;
+    let hoy = new Date(); hoy.setHours(0,0,0,0);
+    let dif = Math.round((hoy - f) / 86400000);
+    return dif < 0 ? 0 : dif;
+  }
+function guardarMaterialDirector(){
+    if(!puedeValidarMaterial()){ alert("Solo el Director puede reportar material adquirido."); return; }
+    let fecha = (document.getElementById("dirMatFecha").value || "");
+    let categoria = (document.getElementById("dirMatCategoria").value || "Otros");
+    let articulo = (document.getElementById("dirMatArticulo").value || "").trim();
+    let cantidad = parseInt(document.getElementById("dirMatCantidad").value || "1", 10);
+    let ubicacion = (document.getElementById("dirMatUbicacion").value || "Toda la escuela");
+    let costo = parseFloat(document.getElementById("dirMatCosto").value || "0");
+    let nota = (document.getElementById("dirMatNota").value || "").trim();
+    if(!fecha){ alert("Elige la fecha."); return; }
+    if(!articulo){ alert("Escribe el artículo."); return; }
+    if(!cantidad || cantidad < 1){ alert("La cantidad debe ser al menos 1."); return; }
+    if(isNaN(costo) || costo < 0) costo = 0;
+    if(!Array.isArray(state.materialAdquirido)) state.materialAdquirido = [];
+    state.materialAdquirido.push({fecha:fecha, articulo:articulo, cantidad:cantidad, taller:ubicacion, tipo:categoria, pc:"", costo:costo, nota:nota, reportadoPor: nombreUsuarioActual(), agregado:Date.now(), estado:"validado", validadoPor: nombreUsuarioActual(), validadoFecha: new Date().toLocaleString(), origen:"director"});
+    document.getElementById("dirMatArticulo").value = "";
+    document.getElementById("dirMatCantidad").value = "1";
+    document.getElementById("dirMatCosto").value = "";
+    document.getElementById("dirMatNota").value = "";
+    save(); tursoGuardar(); renderMaterial(); renderDirector();
+    alert("✅ Material registrado y validado: " + articulo + " × " + cantidad + " (" + categoria + ", " + ubicacion + ").");
+  }
+  function validarTodoMaterial(){
+    if(!puedeValidarMaterial()){ alert("Solo el Director puede validar material adquirido."); return; }
+    if(!Array.isArray(state.materialAdquirido)) state.materialAdquirido = [];
+    let pend = state.materialAdquirido.filter(function(m){ return m && m.estado !== "validado"; });
+    if(!pend.length){ alert("No hay material pendiente de autorizar."); return; }
+    preguntar("¿Autorizar y validar los " + pend.length + " registros pendientes de material?\n\nQuedarán validados a tu nombre.", function(si){
+      if(!si) return;
+      let n = 0, total = 0;
+      state.materialAdquirido.forEach(function(m){
+        if(m && m.estado !== "validado"){
+          m.estado = "validado"; m.validadoPor = nombreUsuarioActual(); m.validadoFecha = new Date().toLocaleString(); n++;
+          let c = parseFloat(m.costo||0); if(!isNaN(c)) total += c;
+        }
+      });
+      save(); tursoGuardar(); renderMaterial(); renderDirector();
+      alert("✅ " + n + " registro(s) validados por $" + total.toFixed(2) + ".");
+    });
+  }
 function validarMaterial(i){
   if(!puedeValidarMaterial()){ alert("Solo el Director puede validar material adquirido."); return; }
   let m = (state.materialAdquirido||[])[i]; if(!m) return;
@@ -2485,7 +2692,7 @@ function renderMaterial(){
     let m = o.m;
     let ckMat = claveRegistro("Material", "", m);
     let chkMat = window._esPrincipal ? '<input type="checkbox" ' + ((window._selBorrar||{})[ckMat] ? 'checked' : '') + ' onchange="toggleSelBorrarIdx(\'Material\', ' + oi + ', this.checked)" style="margin-right:8px">' : '';
-    return '<div class="row" style="align-items:center;margin-top:6px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:8px">'+chkMat+'<span style="flex:1"><b>' + esc(m.articulo||"") + '</b> × ' + esc(String(m.cantidad||"")) + ' &nbsp;·&nbsp; ' + esc(m.tipo||"Material") + (m.pc ? ' &nbsp;·&nbsp; ' + esc(m.pc) : '') + '<br><small>📅 ' + esc(formatoFechaMat(m.fecha)) + ' &nbsp;|&nbsp; 🏫 ' + esc(m.taller||"") + ' &nbsp;|&nbsp; 💲 $' + (parseFloat(m.costo||0)||0).toFixed(2) + ' &nbsp;|&nbsp; 👤 ' + esc(m.reportadoPor||"") + (m.nota ? ' &nbsp;|&nbsp; 📝 ' + esc(m.nota) : '') + '</small><br><small>' + (m.estado==="validado" ? '✅ Validado por: ' + esc(m.validadoPor||"Director") : '⏳ Pendiente de validación por el Director') + '</small></span>' + (puedeValidarMaterial() && m.estado!=="validado" ? '<button class="b4" onclick="validarMaterial(' + o.i + ')">✅ Validar</button>' : '') + (window._esPrincipal ? '<button class="b2" onclick="eliminarMaterial(' + o.i + ')">🗑 Borrar</button>' : '') + '</div>';
+    return '<div class="row" style="align-items:center;margin-top:6px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:8px">'+chkMat+'<span style="flex:1"><b>' + esc(m.articulo||"") + '</b> × ' + esc(String(m.cantidad||"")) + ' &nbsp;·&nbsp; ' + esc(m.tipo||"Material") + (m.pc ? ' &nbsp;·&nbsp; ' + esc(m.pc) : '') + '<br><small>📅 ' + esc(formatoFechaMat(m.fecha)) + ' &nbsp;|&nbsp; 🏫 ' + esc(m.taller||"") + ' &nbsp;|&nbsp; 💲 $' + (parseFloat(m.costo||0)||0).toFixed(2) + ' &nbsp;|&nbsp; 👤 ' + esc(m.reportadoPor||"") + (m.nota ? ' &nbsp;|&nbsp; 📝 ' + esc(m.nota) : '') + '</small><br><small>' + (m.estado==="validado" ? '✅ Validado por: ' + esc(m.validadoPor||"Director") + (m.origen === "director" ? ' &nbsp;|&nbsp; 👔 Reportado por el Director' : '') : '⏳ Pendiente de validación por el Director') + '</small></span>' + (puedeValidarMaterial() && m.estado!=="validado" ? '<button class="b4" onclick="validarMaterial(' + o.i + ')">✅ Validar</button>' : '') + (window._esPrincipal ? '<button class="b2" onclick="eliminarMaterial(' + o.i + ')">🗑 Borrar</button>' : '') + '</div>';
   }).join("");
 }
 function agregarMaterial(){
@@ -2506,7 +2713,7 @@ function agregarMaterial(){
   if(rU === "jefe_mobiliario" && tipo !== "Mobiliario"){ alert("El Jefe de Mobiliario solo puede registrar mobiliario."); return; }
   if(rU === "soporte" && tipo !== "Equipo de cómputo"){ alert("Soporte Técnico solo puede registrar equipo de cómputo y refacciones."); return; }
   if(!Array.isArray(state.materialAdquirido)) state.materialAdquirido = [];
-  state.materialAdquirido.push({fecha:fecha, articulo:articulo, cantidad:cantidad, taller:taller, tipo:tipo, pc:pc, costo:costo, nota:nota, reportadoPor: nombreUsuarioActual(), estado:"pendiente", validadoPor:"", registrado:new Date().toLocaleString()});
+  state.materialAdquirido.push({fecha:fecha, articulo:articulo, cantidad:cantidad, taller:taller, tipo:tipo, pc:pc, costo:costo, nota:nota, reportadoPor: nombreUsuarioActual(), agregado:Date.now(), estado:"pendiente", validadoPor:"", registrado:new Date().toLocaleString()});
   document.getElementById("matArticulo").value = ""; document.getElementById("matCantidad").value = "1"; document.getElementById("matCosto").value = ""; document.getElementById("matNota").value = ""; document.getElementById("matPC").value = "";
   save(); tursoGuardar(); renderMaterial();
   alert("Material registrado. Queda pendiente de validación por el Director.");
@@ -2549,11 +2756,12 @@ if(tursoActivo){ sincronizar(); }
 document.addEventListener("click", function(e){
   if(!window._soloVer && !window._verSolo) return;
   if(e.target && e.target.closest && e.target.closest("#modalCambioPass, #modalAviso, #modalConfirm, #modalPrompt")) return;
+  if(e.target && e.target.closest && e.target.closest("#formMaterialDirector")) return;
   let t = (e.target && e.target.closest) ? e.target.closest("button, a, input, select, textarea, [onclick]") : null;
   if(!t) return;
   if(t.classList && t.classList.contains("tab")) return;
   let oc = (t.getAttribute && t.getAttribute("onclick")) || "";
-  let permitidos = ["salirRol(", "cambiarMiPass(", "cancelarCambioPass(", "confirmarCambioPass(", "mostrarPagina(", "validarMaterial(", "voltearPC(", "verCambiosInventario(", "aplicarChip(", "cambioFechaManual(", "filtrarDiaHorario(", "toggleHorario(", "exportarHistorialExcel(", "verPcsUsadas(", "cerrarPcsUsadas(", "cerrarFalla(", "cerrarReparar(", "cerrarInternet(", "cerrarInternetSol(", "cerrarLimpieza(", "cerrarLimpiezaHecho(", "cerrarInvCambios(", "cerrarInventario(", "cerrarAviso(", "responderConfirm(", "responderPrompt("];
+  let permitidos = ["salirRol(", "cambiarMiPass(", "cancelarCambioPass(", "confirmarCambioPass(", "mostrarPagina(", "validarMaterial(", "voltearPC(", "verCambiosInventario(", "aplicarChip(", "cambioFechaManual(", "filtrarDiaHorario(", "toggleHorario(", "exportarHistorialExcel(", "verPcsUsadas(", "cerrarPcsUsadas(", "cerrarFalla(", "cerrarReparar(", "cerrarInternet(", "cerrarInternetSol(", "cerrarLimpieza(", "cerrarLimpiezaHecho(", "cerrarInvCambios(", "cerrarInventario(", "cerrarAviso(", "responderConfirm(", "responderPrompt(", "actualizarDesdeTurso(", "exportarExpedienteDirector(", "exportarMaterialExcel(", "exportarInventarioTodos(", "validarTodoMaterial(", "mostrarSeccionDirector(", "verTalleresDirector(", "guardarMaterialDirector("];
   for(let i=0;i<permitidos.length;i++){ if(oc.indexOf(permitidos[i])===0) return; }
   e.preventDefault(); e.stopPropagation();
   if(window._verSolo) alert("Estás en modo solo ver. No puedes hacer cambios.");
@@ -2562,7 +2770,7 @@ document.addEventListener("click", function(e){
 document.addEventListener("keydown", function(e){
   if(!window._soloVer && !window._verSolo) return;
   let tg = e.target;
-  if(tg && tg.closest && tg.closest("#modalCambioPass, #modalAviso, #modalConfirm, #modalPrompt")) return;
+  if(tg && tg.closest && tg.closest("#modalCambioPass, #modalAviso, #modalConfirm, #modalPrompt, #formMaterialDirector")) return;
   if(tg && /INPUT|TEXTAREA|SELECT/.test(tg.tagName)) e.preventDefault();
 }, true);
 

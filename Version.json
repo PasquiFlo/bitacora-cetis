@@ -1,4 +1,4 @@
 {
-  "version": 57.7,
-  "nota": "Bitácora CETIS 50 - versión web actual (57.7). Corrige que al cambiar de acceso el panel del Director se quedaba abierto para otros roles."
+  "version": 58,
+  "nota": "Bitácora CETIS 50 - versión web actual (58). El Director ahora puede reportar material adquirido en su propia sección: Talleres, Mobiliario, Salones, Pintura, Equipo de cómputo, Limpieza, Papelería, Deportes, Herramientas, Jardinería, Seguridad, Instalaciones, Otros. Lo que registra queda validado de inmediato."
 }
