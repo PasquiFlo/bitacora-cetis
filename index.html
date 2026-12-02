@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bitácora CETIS No. 050 - Versión 57.1</title>
+<title>Bitácora CETIS No. 050 - Versión 57.6</title>
 <style>body{font-family:Arial,sans-serif;margin:0;background:#f3f6fb;color:#1a2333}
 body.portada-activa{overflow:hidden}header{background:#0b3d91;color:#fff;padding:18px;text-align:center}header h1{margin:0;font-size:22px}header p{margin:4px 0}.badge{background:#16a34a;color:#fff;display:inline-block;padding:6px 12px;border-radius:20px;font-weight:bold}.wrap{max-width:1100px;margin:auto;padding:14px}.tabs{display:flex;flex-wrap:wrap;gap:8px}.tab{border:1px solid #cbd5e1;background:#fff;padding:9px 12px;border-radius:10px;cursor:pointer}.tab.active{background:#0b3d91;color:#fff}.card{background:#fff;border-radius:14px;padding:14px;margin-top:12px;box-shadow:0 2px 10px rgba(0,0,0,.06)}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.pc{border:2px solid #e2e8f0;border-radius:12px;padding:10px;text-align:center}
 .pc .pc-back{display:none}
@@ -16,12 +16,14 @@ body.portada-activa{overflow:hidden}header{background:#0b3d91;color:#fff;padding
 
 .btnRegresar{font-size:15px;padding:10px 18px}
 </style></head>
-<body class="portada-activa"><header><h1>CETIS No. 050 - Mariano Matamoros y Guridi</h1><p>Bitácora de Laboratorios / Talleres</p><span class="badge">VERSIÓN 57.1 - BUENA</span></header>
+<body class="portada-activa"><header><h1>CETIS No. 050 - Mariano Matamoros y Guridi</h1><p>Bitácora de Laboratorios / Talleres</p><span class="badge">VERSIÓN 57.6 - BUENA</span></header>
 <div id="portada" style="position:fixed;inset:0;background:#0b3d91;z-index:9999;overflow:auto;padding:18px 14px 30px;box-sizing:border-box">
 <div style="max-width:760px;margin:0 auto;text-align:center;color:#fff">
 <p style="font-size:14px;letter-spacing:2px;margin:6px 0 0">CETIS No. 050 - MARIANO MATAMOROS Y GURIDI</p>
 <h1 style="font-size:30px;margin:8px 0 4px">Bitácora de Laboratorios</h1>
 <p style="opacity:.9;margin:0 0 18px">Talleres de Programación, Redes, Soporte y TICS - Turno Matutino y Vespertino</p>
+<div style="margin:0 0 14px"><button id="btnActualizarPlataforma" onclick="actualizarPlataforma()" style="background:#fff;color:#0b3d91;border:none;border-radius:999px;padding:10px 18px;font-weight:bold;font-size:15px;cursor:pointer">🔄 Actualizar plataforma</button><p style="margin:6px 0 0;font-size:12px;opacity:.85"><small id="textoVersionPortada">Versión 57.6 - BUENA</small>
+<script>if(window.bitacoraApp && window.bitacoraApp.esExe){ var _b=document.getElementById("btnActualizarPlataforma"); if(_b) _b.textContent="🔄 Buscar actualizaciones"; }</script></p></div>
 <div id="alertasPortada" style="text-align:left"></div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:left">
 <div style="background:#fff;color:#1a2333;border-radius:16px;padding:18px">
@@ -112,6 +114,30 @@ body.portada-activa{overflow:hidden}header{background:#0b3d91;color:#fff;padding
 <div id="pagina-usuarios" class="vistaPagina" style="display:none">
 <div style="display:flex;gap:10px;align-items:center;margin:6px 0 12px"><button class="b2 btnRegresar" onclick="mostrarPagina('inicio')">⬅ Regresar</button><h2 style="margin:0">👥 Directivos y apoyo</h2></div>
 <div class="card" id="cardUsuarios"><h3>👥 Directivos y apoyo</h3><p><small>Solo el administrador principal puede dar de alta, restablecer y quitar estas cuentas. Cada persona entra con su nombre y su contraseña personal. La contraseña asignada es temporal: al primer inicio se le pedirá cambiarla.</small></p><div id="listaUsuarios"></div><div id="formNuevoUsuario" style="margin-top:10px"><h4>Dar de alta</h4><div class="row"><input id="nuevoUsuarioNombre" placeholder="Nombre de la persona"><select id="nuevoUsuarioRol"><option value="director">Director</option><option value="subdirector">Subdirector</option><option value="jefe_sd_tv">Jefe de Servicios Docentes TV</option><option value="jefe_mobiliario">Jefe de Mobiliario</option><option value="soporte">Soporte Técnico</option></select><input id="nuevoUsuarioPass" type="password" placeholder="Contraseña temporal"></div><button class="b4" id="btnCrearUsuario" onclick="crearUsuario()">➕ Dar de alta</button><button class="b2" id="btnCancelarEditarUsuario" style="display:none" onclick="cancelarEditarUsuario()">✖ Cancelar</button></div></div></div>
+<div id="pagina-director" class="vistaPagina" style="display:none">
+<div style="display:flex;gap:10px;align-items:center;margin:6px 0 12px;flex-wrap:wrap">
+<button class="b2" onclick="salirRol()">↩ Cambiar acceso</button>
+<h2 style="margin:0">📊 Panel del Director</h2>
+</div>
+<div class="card">
+<h3>📊 Panel del Director</h3>
+<p><small id="textoRolDirector"></small></p>
+<p><small>Solo reportes y validación. Aquí ves el material por autorizar, lo ya validado y los reportes de los talleres. Para tu rendición de cuentas descarga el expediente completo.</small></p>
+<div class="row" style="gap:10px;flex-wrap:wrap">
+<button class="b1" onclick="actualizarDesdeTurso()">🔄 Actualizar</button>
+<button class="b4" onclick="exportarExpedienteDirector()">📥 Descargar expediente completo</button>
+<button class="b2" onclick="exportarMaterialExcel()">📥 Descargar solo material</button>
+</div>
+<div id="resumenDirector" style="margin-top:12px"></div>
+</div>
+<div class="card"><h3>⏳ Material por autorizar</h3><div id="listaMaterialPendienteDirector"></div></div>
+<div class="card"><h3>✅ Material validado</h3><div id="listaMaterialValidadoDirector"></div></div>
+<div class="card"><h3>🖥️ Inventario de los laboratorios</h3>
+<p><small>Series registradas por PC en cada taller. Solo lectura para el Director.</small></p>
+<div class="row" style="gap:10px;flex-wrap:wrap"><button class="b4" onclick="exportarInventarioTodos()">📥 Descargar inventario completo</button></div>
+<div id="inventarioDirector" style="margin-top:12px"></div></div>
+<div class="card"><h3>📋 Reportes de los talleres</h3><div id="reportesDirector"></div></div>
+</div>
 <div id="pagina-material" class="vistaPagina" style="display:none">
 <div style="display:flex;gap:10px;align-items:center;margin:6px 0 12px"><button class="b2 btnRegresar" onclick="mostrarPagina('inicio')">⬅ Regresar</button><h2 style="margin:0">📦 Material adquirido</h2></div>
 <div class="card" id="cardMaterial"><h3>📦 Material adquirido</h3><p><small>Mobiliario y Soporte reportan el material que cambian. Queda pendiente hasta que el Director lo valide. El Director ve todo; los demás roles no ven esta sección.</small></p>
@@ -353,7 +379,7 @@ body.portada-activa{overflow:hidden}header{background:#0b3d91;color:#fff;padding
 </div>
 </div>
 <script>
-var _VERSION_BITACORA = "57.1";
+var _VERSION_BITACORA = "57.6";
   try{ document.title = "Bitácora CETIS No. 050 - Versión " + _VERSION_BITACORA; }catch(e){}
 let ADMIN_PASS = "Cetis50admin"; // Contraseña inicial del administrador principal (se cambia desde la tarjeta Administradores)
 function esc(v){ return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
@@ -570,6 +596,8 @@ function mostrarPagina(p){
   if(p === "respaldo" && window._rol !== "admin") p = "inicio";
   if(p === "usuarios" && !esPrincipal()) p = "inicio";
   if(p === "material" && !puedeVerMaterial()) p = "inicio";
+  if(p === "director" && rU !== "director") p = "inicio";
+  if(p === "inicio" && rU === "director") p = "director";
   document.querySelectorAll(".vistaPagina").forEach(function(v){ v.style.display = (v.id === "pagina-" + p) ? "block" : "none"; });
   window.scrollTo(0, 0);
 }
@@ -579,7 +607,7 @@ function render(){
   if(!Array.isArray(state.encargados) || !state.encargados.length) state.encargados=encargadosPorDefecto();
   asegurarAdmins();
   if(window._rol === "encargado" && !window._soloVer && window._miTaller) cur = window._miTaller;
-  poblarSelEncargado(); poblarSelAdmin(); poblarSelUsuario(); renderListaEncargados();   if(!Array.isArray(state.materialAdquirido)) state.materialAdquirido = [];   renderMaterial();
+  poblarSelEncargado(); poblarSelAdmin(); poblarSelUsuario(); renderListaEncargados();   if(!Array.isArray(state.materialAdquirido)) state.materialAdquirido = [];   renderMaterial(); renderDirector();
   actualizarAlertasPortada();
   renderTabs();
   let s = state[cur];
@@ -1140,6 +1168,327 @@ function exportarInventario(){
   setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
 }
 
+
+
+function actualizarPlataforma(){
+  let btn = document.getElementById("btnActualizarPlataforma");
+  let txt = document.getElementById("textoVersionPortada");
+  // En el .exe: el boton le pregunta directo al programa (no a la pagina).
+  // El programa revisa GitHub Pages, descarga la version nueva si la hay
+  // y la pagina se recarga sola con lo nuevo.
+  if(window.bitacoraApp && window.bitacoraApp.buscarActualizacion){
+    if(btn){ btn.disabled = true; btn.textContent = "⏳ Buscando actualización…"; }
+    window.bitacoraApp.buscarActualizacion().then(function(r){
+      if(r && r.estado === "actualizado"){
+        if(txt) txt.textContent = "Nueva versión " + r.version + " descargada. Recargando…";
+        setTimeout(function(){ location.reload(); }, 900);
+      } else if(r && r.estado === "sin-internet"){
+        if(btn){ btn.disabled = false; btn.textContent = "🔄 Buscar actualizaciones"; }
+        if(txt) txt.textContent = "Sin conexión. Se abrió la copia guardada.";
+      } else {
+        if(btn){ btn.disabled = false; btn.textContent = "✅ Ya tienes la versión más reciente"; }
+        if(txt) txt.textContent = "Versión " + (window._VERSION_BITACORA || "") + " - BUENA (actualizada)";
+        setTimeout(function(){ if(btn) btn.textContent = "🔄 Buscar actualizaciones"; }, 3000);
+      }
+    }).catch(function(){ if(btn){ btn.disabled = false; btn.textContent = "🔄 Buscar actualizaciones"; } });
+    return;
+  }
+  // .exe viejito (sin buscarActualizacion): la pagina no puede guardar el archivo nuevo,
+  // pero si puede abrir la version en linea, que siempre es la mas nueva.
+  // Al volver a abrir el programa, el .exe ya deja guardada esa version nueva.
+  if(window.bitacoraApp && window.bitacoraApp.esExe && location.protocol === "file:"){
+    if(btn){ btn.disabled = true; btn.textContent = "⏳ Buscando actualización…"; }
+    fetch("https://pasquiflo.github.io/bitacora-cetis/version.json?v=" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(d){
+      let remota = parseFloat(d.version || 0);
+      let actual = parseFloat(window._VERSION_BITACORA || 0);
+      if(remota > actual){
+        if(txt) txt.textContent = "Hay una versión nueva (" + d.version + "). Abriendo la versión en línea…";
+        setTimeout(function(){ location.href = "https://pasquiflo.github.io/bitacora-cetis/index.html?v=" + Date.now(); }, 800);
+      } else {
+        if(btn){ btn.disabled = false; btn.textContent = "✅ Ya tienes la versión más reciente"; }
+        if(txt) txt.textContent = "Versión " + (window._VERSION_BITACORA || "") + " - BUENA (actualizada)";
+        setTimeout(function(){ if(btn){ btn.textContent = "🔄 Buscar actualizaciones"; } }, 3000);
+      }
+    }).catch(function(){ if(btn){ btn.disabled = false; btn.textContent = "🔄 Buscar actualizaciones"; } if(txt) txt.textContent = "Sin conexión. Se abrió la copia guardada."; });
+    return;
+  }
+  if(btn){ btn.disabled = true; btn.textContent = "⏳ Buscando actualización…"; }
+  fetch("version.json?v=" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(d){
+    let remota = parseFloat(d.version || 0);
+    let actual = parseFloat(window._VERSION_BITACORA || 0);
+    if(remota > actual){
+      if(btn) btn.textContent = "⬇ Nueva versión " + d.version + "… actualizando";
+      if(txt) txt.textContent = "Hay una versión nueva (" + d.version + "). Actualizando la plataforma…";
+      setTimeout(function(){ location.href = location.pathname + "?v=" + Date.now(); }, 900);
+    } else {
+      if(btn){ btn.disabled = false; btn.textContent = "✅ Ya tienes la versión más reciente"; }
+      if(txt) txt.textContent = "Versión " + (window._VERSION_BITACORA || "") + " - BUENA (actualizada)";
+      setTimeout(function(){ if(btn){ btn.textContent = "🔄 Actualizar plataforma"; } }, 3000);
+    }
+  }).catch(function(){ location.reload(); });
+}
+
+
+// ===== ACTUALIZACION CON SOLO UN BOTON (57.6) =====
+// Sin instalar ningun .exe nuevo: todo lo hace la pagina.
+// - La pagina pregunta en GitHub Pages si hay version nueva (por internet).
+// - Si la hay, avisa con una franja y SOLO se actualiza cuando pulsan "Actualizar ahora".
+// - Ya no hay actualizacion obligatoria, ni cada 30 minutos, ni a las 2 AM.
+// - En el .exe viejito, "Actualizar ahora" abre la version en linea (siempre la mas nueva);
+//   al volver a abrir el programa, el .exe guarda esa version nueva en la computadora.
+// - En la web, "Actualizar ahora" recarga con la version nueva.
+// - En el .exe nuevo (si alguna maquina ya lo tiene), el boton descarga y recarga como antes.
+function versionEnLinea(){
+  // En la web, version.json esta junto a la pagina; en el .exe viejito hay que pedirlo por su direccion completa.
+  if(location.protocol === "file:") return "https://pasquiflo.github.io/bitacora-cetis/version.json?v=" + Date.now();
+  return "version.json?v=" + Date.now();
+}
+function esModoPrueba(){ return (window._VERSION_BITACORA || "").indexOf("PRUEBA") >= 0; }
+function mostrarBannerActualizacion(version){
+  if(document.getElementById("bannerActualizacion")) return;
+  let d = document.createElement("div");
+  d.id = "bannerActualizacion";
+  d.style.cssText = "position:fixed;left:0;right:0;top:0;z-index:100000;background:#1d4ed8;color:#fff;text-align:center;padding:12px 10px;font-weight:bold;box-shadow:0 2px 10px rgba(0,0,0,.3)";
+  d.innerHTML = '⬇ Hay una versión nueva (' + version + '). <button onclick="aplicarActualizacionBoton()" style="background:#fff;color:#1d4ed8;border:none;border-radius:999px;padding:6px 14px;font-weight:bold;cursor:pointer;margin-left:8px">Actualizar ahora</button> <button onclick="cerrarBannerActualizacion()" style="background:transparent;color:#fff;border:1px solid #fff;border-radius:999px;padding:6px 12px;font-weight:bold;cursor:pointer;margin-left:6px">Después</button>';
+  document.body.appendChild(d);
+}
+function cerrarBannerActualizacion(){ let b=document.getElementById("bannerActualizacion"); if(b) b.remove(); }
+function aplicarActualizacionBoton(){
+  if(esModoPrueba()) return;
+  // .exe nuevo: descarga y recarga.
+  if(window.bitacoraApp && window.bitacoraApp.buscarActualizacion){
+    window.bitacoraApp.buscarActualizacion().then(function(r){
+      if(r && r.estado === "actualizado") location.reload();
+    }).catch(function(){});
+    return;
+  }
+  // .exe viejito (pagina local): abrir la version en linea, que siempre es la mas nueva.
+  if(location.protocol === "file:"){ location.href = "https://pasquiflo.github.io/bitacora-cetis/index.html?v=" + Date.now(); return; }
+  // Web: recargar con la version nueva.
+  location.href = location.pathname + "?v=" + Date.now();
+}
+function revisarVersionAviso(){
+  if(esModoPrueba()) return;
+  if(window.bitacoraApp && window.bitacoraApp.buscarActualizacion){
+    window.bitacoraApp.buscarActualizacion().then(function(r){
+      if(r && r.estado === "actualizado") mostrarBannerActualizacion(r.version);
+    }).catch(function(){});
+    return;
+  }
+  fetch(versionEnLinea(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(d){
+    let remota = parseFloat(d.version || 0);
+    let actual = parseFloat(window._VERSION_BITACORA || 0);
+    if(remota > actual) mostrarBannerActualizacion(d.version);
+  }).catch(function(){});
+}
+// Solo un chequeo al abrir, para avisar. La actualizacion solo pasa si pulsan el boton.
+setTimeout(revisarVersionAviso, 10000);
+
+function renderDirector(){
+  let dRes = document.getElementById("resumenDirector"); if(!dRes) return;
+  let txtRol = document.getElementById("textoRolDirector"); if(txtRol) txtRol.textContent = "Entraste como: " + nombreUsuarioActual();
+  if(!Array.isArray(state.materialAdquirido)) state.materialAdquirido = [];
+  let lista = state.materialAdquirido;
+  let pend = [], val = [];
+  lista.forEach(function(m, i){ if(m && m.estado === "validado") val.push({m:m, i:i}); else if(m) pend.push({m:m, i:i}); });
+  let totalVal = 0, totalPend = 0;
+  val.forEach(function(o){ let c = parseFloat(o.m.costo||0); if(!isNaN(c)) totalVal += c; });
+  pend.forEach(function(o){ let c = parseFloat(o.m.costo||0); if(!isNaN(c)) totalPend += c; });
+  let fallasPend = [], interPend = [], limpPend = [], repHist = [], interHist = [], limpHist = [], invHist = [], nClases = 0;
+  talleres.forEach(function(tn){
+    let st = state[tn] || {};
+    Object.keys(st.fallas || {}).forEach(function(pc){ fallasPend.push({taller:tn, pc:pc, falla:st.fallas[pc]}); });
+    if(st.internet && st.internet.activa) interPend.push({taller:tn, falla:st.internet.falla, reportada:st.internet.reportada});
+    if(st.limpieza && st.limpieza.activa) limpPend.push({taller:tn, motivo:st.limpieza.motivo, reportada:st.limpieza.reportada});
+    (st.reparaciones || []).forEach(function(r){ repHist.push({taller:tn, pc:r.pc, falla:r.falla, solucion:r.solucion, fecha:r.solucionada}); });
+    (st.internetHist || []).forEach(function(x){ interHist.push({taller:tn, falla:x.falla, reportada:x.reportada, solucion:(x.solucion||"") + " - " + (x.solucionada||"")}); });
+    (st.limpiezaHist || []).forEach(function(x){ limpHist.push({taller:tn, motivo:x.motivo, reportada:x.reportada, hecho:(x.hecho||"") + " - " + (x.realizada||"")}); });
+    (st.invCambios || []).forEach(function(x){ invHist.push({taller:tn, pc:x.pc, campo:x.campo, anterior:x.anterior, nuevo:x.nuevo, fecha:x.fecha}); });
+    nClases += (st.log || []).length;
+  });
+  function porFechaDesc(a, b){ return String(b.fecha || b.reportada || "").localeCompare(String(a.fecha || a.reportada || "")); }
+  repHist.sort(porFechaDesc); interHist.sort(porFechaDesc); limpHist.sort(porFechaDesc); invHist.sort(porFechaDesc);
+  dRes.innerHTML = '<p><b>📦 Material por autorizar: ' + pend.length + ' ($' + totalPend.toFixed(2) + ') &nbsp;|&nbsp; ✅ Validado: ' + val.length + ' ($' + totalVal.toFixed(2) + ')</b><br><small>🛠️ Fallas pendientes: ' + fallasPend.length + ' &nbsp;|&nbsp; 🌐 Internet pendiente: ' + interPend.length + ' &nbsp;|&nbsp; 🧹 Limpiezas pendientes: ' + limpPend.length + ' &nbsp;|&nbsp; 📅 Clases registradas: ' + nClases + '</small></p>';
+  let dPend = document.getElementById("listaMaterialPendienteDirector");
+  if(dPend) dPend.innerHTML = pend.length ? pend.map(function(o){
+    let m = o.m;
+    return '<div class="row" style="align-items:center;margin-top:6px;background:#fffbeb;border:1px solid #f59e0b;border-radius:10px;padding:8px"><span style="flex:1"><b>' + esc(m.articulo||"") + '</b> × ' + esc(String(m.cantidad||"")) + ' &nbsp;·&nbsp; ' + esc(m.tipo||"Material") + (m.pc ? ' &nbsp;·&nbsp; ' + esc(m.pc) : '') + '<br><small>📅 ' + esc(formatoFechaMat(m.fecha)) + ' &nbsp;|&nbsp; 🏫 ' + esc(m.taller||"") + ' &nbsp;|&nbsp; 💲 $' + (parseFloat(m.costo||0)||0).toFixed(2) + ' &nbsp;|&nbsp; 👤 ' + esc(m.reportadoPor||"") + (m.nota ? ' &nbsp;|&nbsp; 📝 ' + esc(m.nota) : '') + '</small></span><button class="b4" onclick="validarMaterial(' + o.i + ')">✅ Autorizar y validar</button></div>';
+  }).join("") : '<p><small>No hay material pendiente de autorizar.</small></p>';
+  let dVal = document.getElementById("listaMaterialValidadoDirector");
+  if(dVal) dVal.innerHTML = val.length ? val.map(function(o){
+    let m = o.m;
+    return '<div class="row" style="align-items:center;margin-top:6px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:8px"><span style="flex:1"><b>' + esc(m.articulo||"") + '</b> × ' + esc(String(m.cantidad||"")) + ' &nbsp;·&nbsp; ' + esc(m.tipo||"Material") + (m.pc ? ' &nbsp;·&nbsp; ' + esc(m.pc) : '') + '<br><small>📅 ' + esc(formatoFechaMat(m.fecha)) + ' &nbsp;|&nbsp; 🏫 ' + esc(m.taller||"") + ' &nbsp;|&nbsp; 💲 $' + (parseFloat(m.costo||0)||0).toFixed(2) + ' &nbsp;|&nbsp; 👤 ' + esc(m.reportadoPor||"") + (m.nota ? ' &nbsp;|&nbsp; 📝 ' + esc(m.nota) : '') + '</small><br><small>✅ Validado por: ' + esc(m.validadoPor||"Director") + (m.validadoFecha ? ' &nbsp;|&nbsp; 📅 ' + esc(m.validadoFecha) : '') + '</small></span></div>';
+  }).join("") : '<p><small>Aún no hay material validado.</small></p>';
+  let dInv = document.getElementById("inventarioDirector");
+  if(dInv){
+    let hInv = '', totPCs = 0, totConSerie = 0;
+    talleres.forEach(function(tn){
+      let st = state[tn] || {};
+      let inv = st.inventario || {};
+      let n = st.pcs || 0; totPCs += n;
+      let conSerie = 0, enMant = 0, filas = '';
+      for(let i=1;i<=n;i++){
+        let id = "PC-" + String(i).padStart(2,"0");
+        let r = inv[id] || {};
+        if(r.cpu || r.teclado || r.raton || r.monitor) conSerie++;
+        let est = (st.m||{})[id] || "Libre";
+        if(est === "Mantenimiento") enMant++;
+        filas += '<tr><td>'+esc(id)+'</td><td>'+esc(est)+'</td><td>'+esc(r.cpu||"—")+'</td><td>'+esc(r.teclado||"—")+'</td><td>'+esc(r.raton||"—")+'</td><td>'+esc(r.monitor||"—")+'</td></tr>';
+      }
+      totConSerie += conSerie;
+      hInv += '<details style="margin-top:10px;border:1px solid #e2e8f0;border-radius:10px;padding:8px"><summary style="cursor:pointer"><b>'+esc(tn)+'</b> — '+n+' PCs &nbsp;|&nbsp; ✅ con serie: '+conSerie+' &nbsp;|&nbsp; 🛠️ en mantenimiento: '+enMant+'</summary><div style="overflow-x:auto;margin-top:8px"><table border="1" style="border-collapse:collapse;width:100%;font-size:13px"><tr><th>PC</th><th>Estado</th><th>Serie CPU</th><th>Serie Teclado</th><th>Serie Ratón</th><th>Serie Monitor</th></tr>'+filas+'</table></div></details>';
+    });
+    dInv.innerHTML = '<p><b>Total: ' + totPCs + ' PCs en ' + talleres.length + ' talleres &nbsp;|&nbsp; ✅ con al menos una serie registrada: ' + totConSerie + '</b></p>' + hInv;
+  }
+  let dRep = document.getElementById("reportesDirector");
+  if(dRep){
+    let h = '';
+    h += '<h4>🛠️ Fallas pendientes (' + fallasPend.length + ')</h4>';
+    h += fallasPend.length ? '<ul>' + fallasPend.map(function(x){ return '<li><b>' + esc(x.taller) + ' — ' + esc(x.pc) + '</b>: ' + esc(x.falla||"") + '</li>'; }).join("") + '</ul>' : '<p><small>Sin fallas pendientes.</small></p>';
+    h += '<h4>🌐 Internet pendiente (' + interPend.length + ')</h4>';
+    h += interPend.length ? '<ul>' + interPend.map(function(x){ return '<li><b>' + esc(x.taller) + '</b>: ' + esc(x.falla||"") + ' <small>(' + esc(x.reportada||"") + ')</small></li>'; }).join("") + '</ul>' : '<p><small>Sin fallas de internet pendientes.</small></p>';
+    h += '<h4>🧹 Limpiezas pendientes (' + limpPend.length + ')</h4>';
+    h += limpPend.length ? '<ul>' + limpPend.map(function(x){ return '<li><b>' + esc(x.taller) + '</b>: ' + esc(x.motivo||"") + ' <small>(' + esc(x.reportada||"") + ')</small></li>'; }).join("") + '</ul>' : '<p><small>Sin limpiezas pendientes.</small></p>';
+    h += '<h4>🛠️ Últimas reparaciones</h4>';
+    h += repHist.length ? '<ul>' + repHist.slice(0,10).map(function(x){ return '<li><b>' + esc(x.taller) + ' — ' + esc(x.pc||"") + '</b>: ' + esc(x.falla||"") + ' → ' + esc(x.solucion||"") + ' <small>(' + esc(x.fecha||"") + ')</small></li>'; }).join("") + '</ul>' : '<p><small>Sin reparaciones registradas.</small></p>';
+    h += '<h4>🌐 Últimos reportes de internet</h4>';
+    h += interHist.length ? '<ul>' + interHist.slice(0,10).map(function(x){ return '<li><b>' + esc(x.taller) + '</b>: ' + esc(x.falla||"") + ' → ' + esc(x.solucion||"") + '</li>'; }).join("") + '</ul>' : '<p><small>Sin reportes de internet.</small></p>';
+    h += '<h4>🧹 Últimas limpiezas</h4>';
+    h += limpHist.length ? '<ul>' + limpHist.slice(0,10).map(function(x){ return '<li><b>' + esc(x.taller) + '</b>: ' + esc(x.motivo||"") + ' → ' + esc(x.hecho||"") + '</li>'; }).join("") + '</ul>' : '<p><small>Sin limpiezas registradas.</small></p>';
+    h += '<h4>🔢 Últimos cambios de inventario</h4>';
+    h += invHist.length ? '<ul>' + invHist.slice(0,10).map(function(x){ return '<li><b>' + esc(x.taller) + ' — ' + esc(x.pc||"") + '</b>: ' + esc(x.campo||"") + ' ' + esc(x.anterior||"") + ' → ' + esc(x.nuevo||"") + ' <small>(' + esc(x.fecha||"") + ')</small></li>'; }).join("") + '</ul>' : '<p><small>Sin cambios de inventario.</small></p>';
+    h += '<p><small>En el expediente descargado vienen todos los registros completos.</small></p>';
+    dRep.innerHTML = h;
+  }
+}
+function tablaMaterialExpediente(e2){
+  let lista = (state.materialAdquirido || []).slice().sort(function(a,b){ return String(b.fecha||"").localeCompare(String(a.fecha||"")); });
+  let h = "<tr><th colspan=\"9\">Material adquirido</th></tr><tr><th>Fecha</th><th>Artículo</th><th>Cantidad</th><th>Tipo</th><th>Taller</th><th>PC</th><th>Costo</th><th>Reportado por</th><th>Estado / Validación</th></tr>";
+  if(!lista.length) h += "<tr><td colspan=\"9\">Sin material registrado</td></tr>";
+  lista.forEach(function(m){
+    let estado = m.estado === "validado" ? "✅ Validado por " + (m.validadoPor||"Director") + (m.validadoFecha ? " el " + m.validadoFecha : "") : "⏳ Pendiente de validación";
+    h += "<tr><td>"+e2(formatoFechaMat(m.fecha))+"</td><td>"+e2(m.articulo)+"</td><td>"+e2(m.cantidad)+"</td><td>"+e2(m.tipo)+"</td><td>"+e2(m.taller)+"</td><td>"+e2(m.pc||"")+"</td><td>"+e2((parseFloat(m.costo||0)||0).toFixed(2))+"</td><td>"+e2(m.reportadoPor||"")+"</td><td>"+e2(estado + (m.nota ? " | Nota: " + m.nota : ""))+"</td></tr>";
+  });
+  return h;
+}
+function exportarMaterialExcel(){
+  if(!(rolUsuario() === "director" || esPrincipal())){ alert("Solo el Director o el administrador principal puede descargar el material."); return; }
+  function e2(v){ return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  let hoy = new Date().toLocaleString();
+  let h0 = "<tr><th colspan=\"9\">Material adquirido - Bitácora CETIS No. 050</th></tr><tr><td colspan=\"9\">Generado: " + e2(hoy) + " &nbsp;|&nbsp; Por: " + e2(nombreUsuarioActual()) + "</td></tr>";
+  let html = "<html xmlns:o=\"urn:schemas-microsoft-com:office:office\" xmlns:x=\"urn:schemas-microsoft-com:office:excel\"><head><meta charset=\"utf-8\"></head><body><table border=\"1\">" + h0 + "</table><br><table border=\"1\">" + tablaMaterialExpediente(e2) + "</table></body></html>";
+  let blob = new Blob(["﻿"+html], {type:"application/vnd.ms-excel"});
+  let a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "Material_Adquirido_CETIS50_" + hoy.replace(/[/,: ]/g,"-") + ".xls";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+}
+function exportarExpedienteDirector(){
+  if(!(rolUsuario() === "director" || esPrincipal())){ alert("Solo el Director o el administrador principal puede descargar el expediente."); return; }
+  function e2(v){ return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  let hoy = new Date().toLocaleString();
+  let lista = state.materialAdquirido || [];
+  let nPend = contarMaterialPendiente();
+  let nVal = lista.filter(function(m){ return m && m.estado === "validado"; }).length;
+  let totVal = 0, totPend = 0;
+  lista.forEach(function(m){ let c = parseFloat(m.costo||0); if(isNaN(c)) return; if(m.estado === "validado") totVal += c; else totPend += c; });
+  let h0 = "<tr><th colspan=\"9\">EXPEDIENTE - Bitácora CETIS No. 050 - Rendición de cuentas</th></tr><tr><td colspan=\"9\">Generado: " + e2(hoy) + " &nbsp;|&nbsp; Por: " + e2(nombreUsuarioActual()) + "</td></tr><tr><td colspan=\"9\">Material por autorizar: " + nPend + " ($" + totPend.toFixed(2) + ") &nbsp;|&nbsp; Material validado: " + nVal + " ($" + totVal.toFixed(2) + ")</td></tr>";
+  let h1 = "<tr><th colspan=\"9\">Historial de clases</th></tr><tr><th>Taller</th><th>Fecha</th><th>Entrada</th><th>Salida</th><th>Materia</th><th>Docente</th><th>Grupo</th><th>Turno</th><th>PCs utilizadas</th></tr>";
+  let n1 = 0;
+  talleres.forEach(function(tn){
+    let st = state[tn] || {};
+    (st.log||[]).forEach(function(l){
+      n1++;
+      h1 += "<tr><td>"+e2(tn)+"</td><td>"+e2(l.fecha)+"</td><td>"+e2(l.entrada)+"</td><td>"+e2(l.salida||"Sin terminar")+"</td><td>"+e2(l.m)+"</td><td>"+e2(l.doc)+"</td><td>"+e2(l.g)+"</td><td>"+e2(l.turno)+"</td><td>"+e2(l.pcs||"")+"</td></tr>";
+    });
+  });
+  if(!n1) h1 += "<tr><td colspan=\"9\">Sin registros aún</td></tr>";
+  let h2 = "<tr><th colspan=\"5\">Reparaciones y fallas pendientes</th></tr><tr><th>Taller</th><th>PC</th><th>Falla</th><th>Solución</th><th>Fecha</th></tr>";
+  let n2 = 0;
+  talleres.forEach(function(tn){
+    let st = state[tn] || {};
+    (st.reparaciones||[]).forEach(function(r){
+      n2++;
+      h2 += "<tr><td>"+e2(tn)+"</td><td>"+e2(r.pc)+"</td><td>"+e2(r.falla)+"</td><td>"+e2(r.solucion)+"</td><td>"+e2(r.solucionada)+"</td></tr>";
+    });
+    Object.keys(st.fallas || {}).forEach(function(pc){
+      n2++;
+      h2 += "<tr><td>"+e2(tn)+"</td><td>"+e2(pc)+"</td><td>"+e2(st.fallas[pc])+"</td><td>Pendiente</td><td></td></tr>";
+    });
+  });
+  if(!n2) h2 += "<tr><td colspan=\"5\">Sin fallas ni reparaciones</td></tr>";
+  let h3 = "<tr><th colspan=\"4\">Reportes de internet</th></tr><tr><th>Taller</th><th>Falla</th><th>Reportada</th><th>Solución / Estado</th></tr>";
+  let n3 = 0;
+  talleres.forEach(function(tn){
+    let st = state[tn] || {};
+    (st.internetHist||[]).forEach(function(x){
+      n3++;
+      h3 += "<tr><td>"+e2(tn)+"</td><td>"+e2(x.falla)+"</td><td>"+e2(x.reportada)+"</td><td>"+e2(x.solucion||"")+" - "+e2(x.solucionada||"")+"</td></tr>";
+    });
+    if(st.internet && st.internet.activa){
+      n3++;
+      h3 += "<tr><td>"+e2(tn)+"</td><td>"+e2(st.internet.falla)+"</td><td>"+e2(st.internet.reportada)+"</td><td>Pendiente</td></tr>";
+    }
+  });
+  if(!n3) h3 += "<tr><th colspan=\"4\">Sin reportes de internet</th></tr>";
+  let h4 = "<tr><th colspan=\"4\">Reportes de limpieza</th></tr><tr><th>Taller</th><th>Motivo</th><th>Reportada</th><th>Hecho / Estado</th></tr>";
+  let n4 = 0;
+  talleres.forEach(function(tn){
+    let st = state[tn] || {};
+    (st.limpiezaHist||[]).forEach(function(x){
+      n4++;
+      h4 += "<tr><td>"+e2(tn)+"</td><td>"+e2(x.motivo)+"</td><td>"+e2(x.reportada)+"</td><td>"+e2(x.hecho||"")+" - "+e2(x.realizada||"")+"</td></tr>";
+    });
+    if(st.limpieza && st.limpieza.activa){
+      n4++;
+      h4 += "<tr><td>"+e2(tn)+"</td><td>"+e2(st.limpieza.motivo)+"</td><td>"+e2(st.limpieza.reportada)+"</td><td>Pendiente</td></tr>";
+    }
+  });
+  if(!n4) h4 += "<tr><td colspan=\"4\">Sin reportes de limpieza</td></tr>";
+  let h5 = "<tr><th colspan=\"6\">Cambios de inventario (series)</th></tr><tr><th>Taller</th><th>PC</th><th>Campo</th><th>Anterior</th><th>Nuevo</th><th>Fecha</th></tr>";
+  let n5 = 0;
+  talleres.forEach(function(tn){
+    let st = state[tn] || {};
+    (st.invCambios||[]).forEach(function(x){
+      n5++;
+      h5 += "<tr><td>"+e2(tn)+"</td><td>"+e2(x.pc)+"</td><td>"+e2(x.campo)+"</td><td>"+e2(x.anterior)+"</td><td>"+e2(x.nuevo)+"</td><td>"+e2(x.fecha)+"</td></tr>";
+    });
+  });
+  if(!n5) h5 += "<tr><td colspan=\"6\">Sin cambios de inventario</td></tr>";
+  let html = "<html xmlns:o=\"urn:schemas-microsoft-com:office:office\" xmlns:x=\"urn:schemas-microsoft-com:office:excel\"><head><meta charset=\"utf-8\"></head><body><table border=\"1\">" + h0 + "</table><br><table border=\"1\">" + tablaMaterialExpediente(e2) + "</table><br><table border=\"1\">" + h1 + "</table><br><table border=\"1\">" + h2 + "</table><br><table border=\"1\">" + h3 + "</table><br><table border=\"1\">" + h4 + "</table><br><table border=\"1\">" + h5 + "</table></body></html>";
+  let blob = new Blob(["﻿"+html], {type:"application/vnd.ms-excel"});
+  let a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "Expediente_Bitacora_CETIS50_" + hoy.replace(/[/,: ]/g,"-") + ".xls";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+}
+
+function exportarInventarioTodos(){
+  if(!(rolUsuario() === "director" || window._rol === "admin")){ alert("Solo el Director o el administrador puede descargar el inventario."); return; }
+  function e2(v){ return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  let hoy = new Date().toLocaleString();
+  let filas = "";
+  talleres.forEach(function(tn){
+    let st = state[tn] || {};
+    let inv = st.inventario || {};
+    for(let i=1;i<=(st.pcs||0);i++){
+      let id = "PC-" + String(i).padStart(2,"0");
+      let r = inv[id] || {};
+      let est = (st.m||{})[id] || "Libre";
+      filas += "<tr><td>"+e2(tn)+"</td><td>"+e2(id)+"</td><td>"+e2(est)+"</td><td>"+e2(r.cpu||"Sin registrar")+"</td><td>"+e2(r.teclado||"Sin registrar")+"</td><td>"+e2(r.raton||"Sin registrar")+"</td><td>"+e2(r.monitor||"Sin registrar")+"</td></tr>";
+    }
+  });
+  if(!filas) filas = "<tr><td colspan=\"7\">Sin inventario registrado</td></tr>";
+  let html = "<html xmlns:o=\"urn:schemas-microsoft-com:office:office\" xmlns:x=\"urn:schemas-microsoft-com:office:excel\"><head><meta charset=\"utf-8\"></head><body><table border=\"1\"><tr><th colspan=\"7\">Inventario completo - Laboratorios - CETIS No. 050</th></tr><tr><td colspan=\"7\">Generado: " + e2(hoy) + " &nbsp;|&nbsp; Por: " + e2(nombreUsuarioActual()) + "</td></tr><tr><th>Taller</th><th>PC</th><th>Estado</th><th>Serie CPU</th><th>Serie Teclado</th><th>Serie Ratón</th><th>Serie Monitor</th></tr>" + filas + "</table></body></html>";
+  let blob = new Blob(["﻿"+html], {type:"application/vnd.ms-excel"});
+  let a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "Inventario_Completo_CETIS50_" + hoy.replace(/[/,: ]/g,"-") + ".xls";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+}
 function exportarHistorialExcel(){
   if(window._rol !== "admin"){ alert("Solo el administrador puede descargar el historial."); return; }
   function esc(v){ return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
@@ -1700,6 +2049,7 @@ function entrarUsuario(){
   else if(u.rol === "jefe_mobiliario"){ window._rol = "mobiliario"; window._verSolo = false; window._soloVer = false; }
   else if(u.rol === "soporte"){ window._rol = "soporte"; window._verSolo = false; window._soloVer = false; }
   aplicarRol(); render();
+  if(u.rol === "director") mostrarPagina("director");
   if(u.temporal){ window._cambioObligatorio = true; setTimeout(function(){ abrirCambioPass(true); }, 60); }
   else if(u.rol === "director"){ let n = contarMaterialPendiente(); if(n) setTimeout(function(){ alert("Director: tienes " + n + " registro(s) de material por validar."); }, 400); }
 }
@@ -1799,8 +2149,8 @@ function restablecerPassEncargado(i){
 function validarMaterial(i){
   if(!puedeValidarMaterial()){ alert("Solo el Director puede validar material adquirido."); return; }
   let m = (state.materialAdquirido||[])[i]; if(!m) return;
-  m.estado = "validado"; m.validadoPor = nombreUsuarioActual();
-  save(); tursoGuardar(); renderMaterial();
+  m.estado = "validado"; m.validadoPor = nombreUsuarioActual(); m.validadoFecha = new Date().toLocaleString();
+  save(); tursoGuardar(); renderMaterial(); renderDirector();
   alert("✅ Material validado: " + m.articulo + " × " + m.cantidad);
 }
 // ===== DIALOGOS DENTRO DE LA APP 56.3 (sin alert/confirm/prompt del sistema, que en el .exe se atoran) =====
