@@ -1,4 +1,4 @@
 {
-  "version": 57.3,
-  "nota": "Bitácora CETIS 50 - versión web actual (57.3). El .exe la compara con su versión instalada y se actualiza solo."
+  "version": 57.7,
+  "nota": "Bitácora CETIS 50 - versión web actual (57.7). Corrige que al cambiar de acceso el panel del Director se quedaba abierto para otros roles."
 }

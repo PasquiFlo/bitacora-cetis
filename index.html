@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bitácora CETIS No. 050 - Versión 57.6</title>
+<title>Bitácora CETIS No. 050 - Versión 57.7</title>
 <style>body{font-family:Arial,sans-serif;margin:0;background:#f3f6fb;color:#1a2333}
 body.portada-activa{overflow:hidden}header{background:#0b3d91;color:#fff;padding:18px;text-align:center}header h1{margin:0;font-size:22px}header p{margin:4px 0}.badge{background:#16a34a;color:#fff;display:inline-block;padding:6px 12px;border-radius:20px;font-weight:bold}.wrap{max-width:1100px;margin:auto;padding:14px}.tabs{display:flex;flex-wrap:wrap;gap:8px}.tab{border:1px solid #cbd5e1;background:#fff;padding:9px 12px;border-radius:10px;cursor:pointer}.tab.active{background:#0b3d91;color:#fff}.card{background:#fff;border-radius:14px;padding:14px;margin-top:12px;box-shadow:0 2px 10px rgba(0,0,0,.06)}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.pc{border:2px solid #e2e8f0;border-radius:12px;padding:10px;text-align:center}
 .pc .pc-back{display:none}
@@ -16,13 +16,13 @@ body.portada-activa{overflow:hidden}header{background:#0b3d91;color:#fff;padding
 
 .btnRegresar{font-size:15px;padding:10px 18px}
 </style></head>
-<body class="portada-activa"><header><h1>CETIS No. 050 - Mariano Matamoros y Guridi</h1><p>Bitácora de Laboratorios / Talleres</p><span class="badge">VERSIÓN 57.6 - BUENA</span></header>
+<body class="portada-activa"><header><h1>CETIS No. 050 - Mariano Matamoros y Guridi</h1><p>Bitácora de Laboratorios / Talleres</p><span class="badge">VERSIÓN 57.7 - BUENA</span></header>
 <div id="portada" style="position:fixed;inset:0;background:#0b3d91;z-index:9999;overflow:auto;padding:18px 14px 30px;box-sizing:border-box">
 <div style="max-width:760px;margin:0 auto;text-align:center;color:#fff">
 <p style="font-size:14px;letter-spacing:2px;margin:6px 0 0">CETIS No. 050 - MARIANO MATAMOROS Y GURIDI</p>
 <h1 style="font-size:30px;margin:8px 0 4px">Bitácora de Laboratorios</h1>
 <p style="opacity:.9;margin:0 0 18px">Talleres de Programación, Redes, Soporte y TICS - Turno Matutino y Vespertino</p>
-<div style="margin:0 0 14px"><button id="btnActualizarPlataforma" onclick="actualizarPlataforma()" style="background:#fff;color:#0b3d91;border:none;border-radius:999px;padding:10px 18px;font-weight:bold;font-size:15px;cursor:pointer">🔄 Actualizar plataforma</button><p style="margin:6px 0 0;font-size:12px;opacity:.85"><small id="textoVersionPortada">Versión 57.6 - BUENA</small>
+<div style="margin:0 0 14px"><button id="btnActualizarPlataforma" onclick="actualizarPlataforma()" style="background:#fff;color:#0b3d91;border:none;border-radius:999px;padding:10px 18px;font-weight:bold;font-size:15px;cursor:pointer">🔄 Actualizar plataforma</button><p style="margin:6px 0 0;font-size:12px;opacity:.85"><small id="textoVersionPortada">Versión 57.7 - BUENA</small>
 <script>if(window.bitacoraApp && window.bitacoraApp.esExe){ var _b=document.getElementById("btnActualizarPlataforma"); if(_b) _b.textContent="🔄 Buscar actualizaciones"; }</script></p></div>
 <div id="alertasPortada" style="text-align:left"></div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:left">
@@ -379,7 +379,7 @@ body.portada-activa{overflow:hidden}header{background:#0b3d91;color:#fff;padding
 </div>
 </div>
 <script>
-var _VERSION_BITACORA = "57.6";
+var _VERSION_BITACORA = "57.7";
   try{ document.title = "Bitácora CETIS No. 050 - Versión " + _VERSION_BITACORA; }catch(e){}
 let ADMIN_PASS = "Cetis50admin"; // Contraseña inicial del administrador principal (se cambia desde la tarjeta Administradores)
 function esc(v){ return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
@@ -1285,6 +1285,14 @@ function revisarVersionAviso(){
 setTimeout(revisarVersionAviso, 10000);
 
 function renderDirector(){
+  // Candado: el panel del Director solo se llena para el Director.
+  // Si otro rol llega aqui (por ejemplo, tras un cambio de acceso), se vacia
+  // para que no quede contenido del Director a la vista.
+  if(rolUsuario() !== "director"){
+    ["resumenDirector","listaMaterialPendienteDirector","listaMaterialValidadoDirector","inventarioDirector","reportesDirector"].forEach(function(id){ var el = document.getElementById(id); if(el) el.innerHTML = ""; });
+    var tD = document.getElementById("textoRolDirector"); if(tD) tD.textContent = "";
+    return;
+  }
   let dRes = document.getElementById("resumenDirector"); if(!dRes) return;
   let txtRol = document.getElementById("textoRolDirector"); if(txtRol) txtRol.textContent = "Entraste como: " + nombreUsuarioActual();
   if(!Array.isArray(state.materialAdquirido)) state.materialAdquirido = [];
@@ -2049,7 +2057,7 @@ function entrarUsuario(){
   else if(u.rol === "jefe_mobiliario"){ window._rol = "mobiliario"; window._verSolo = false; window._soloVer = false; }
   else if(u.rol === "soporte"){ window._rol = "soporte"; window._verSolo = false; window._soloVer = false; }
   aplicarRol(); render();
-  if(u.rol === "director") mostrarPagina("director");
+  if(u.rol === "director") mostrarPagina("director"); else mostrarPagina("inicio");
   if(u.temporal){ window._cambioObligatorio = true; setTimeout(function(){ abrirCambioPass(true); }, 60); }
   else if(u.rol === "director"){ let n = contarMaterialPendiente(); if(n) setTimeout(function(){ alert("Director: tienes " + n + " registro(s) de material por validar."); }, 400); }
 }
@@ -2225,7 +2233,7 @@ function entrarAdmin(){
   cerrarModalesApp();
   asegurarAdmins();
   var inpM = document.getElementById("passAdmin"); var vM = inpM ? (inpM.value || "") : "";
-  if(vM === ADMIN_PASS){ var princ = (state.admins || []).filter(function(a){ return a && a.principal; })[0]; if(princ){ inpM.value = ""; window._rol = "admin"; window._adminActual = princ.nombre; window._esPrincipal = true; window._soloVer = false; window._verSolo = false; aplicarRol(); render(); return; } }
+  if(vM === ADMIN_PASS){ var princ = (state.admins || []).filter(function(a){ return a && a.principal; })[0]; if(princ){ inpM.value = ""; window._rol = "admin"; window._adminActual = princ.nombre; window._esPrincipal = true; window._soloVer = false; window._verSolo = false; aplicarRol(); render(); mostrarPagina("inicio"); return; } }
   let sel = document.getElementById("selAdmin");
   let idx = sel ? parseInt(sel.value || "0", 10) : 0; if(isNaN(idx)) idx = 0;
   let adm = (state.admins || [])[idx];
@@ -2236,7 +2244,7 @@ function entrarAdmin(){
   if(v !== adm.pass){ alert("Contraseña incorrecta. Intenta de nuevo."); inp.value = ""; try{ inp.focus(); }catch(e){} return; }
   inp.value = "";
   window._rol = "admin"; window._adminActual = adm.nombre; window._esPrincipal = !!adm.principal; window._soloVer = false; window._verSolo = false;
-  aplicarRol(); render();
+  aplicarRol(); render(); mostrarPagina("inicio");
   if(adm.temporal){ window._cambioObligatorio = true; setTimeout(function(){ abrirCambioPass(true); }, 60); }
 }
 function indicePorNombre(lista, nombre){
@@ -2374,7 +2382,7 @@ function entrarEncargado(){
     window._rol = "encargado"; window._soloVer = false; window._verSolo = false; window._miTaller = e.taller; window._encargadoNombre = e.nombre; window._encargadoIdx = idx;
     cur = e.taller;
   }
-  aplicarRol(); render();
+  aplicarRol(); render(); mostrarPagina("inicio");
   let cuenta = cuentaActual();
   if(cuenta && cuenta.temporal){ window._cambioObligatorio = true; setTimeout(function(){ abrirCambioPass(true); }, 60); }
 }
@@ -2533,7 +2541,7 @@ function migrarBloqueosMobiliario(){
   }catch(e){}
 }
 
-function salirRol(){ window._rol = null; window._soloVer = false; window._verSolo = false; window._miTaller = null; window._encargadoNombre = ""; window._adminActual = ""; window._esPrincipal = false; window._cambioObligatorio = false; window._rolDirectivo = ""; window._usuarioIdx = null; window._usuarioNombre = ""; window._encargadoIdx = null; cur = talleres[0]; aplicarRol(); render(); window.scrollTo(0,0); }
+function salirRol(){ window._rol = null; window._soloVer = false; window._verSolo = false; window._miTaller = null; window._encargadoNombre = ""; window._adminActual = ""; window._esPrincipal = false; window._cambioObligatorio = false; window._rolDirectivo = ""; window._usuarioIdx = null; window._usuarioNombre = ""; window._encargadoIdx = null; cur = talleres[0]; aplicarRol(); render(); mostrarPagina("inicio"); window.scrollTo(0,0); }
 render();
 aplicarRol();
 actualizarEstadoTurso();
